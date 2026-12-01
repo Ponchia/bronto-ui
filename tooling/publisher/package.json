@@ -23,7 +23,7 @@
     "ci-info": "^4.4.0",
     "fastest-levenshtein": "^1.0.16",
     "fs-minipass": "^3.0.3",
-    "glob": "14.0.2",
+    "glob": "14.0.6",
     "graceful-fs": "^4.2.11",
     "hosted-git-info": "^9.0.3",
     "ini": "^6.0.0",
@@ -74,7 +74,7 @@
   "overrides": {
     "undici": "6.29.1",
     "ip-address": "10.7.4",
-    "glob": "14.0.2",
+    "glob": "14.0.6",
     "minimatch": "11.0.1"
   }
 }
