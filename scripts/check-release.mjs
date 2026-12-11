@@ -48,8 +48,7 @@ const target = prerelease ? version.split('-')[0] : version;
 const headings = [...changelog.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
 
 // A heading owns the version only when the target appears as a complete SemVer token.
-const targetHeadingPattern = semverTokenPattern(target);
-const owning = headings.filter((h) => targetHeadingPattern.test(h));
+const owning = headings.filter((h) => h.split(/[^0-9A-Za-z.+-]+/).includes(target));
 
 if (owning.length === 0) {
   errors.push(
@@ -74,20 +73,17 @@ if (owning.length === 0) {
   }
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function semverTokenPattern(value) {
-  return new RegExp(`(^|[^0-9A-Za-z.+-])${escapeRegExp(value)}($|[^0-9A-Za-z.+-])`);
-}
-
 function jobBlock(name) {
-  const match = new RegExp(
-    `\\n  ${escapeRegExp(name)}:\\n([\\s\\S]*?)(?=\\n  [a-zA-Z0-9_-]+:\\n|\\n*$)`,
-  ).exec(`\n${releaseWorkflow}`);
-  if (!match) errors.push(`release workflow is missing ${name} job`);
-  return match?.[1] ?? '';
+  const text = `\n${releaseWorkflow}`;
+  const marker = `\n  ${name}:\n`;
+  const start = text.indexOf(marker);
+  if (start < 0) {
+    errors.push(`release workflow is missing ${name} job`);
+    return '';
+  }
+  const body = text.slice(start + marker.length);
+  const end = body.search(/\n  [a-zA-Z0-9_-]+:\n/);
+  return end < 0 ? body : body.slice(0, end);
 }
 
 function requireWorkflowMatch(label, regex) {

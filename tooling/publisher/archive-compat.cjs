@@ -214,6 +214,17 @@ function createPublisherTar(tar) {
   return Object.freeze({ c, t, x });
 }
 
+function admitLocalArchive(command, archive, arg) {
+  assert.ok(
+    command === 'publish' &&
+      !archive &&
+      !arg.startsWith('-') &&
+      !arg.includes(':') &&
+      arg.endsWith('.tgz'),
+    'Publisher accepts only one local package archive',
+  );
+}
+
 function admitArguments(args) {
   if (args.length === 1 && args[0] === '--version') return;
   const [command, ...rest] = args;
@@ -242,14 +253,7 @@ function admitArguments(args) {
       assert.ok(value && !value.startsWith('-'), 'Missing publisher option value');
       selected[arg] = value;
     } else {
-      assert.ok(
-        command === 'publish' &&
-          !archive &&
-          !arg.startsWith('-') &&
-          !arg.includes(':') &&
-          arg.endsWith('.tgz'),
-        'Publisher accepts only one local package archive',
-      );
+      admitLocalArchive(command, archive, arg);
       archive = arg;
     }
   }
