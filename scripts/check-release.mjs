@@ -208,7 +208,7 @@ requireJobIncludes(
   'publish-preflight',
   preflightJob,
   'must dry-run the exact package without lifecycle scripts',
-  'node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json',
+  'node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json',
 );
 requireJobIncludes(
   'publish-preflight',
@@ -240,7 +240,7 @@ requireJobIncludes(
   'publish-npm',
   publishJob,
   'must publish with scripts disabled and an explicit dist-tag',
-  'node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" publish --ignore-scripts --tag "$dist_tag"',
+  'node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" publish --ignore-scripts --tag "$dist_tag"',
 );
 requireJobIncludes(
   'publish-npm',
@@ -302,7 +302,7 @@ requireJobIncludes(
   'validate',
   validateJob,
   'must prove package assembly with the same locked CLI that publishes',
-  'node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json',
+  'node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json',
 );
 requireJobIncludes(
   'publish-preflight',
@@ -444,6 +444,7 @@ for (const [label, needle] of [
 }
 for (const needle of [
   'npm-cli.js" publish',
+  'publisher-cli.cjs" publish',
   'npm ci',
   'npm install',
   'continue-on-error',
@@ -464,3 +465,10 @@ reportAndExit(errors, {
     ? `release hygiene: prerelease v${version} maps to the "${target}" CHANGELOG section and release workflow gates are intact`
     : `release hygiene: v${version} maps to a dated CHANGELOG section and release workflow gates are intact`,
 });
+
+requireJobIncludes(
+  'publish-npm',
+  publishJob,
+  'must qualify archive compatibility before publication',
+  'source-publisher.mjs compatibility',
+);

@@ -117,8 +117,9 @@ jobs:
         run: |
           node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/bronto-publisher"
           node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/source-publisher-audit.json"
-          node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" --version
-          node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json > "${RUNNER_TEMP}/release-tooling-pack.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/source-publisher-audit.tap"
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" --version
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json > "${RUNNER_TEMP}/release-tooling-pack.json"
 
       # Stylelint + integrity checks + node:test unit/contract suite.
       - run: npm run check
