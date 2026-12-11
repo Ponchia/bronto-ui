@@ -14,6 +14,7 @@ import { escapeHtmlText as esc } from './lib/html-text.mjs';
 import { emitWorkspaceDemo } from './lib/workspace-example.mjs';
 import { components } from '../site/components.mjs';
 import { examples } from '../site/examples.mjs';
+import { audienceConfig } from '../site/audience-config.js';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(process.argv[2] || join(repo, '_site'));
@@ -23,7 +24,9 @@ const canonicalBase = (
 const url = (path) => `${canonicalBase}/${path}`;
 // Cloudflare Web Analytics is enabled manually for this public documentation
 // website only. Never run on previews, local builds or unrelated GitHub Pages.
-const publicAnalyticsBeacon = `<script>
+const publicAnalyticsBeacon = audienceConfig.enabled
+  ? ''
+  : `<script>
   if (window.location.hostname === 'ponchia.github.io' && window.location.pathname.startsWith('/bronto-ui/')) {
     const beacon = document.createElement('script');
     beacon.type = 'module';
@@ -401,7 +404,8 @@ for (const file of [
 }
 for (const [outFile, id, title, desc] of files) {
   const p = prefix(outFile);
-  let html = await pageSource(`${id}.html`, p);
+  const sourceId = id === 'privacy' && audienceConfig.enabled ? 'privacy-active' : id;
+  let html = await pageSource(`${sourceId}.html`, p);
   if (id === 'docs') html = html.replace('{{docsSidebar}}', docsSidebar('index', p));
   const target = join(output, outFile);
   await mkdir(dirname(target), { recursive: true });

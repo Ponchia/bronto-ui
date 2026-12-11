@@ -179,13 +179,18 @@ try {
     assert(html.includes('rel="canonical"'), `Missing canonical in ${path}`);
     assert(html.includes('site/audience.js'), `Missing inactive audience module in ${path}`);
     assert(html.includes('privacy/">Privacy</a>'), `Missing footer privacy link in ${path}`);
-    assert(
-      html.includes("window.location.hostname === 'ponchia.github.io'") &&
-        html.includes("window.location.pathname.startsWith('/bronto-ui/')") &&
-        html.includes('static.cloudflareinsights.com/beacon.min.js'),
-      `Only the public Bronto UI GitHub Pages hostname/path may load the Cloudflare beacon: ${path}`,
+    assert.equal(
+      (html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length,
+      Number(!audienceConfig.enabled),
+      `The current and replacement collectors must never run together: ${path}`,
     );
-    assert.equal((html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, 1);
+    if (!audienceConfig.enabled) {
+      assert(
+        html.includes("window.location.hostname === 'ponchia.github.io'") &&
+          html.includes("window.location.pathname.startsWith('/bronto-ui/')"),
+        `Only the public Bronto UI GitHub Pages hostname/path may load the Cloudflare beacon: ${path}`,
+      );
+    }
 
     assert(
       !html.includes('{{root}}') && !html.includes('{{docsSidebar}}'),
@@ -379,6 +384,15 @@ try {
     'First component walkthrough needs a copyable code sample',
   );
   intro.window.close();
+  const privacyNotice = await readFile(join(built, 'privacy/index.html'), 'utf8');
+  assert.equal(
+    privacyNotice.includes('Intermediate observations are removed after daily aggregation'),
+    audienceConfig.enabled,
+  );
+  assert.equal(
+    privacyNotice.includes('currently uses Cloudflare Web Analytics'),
+    !audienceConfig.enabled,
+  );
   const sitemap = await readFile(join(built, 'sitemap.xml'), 'utf8');
   const measuredPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((match) => new URL(match[1]).pathname)

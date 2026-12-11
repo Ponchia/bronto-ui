@@ -96,5 +96,8 @@ Formatting preserves these shared bytes; complexity and security checks still ap
 The website-only `site/audience.js` imports it with `enabled: false` and an exact
 87-path project allowlist in `site/audience-config.js`. Other GitHub Pages projects,
 private/unlisted paths, and the privacy page are excluded. None of these files are
-part of the npm package. Activation requires a qualified collector, a matching
-published notice and the coordinated removal of the current beacon.
+part of the npm package. Activation requires a qualified collector and controller
+authorization. The same configuration flag selects `site/pages/privacy-active.html`
+and omits the Cloudflare loader during the build, keeping the initial notice and
+collector aligned and preventing dual collection. The privacy page provides the
+local preference control without adding a pageview.
