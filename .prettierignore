@@ -39,3 +39,6 @@ node_modules
 
 # Search ownership verification must retain its exact response body.
 site/googlecd800168743a1e13.html
+
+# Shared audited client: exact bytes are integrity-checked in test/audience-client.test.mjs.
+site/audience-client.js

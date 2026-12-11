@@ -1,3 +1,4 @@
+import { audienceConfig } from '../site/audience-config.js';
 /** Verify the *assembled* Pages artifact, not only files in the repo. */
 import { mkdtemp, rm, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -34,6 +35,7 @@ const required = [
   'connectors/index.js',
   'behaviors/index.js',
   'site/site.js',
+  'site/audience.js',
   'site/catalog.js',
   'site/site.css',
   ...examples.map((example) => `site/assets/${example.image}`),
@@ -41,6 +43,7 @@ const required = [
   'docs/search-index.json',
   'robots.txt',
   'sitemap.xml',
+  'privacy/index.html',
   'llms.txt',
 ];
 
@@ -148,6 +151,7 @@ try {
     'demo/service.js',
     'demo/discussion.js',
     'site/site.js',
+    'site/audience.js',
     'site/catalog.js',
   ])
     await checkModule(module);
@@ -159,6 +163,7 @@ try {
     'index.html',
     'examples/index.html',
     'components/index.html',
+    'privacy/index.html',
     'docs/index.html',
     'lab/index.html',
     ...examples.map((example) => `examples/${example.key}/index.html`),
@@ -172,6 +177,8 @@ try {
     assert(html.includes('<main id="main"'), `Missing main landmark in ${path}`);
     assert(html.includes('name="description"'), `Missing description in ${path}`);
     assert(html.includes('rel="canonical"'), `Missing canonical in ${path}`);
+    assert(html.includes('site/audience.js'), `Missing inactive audience module in ${path}`);
+    assert(html.includes('privacy/">Privacy</a>'), `Missing footer privacy link in ${path}`);
     assert(
       html.includes("window.location.hostname === 'ponchia.github.io'") &&
         html.includes("window.location.pathname.startsWith('/bronto-ui/')") &&
@@ -373,6 +380,14 @@ try {
   );
   intro.window.close();
   const sitemap = await readFile(join(built, 'sitemap.xml'), 'utf8');
+  const measuredPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => new URL(match[1]).pathname)
+    .filter((path) => path !== '/bronto-ui/privacy/');
+  assert.deepEqual(
+    [...audienceConfig.paths].sort(),
+    measuredPaths.sort(),
+    'Measurement paths must match canonical public pages; privacy is excluded',
+  );
   assert(
     sitemap.includes('docs/getting-started/vanilla.html'),
     'Static documentation missing from sitemap',

@@ -37,6 +37,12 @@ const slash = (p) => p.split(sep).join('/');
 const prefix = (outFile) => '../'.repeat(slash(outFile).split('/').length - 1) || './';
 const files = [
   [
+    'privacy/index.html',
+    'privacy',
+    'Privacy — Bronto UI',
+    'Privacy information for the Bronto UI public documentation website.',
+  ],
+  [
     'index.html',
     'home',
     'Bronto UI — CSS-first UI for tools and reports',
@@ -202,7 +208,7 @@ const sharedFooter = (p) => `<footer class="site-footer"><div class="site-footer
   <div><a class="footer-mark" href="${p}">bronto<span>ui</span>.</a><p>Interfaces for work that needs to be understood.</p></div>
   <div class="footer-links"><a href="${p}examples/">Examples</a><a href="${p}components/">Components</a><a href="${p}docs/">Docs</a><a href="${p}lab/">Lab</a></div>
   <div class="footer-links"><a href="https://github.com/Ponchia/bronto-ui">GitHub ↗</a><a href="https://www.npmjs.com/package/@ponchia/ui">npm ↗</a><a href="https://ponchia.github.io/bronto-annotations/">Annotation engine ↗</a><a href="https://brontolotto.observer/projects/bronto-ui/">About the project ↗</a></div>
-  <div class="footer-bottom"><span>MIT licensed · Created by <a href="https://brontolotto.observer/">Ponchia</a></span><span>Static HTML · Bronto UI CSS · No framework runtime</span></div>
+  <div class="footer-bottom"><span>MIT licensed · Created by <a href="https://brontolotto.observer/">Ponchia</a> · <a href="${p}privacy/">Privacy</a><span data-audience-preference></span></span><span>Static HTML · Bronto UI CSS · No framework runtime</span></div>
 </div></footer>`;
 const rendered = (outFile, current, title, description, inner) => {
   const p = prefix(outFile);
@@ -234,6 +240,7 @@ const rendered = (outFile, current, title, description, inner) => {
   ${current === 'components' ? [...new Set(components.flatMap((c) => c.styles || []))].map((leaf) => `<link rel="stylesheet" href="${p}dist/css/${leaf}.css" />`).join('\n  ') : ''}
   <link rel="stylesheet" href="${p}site/site.css" />
   <script type="module" src="${p}site/site.js"></script>
+  <script type="module" src="${p}site/audience.js"></script>
   ${current === 'components' ? `<script type="module" src="${p}site/catalog.js"></script>` : ''}
 </head>
 <body data-site-root="${p}">
@@ -369,7 +376,15 @@ await emitWorkspaceDemo(
 // Publish only the compiled public shell. Hand-authored page templates and
 // component source definitions belong in Git, not at public raw HTML URLs.
 await mkdir(join(output, 'site'), { recursive: true });
-for (const file of ['site.css', 'site.js', 'catalog.js', 'favicon.svg']) {
+for (const file of [
+  'site.css',
+  'site.js',
+  'catalog.js',
+  'favicon.svg',
+  'audience.js',
+  'audience-client.js',
+  'audience-config.js',
+]) {
   await cp(join(repo, 'site', file), join(output, 'site', file));
 }
 await cp(join(repo, 'site/assets'), join(output, 'site/assets'), { recursive: true });
