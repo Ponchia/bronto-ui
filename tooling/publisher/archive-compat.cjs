@@ -265,4 +265,4 @@ function admitArguments(args) {
   }
 }
 
-module.exports = { createPublisherTar, admitArguments, LIMITS };
+module.exports = { createPublisherTar, admitArguments };
