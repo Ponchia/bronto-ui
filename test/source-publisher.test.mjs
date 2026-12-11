@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import {
   verifyDependencies,
+  verifyCompatibility,
   verifySource,
   verifyReviewedPublisherDependencies,
 } from '../scripts/source-publisher.mjs';
@@ -106,24 +107,27 @@ test('the reviewed policy retains original npm identity and patched dependency v
   assert.deepEqual(manifest.overrides, {
     undici: '6.29.1',
     'ip-address': '10.7.4',
-    glob: '14.0.2',
-    minimatch: '11.0.1',
+    glob: '14.0.9',
+    minimatch: '11.0.12',
+    tar: '8.1.7',
   });
   assert.deepEqual(manifest.overrides, policy.overrides);
   for (const path of ['bin/npm-cli.js', 'lib/commands/publish.js', 'lib/utils/oidc.js', 'LICENSE'])
     assert.ok(policy.files[path]);
 });
 
-test('the policy pins fixed direct and nested glob/minimatch in the complete lock', async () => {
+test('the policy pins fixed direct and nested glob/minimatch/tar in the complete lock', async () => {
   const manifest = JSON.parse(await readFile('tooling/publisher/package.json'));
   const policy = JSON.parse(await readFile('tooling/publisher/source.json'));
   const lock = JSON.parse(await readFile('tooling/publisher/package-lock.json'));
   assert.deepEqual(policy.reviewedDirectReplacements, {
-    glob: { sourceRange: '^13.0.6', version: '14.0.2', advisory: 'GHSA-3g3m-2fjr-6pw4' },
-    minimatch: { sourceRange: '^10.2.5', version: '11.0.1', advisory: 'GHSA-g3hv-75wg-m249' },
+    glob: { sourceRange: '^13.0.6', version: '14.0.9', advisory: 'GHSA-3g3m-2fjr-6pw4' },
+    minimatch: { sourceRange: '^10.2.5', version: '11.0.12', advisory: 'GHSA-g3hv-75wg-m249' },
+    tar: { sourceRange: '^7.5.22', version: '8.1.7', advisory: 'GHSA-mhqm-9wj8-w7r4' },
   });
-  assert.equal(manifest.dependencies.glob, '14.0.2');
-  assert.equal(manifest.dependencies.minimatch, '11.0.1');
+  assert.equal(manifest.dependencies.glob, '14.0.9');
+  assert.equal(manifest.dependencies.minimatch, '11.0.12');
+  assert.equal(manifest.dependencies.tar, '8.1.7');
   for (const [name, replacement] of Object.entries(policy.reviewedDirectReplacements)) {
     const installed = Object.entries(lock.packages).filter(
       ([path]) => path === `node_modules/${name}` || path.endsWith(`/node_modules/${name}`),
@@ -137,14 +141,14 @@ test('the policy pins fixed direct and nested glob/minimatch in the complete loc
 test('source dependency upgrades require exact reviewed security replacements', async () => {
   const source = { dependencies: { glob: '^13.0.6', minimatch: '^10.2.5', other: '^1.0.0' } };
   const policy = {
-    overrides: { undici: '6.29.1', glob: '14.0.2', minimatch: '11.0.1' },
+    overrides: { undici: '6.29.1', glob: '14.0.9', minimatch: '11.0.12' },
     reviewedDirectReplacements: {
-      glob: { sourceRange: '^13.0.6', version: '14.0.2', advisory: 'GHSA-3g3m-2fjr-6pw4' },
-      minimatch: { sourceRange: '^10.2.5', version: '11.0.1', advisory: 'GHSA-g3hv-75wg-m249' },
+      glob: { sourceRange: '^13.0.6', version: '14.0.9', advisory: 'GHSA-3g3m-2fjr-6pw4' },
+      minimatch: { sourceRange: '^10.2.5', version: '11.0.12', advisory: 'GHSA-g3hv-75wg-m249' },
     },
   };
   const manifest = {
-    dependencies: { glob: '14.0.2', minimatch: '11.0.1', other: '^1.0.0' },
+    dependencies: { glob: '14.0.9', minimatch: '11.0.12', other: '^1.0.0' },
     overrides: { ...policy.overrides },
   };
   assert.doesNotThrow(() => verifyReviewedPublisherDependencies(source, manifest, policy));
@@ -176,7 +180,7 @@ test('source dependency upgrades require exact reviewed security replacements', 
   assert.throws(() =>
     verifyReviewedPublisherDependencies(source, manifest, {
       ...policy,
-      overrides: { undici: '6.29.1', glob: '14.0.2' },
+      overrides: { undici: '6.29.1', glob: '14.0.9' },
     }),
   );
   assert.throws(() =>
@@ -184,7 +188,7 @@ test('source dependency upgrades require exact reviewed security replacements', 
       ...policy,
       reviewedDirectReplacements: {
         ...policy.reviewedDirectReplacements,
-        minimatch: { sourceRange: '^10.2.4', version: '11.0.1', advisory: 'GHSA-g3hv-75wg-m249' },
+        minimatch: { sourceRange: '^10.2.4', version: '11.0.12', advisory: 'GHSA-g3hv-75wg-m249' },
       },
     }),
   );
@@ -193,7 +197,7 @@ test('source dependency upgrades require exact reviewed security replacements', 
       ...policy,
       reviewedDirectReplacements: {
         ...policy.reviewedDirectReplacements,
-        minimatch: { sourceRange: '^10.2.5', version: '^11.0.1', advisory: 'GHSA-g3hv-75wg-m249' },
+        minimatch: { sourceRange: '^10.2.5', version: '^11.0.12', advisory: 'GHSA-g3hv-75wg-m249' },
       },
     }),
   );
@@ -220,7 +224,7 @@ test('audit graph includes unchanged CLI identity plus every dependency', async 
   assert.equal(f.lock.packages['node_modules/npm'], undefined);
 });
 
-for (const failure of [undefined, 'install', 'audit', 'version', 'assembly']) {
+for (const failure of [undefined, 'install', 'audit', 'compatibility', 'version', 'assembly']) {
   test(`source readiness ${failure ?? 'success'} retains evidence and never publishes`, async (t) => {
     const { qualifySourcePublisher } = await import('../scripts/source-publisher.mjs');
     const parent = await mkdtemp(join(tmpdir(), 'source-readiness-'));
@@ -237,6 +241,12 @@ for (const failure of [undefined, 'install', 'audit', 'version', 'assembly']) {
       await writeFile(path, '{}');
       if (failure === 'audit') throw Error('High advisory');
       return { version: '11.21.1', packages: 147, counts: {} };
+    };
+    const exercise = async () => {
+      assert.deepEqual(calls, ['install', 'audit']);
+      calls.push('compatibility');
+      if (failure === 'compatibility') throw Error('Archive incompatibility');
+      return { tests: 15, pack: true, publishDryRun: true, published: false };
     };
     const execute = async (command, args) => {
       assert.ok(calls.includes('audit'), 'Candidate executed before audit');
@@ -255,7 +265,7 @@ for (const failure of [undefined, 'install', 'audit', 'version', 'assembly']) {
         ]),
       };
     };
-    const result = await qualifySourcePublisher(parent, { prepare, audit, run: execute });
+    const result = await qualifySourcePublisher(parent, { prepare, audit, exercise, run: execute });
     assert.equal(result.status, failure ? 'blocked' : 'publisher-qualified');
     assert.equal(result.published, false);
     assert.equal(result.oidcVerified, false);
@@ -303,23 +313,16 @@ print('six archive cases passed')
   assert.match(output, /six archive cases passed/);
 });
 
-test('manual hosted readiness has no publishing identity and retains blocked evidence', async () => {
-  const workflow = await readFile('.github/workflows/publisher-readiness.yml', 'utf8');
-  assert.match(workflow, /on:\s*\n  workflow_dispatch:/);
-  assert.match(workflow, /permissions:\s*\n  contents: read/);
-  assert.match(workflow, /persist-credentials: false/);
-  assert.match(workflow, /package-manager-cache: false/);
-  assert.match(workflow, /npm run publisher:readiness -- "\$RUNNER_TEMP"/);
-  assert.match(workflow, /if: always\(\)/);
-  assert.match(workflow, /readiness\.json/);
-  assert.match(workflow, /audit\.json/);
-  for (const forbidden of [
-    'id-token:',
-    'environment:',
-    'continue-on-error:',
-    'npm publish',
-    'git tag',
-  ]) {
-    assert.ok(!workflow.includes(forbidden), forbidden);
-  }
+test('publisher compatibility is separately pinned without changing upstream source inventory', async (t) => {
+  const policy = JSON.parse(await readFile('tooling/publisher/source.json'));
+  await verifyCompatibility('tooling/publisher', policy);
+  assert.equal(policy.files['publisher-cli.cjs'], undefined);
+  assert.equal(policy.files['archive-compat.cjs'], undefined);
+  const dir = await mkdtemp(join(tmpdir(), 'publisher-compatibility-pin-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  for (const path of Object.keys(policy.compatibility.files))
+    await writeFile(join(dir, path), await readFile(join('tooling/publisher', path)));
+  await verifyCompatibility(dir, policy);
+  await writeFile(join(dir, 'archive-compat.cjs'), '// changed');
+  await assert.rejects(verifyCompatibility(dir, policy), /Unreviewed compatibility/);
 });

@@ -10,6 +10,7 @@
     "demo/workspace-primitives.mjs",
     "site/site.js",
     "site/catalog.js",
-    "scripts/smoke-example.mjs"
+    "scripts/smoke-example.mjs",
+    "tooling/publisher/publisher-cli.cjs"
   ]
 }

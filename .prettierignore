@@ -36,3 +36,6 @@ test/e2e/__screenshots__
 node_modules
 /tooling/publisher/source/
 /tooling/publisher/.source-*/
+
+# Search ownership verification must retain its exact response body.
+site/googlecd800168743a1e13.html

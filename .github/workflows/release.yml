@@ -92,8 +92,9 @@ jobs:
         run: |
           node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/bronto-publisher"
           node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publisher-validation-audit.json"
-          node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" --version
-          node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json > "${RUNNER_TEMP}/release-tooling-pack.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publisher-validation-audit.tap"
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" --version
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json > "${RUNNER_TEMP}/release-tooling-pack.json"
 
       - run: npm run check
 
@@ -143,12 +144,14 @@ jobs:
         run: node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/bronto-publisher"
 
       - name: Audit actual installed publishing tooling
-        run: node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.json"
+        run: |
+          node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.tap"
 
       - name: Capture publish preflight summary
         run: |
           set -euo pipefail
-          node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json > "${RUNNER_TEMP}/pack.json"
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json > "${RUNNER_TEMP}/pack.json"
           npm run size:report > "${RUNNER_TEMP}/size-report.txt"
           node <<'NODE' >> "$GITHUB_STEP_SUMMARY"
           const fs = require('node:fs');
@@ -222,7 +225,9 @@ jobs:
         run: node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/bronto-publisher"
 
       - name: Audit actual installed publishing tooling
-        run: node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.json"
+        run: |
+          node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.tap"
 
       # Publish with --ignore-scripts so the OIDC credential is never
       # exposed to the prepack/prepublishOnly lifecycle (the whole
@@ -264,7 +269,11 @@ jobs:
         run: |
           dist_tag="$DIST_TAG"
           echo "Publishing ${GITHUB_REF_NAME#v} to dist-tag '$dist_tag'"
-          node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" publish --ignore-scripts --tag "$dist_tag"
+          package_dir="$(mktemp -d "${RUNNER_TEMP}/publisher-package.XXXXXX")"
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --ignore-scripts --json --pack-destination "$package_dir" > "$package_dir/pack.json"
+          archive="$package_dir/ponchia-ui-${GITHUB_REF_NAME#v}.tgz"
+          test -f "$archive"
+          node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" publish --ignore-scripts --tag "$dist_tag" --access public --registry https://registry.npmjs.org "$archive"
 
       - name: Record npm registry state
         continue-on-error: true
@@ -398,7 +407,9 @@ jobs:
         run: node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/bronto-publisher"
 
       - name: Audit actual installed publishing tooling
-        run: node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.json"
+        run: |
+          node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/bronto-publisher" "${RUNNER_TEMP}/publishing-tooling-audit.tap"
 
       - name: Apply the dist-tag policy (npm OIDC)
         env:

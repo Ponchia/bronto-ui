@@ -211,6 +211,7 @@ const rendered = (outFile, current, title, description, inner) => {
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
+  <meta name="msvalidate.01" content="EBC08C0B8715398795FFEDE55C8375CA" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <script>
@@ -514,6 +515,10 @@ await writeFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map((path) => `<url><loc>${esc(url(path))}</loc></url>`).join('\n')}
 </urlset>\n`,
+);
+await cp(
+  join(repo, 'site', 'googlecd800168743a1e13.html'),
+  join(output, 'googlecd800168743a1e13.html'),
 );
 await writeFile(
   join(output, 'robots.txt'),

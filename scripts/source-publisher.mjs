@@ -3,17 +3,7 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
-import {
-  copyFile,
-  lstat,
-  mkdir,
-  mkdtemp,
-  open,
-  readdir,
-  readFile,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
+import { copyFile, lstat, mkdir, mkdtemp, open, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -205,9 +195,30 @@ export function verifyReviewedPublisherDependencies(source, manifest, policy) {
   assert.deepEqual(manifest.overrides, policy.overrides, 'Unexpected dependency substitutions');
 }
 
+export async function verifyCompatibility(prefix, policy) {
+  const compatibility = policy.compatibility;
+  assert.deepEqual(Object.keys(compatibility).sort(), ['commands', 'files', 'purpose']);
+  assert.equal(compatibility.purpose, 'npm-11.21.1-publisher-tar-8');
+  assert.deepEqual(compatibility.commands, ['--version', 'pack', 'publish']);
+  assert.deepEqual(Object.keys(compatibility.files).sort(), [
+    'archive-compat.cjs',
+    'archive-compat.test.cjs',
+    'publisher-cli.cjs',
+  ]);
+  for (const [file, digest] of Object.entries(compatibility.files)) {
+    assert.match(digest, /^[a-f0-9]{64}$/);
+    assert.equal(
+      hash(await regularBytes(join(prefix, file))),
+      digest,
+      `Unreviewed compatibility bytes: ${file}`,
+    );
+  }
+}
+
 export async function auditSourcePublisher(prefix, reportPath) {
   const policy = await json(join(template, 'source.json'));
   const source = await verifySource(join(prefix, 'source'), policy);
+  await verifyCompatibility(prefix, policy);
   const manifest = await json(join(prefix, 'package.json'));
   assert.equal(manifest.private, true, 'Publisher tooling must remain private');
   verifyReviewedPublisherDependencies(source, manifest, policy);
@@ -273,6 +284,11 @@ export async function prepareSourcePublisher(prefix) {
     if (resolve(prefix) !== template) await copyFile(join(template, file), join(prefix, file));
   }
   const policy = await json(join(template, 'source.json'));
+  await verifyCompatibility(template, policy);
+  for (const file of Object.keys(policy.compatibility.files)) {
+    if (resolve(prefix) !== template) await copyFile(join(template, file), join(prefix, file));
+  }
+  await verifyCompatibility(prefix, policy);
   assert.equal(policy.url, `https://codeload.github.com/npm/cli/tar.gz/${policy.commit}`);
   const archive = await fetch(policy.url, {
     redirect: 'error',
@@ -329,6 +345,9 @@ async function inputHashes() {
     'tooling/publisher/source.json',
     'tooling/publisher/package.json',
     'tooling/publisher/package-lock.json',
+    'tooling/publisher/archive-compat.cjs',
+    'tooling/publisher/archive-compat.test.cjs',
+    'tooling/publisher/publisher-cli.cjs',
     'scripts/source-publisher.mjs',
     'scripts/extract-publisher-source.py',
     'scripts/lib/publisher-audit.mjs',
@@ -341,10 +360,43 @@ async function inputHashes() {
   );
 }
 
+/** Real-runtime compatibility proof; the caller must first pass the full audit. */
+export async function exerciseSourcePublisher(prefix, reportPath) {
+  const policy = await json(join(template, 'source.json'));
+  await verifySource(join(prefix, 'source'), policy);
+  await verifyCompatibility(prefix, policy);
+  await verifyDependencies(
+    prefix,
+    await json(join(prefix, 'package.json')),
+    await json(join(prefix, 'package-lock.json')),
+  );
+  let result;
+  try {
+    result = await run(
+      process.execPath,
+      ['--test', '--test-reporter=tap', join(prefix, 'archive-compat.test.cjs')],
+      {
+        ...settings,
+        env: { PATH: process.env.PATH, PULSE_PUBLISHER_TEST_RUNTIME: prefix },
+      },
+    );
+  } catch (error) {
+    await writeFile(reportPath, (error.stdout ?? '') + (error.stderr ?? ''));
+    throw new Error('Publisher archive compatibility failed; inspect retained test evidence.');
+  }
+  await writeFile(reportPath, result.stdout + result.stderr);
+  assert.match(result.stdout, /^# tests 15$/m, 'Expected the complete runtime compatibility suite');
+  assert.match(result.stdout, /^# pass 15$/m);
+  assert.match(result.stdout, /^# fail 0$/m);
+  assert.match(result.stdout, /^# skipped 0$/m);
+  return { tests: 15, pack: true, publishDryRun: true, published: false, oidcVerified: false };
+}
+
 export async function qualifySourcePublisher(parent, adapters = {}) {
   const prepare = adapters.prepare ?? prepareSourcePublisher;
   const audit = adapters.audit ?? auditSourcePublisher;
   const execute = adapters.run ?? run;
+  const exercise = adapters.exercise ?? exerciseSourcePublisher;
   await mkdir(parent, { recursive: true, mode: 0o700 });
   const directory = await mkdtemp(join(parent, 'publisher-source-readiness-'));
   const prefix = join(directory, 'runtime');
@@ -362,8 +414,10 @@ export async function qualifySourcePublisher(parent, adapters = {}) {
     await prepare(prefix);
     verdict.phase = 'audit';
     verdict.audit = await audit(prefix, join(directory, 'audit.json'));
+    verdict.phase = 'compatibility';
+    verdict.compatibility = await exercise(prefix, join(directory, 'compatibility.tap'));
     verdict.phase = 'assembly';
-    const cli = join(prefix, 'source/bin/npm-cli.js');
+    const cli = join(prefix, 'publisher-cli.cjs');
     const version = await execute(process.execPath, [cli, '--version'], settings);
     assert.equal(version.stdout.trim(), verdict.audit.version);
     const pack = await execute(
@@ -401,13 +455,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     if (command === 'prepare' && prefix && !report) await prepareSourcePublisher(resolve(prefix));
     else if (command === 'audit' && prefix && report)
       console.log(JSON.stringify(await auditSourcePublisher(resolve(prefix), resolve(report))));
-    else if (command === 'readiness' && !report) {
+    else if (command === 'compatibility' && prefix && report) {
+      await auditSourcePublisher(resolve(prefix), resolve(report) + '.audit.json');
+      console.log(JSON.stringify(await exerciseSourcePublisher(resolve(prefix), resolve(report))));
+    } else if (command === 'readiness' && !report) {
       const verdict = await qualifySourcePublisher(resolve(prefix ?? tmpdir()));
       console.log(JSON.stringify(verdict, null, 2));
       if (verdict.status !== 'publisher-qualified') process.exitCode = 1;
     } else
       throw new Error(
-        'Usage: source-publisher.mjs prepare PREFIX | audit PREFIX REPORT | readiness [OUTPUT_PARENT]',
+        'Usage: source-publisher.mjs prepare PREFIX | audit PREFIX REPORT | compatibility PREFIX REPORT | readiness [OUTPUT_PARENT]',
       );
   } catch (error) {
     console.error(`Source publisher blocked: ${error.message}`);

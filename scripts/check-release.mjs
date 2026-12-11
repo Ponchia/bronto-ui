@@ -48,8 +48,7 @@ const target = prerelease ? version.split('-')[0] : version;
 const headings = [...changelog.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
 
 // A heading owns the version only when the target appears as a complete SemVer token.
-const targetHeadingPattern = semverTokenPattern(target);
-const owning = headings.filter((h) => targetHeadingPattern.test(h));
+const owning = headings.filter((h) => h.split(/[^0-9A-Za-z.+-]+/).includes(target));
 
 if (owning.length === 0) {
   errors.push(
@@ -74,20 +73,17 @@ if (owning.length === 0) {
   }
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function semverTokenPattern(value) {
-  return new RegExp(`(^|[^0-9A-Za-z.+-])${escapeRegExp(value)}($|[^0-9A-Za-z.+-])`);
-}
-
 function jobBlock(name) {
-  const match = new RegExp(
-    `\\n  ${escapeRegExp(name)}:\\n([\\s\\S]*?)(?=\\n  [a-zA-Z0-9_-]+:\\n|\\n*$)`,
-  ).exec(`\n${releaseWorkflow}`);
-  if (!match) errors.push(`release workflow is missing ${name} job`);
-  return match?.[1] ?? '';
+  const text = `\n${releaseWorkflow}`;
+  const marker = `\n  ${name}:\n`;
+  const start = text.indexOf(marker);
+  if (start < 0) {
+    errors.push(`release workflow is missing ${name} job`);
+    return '';
+  }
+  const body = text.slice(start + marker.length);
+  const end = body.search(/\n  [a-zA-Z0-9_-]+:\n/);
+  return end < 0 ? body : body.slice(0, end);
 }
 
 function requireWorkflowMatch(label, regex) {
@@ -208,7 +204,7 @@ requireJobIncludes(
   'publish-preflight',
   preflightJob,
   'must dry-run the exact package without lifecycle scripts',
-  'node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json',
+  'node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json',
 );
 requireJobIncludes(
   'publish-preflight',
@@ -240,7 +236,7 @@ requireJobIncludes(
   'publish-npm',
   publishJob,
   'must publish with scripts disabled and an explicit dist-tag',
-  'node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" publish --ignore-scripts --tag "$dist_tag"',
+  'node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" publish --ignore-scripts --tag "$dist_tag"',
 );
 requireJobIncludes(
   'publish-npm',
@@ -302,7 +298,7 @@ requireJobIncludes(
   'validate',
   validateJob,
   'must prove package assembly with the same locked CLI that publishes',
-  'node "${RUNNER_TEMP}/bronto-publisher/source/bin/npm-cli.js" pack --dry-run --ignore-scripts --json',
+  'node "${RUNNER_TEMP}/bronto-publisher/publisher-cli.cjs" pack --dry-run --ignore-scripts --json',
 );
 requireJobIncludes(
   'publish-preflight',
@@ -444,6 +440,7 @@ for (const [label, needle] of [
 }
 for (const needle of [
   'npm-cli.js" publish',
+  'publisher-cli.cjs" publish',
   'npm ci',
   'npm install',
   'continue-on-error',
@@ -464,3 +461,10 @@ reportAndExit(errors, {
     ? `release hygiene: prerelease v${version} maps to the "${target}" CHANGELOG section and release workflow gates are intact`
     : `release hygiene: v${version} maps to a dated CHANGELOG section and release workflow gates are intact`,
 });
+
+requireJobIncludes(
+  'publish-npm',
+  publishJob,
+  'must qualify archive compatibility before publication',
+  'source-publisher.mjs compatibility',
+);
