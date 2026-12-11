@@ -1770,3 +1770,26 @@ html:has(.iframe-frame iframe) {
   scroll-behavior: auto;
   scroll-padding-block-start: 6rem;
 }
+
+/* Statistics controls are public website chrome, never part of the npm library. */
+[data-audience-preference] .audience-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block-start: 1rem;
+}
+[data-audience-preference] button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-audience-preference] button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

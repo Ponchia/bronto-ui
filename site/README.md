@@ -80,3 +80,24 @@ registered manually for `ponchia.github.io` in the personal Cloudflare account.
 The loader only runs on `https://ponchia.github.io/bronto-ui/` pages, and must
 not be enabled via automatic injection or added to the package runtime. It
 reports aggregate site traffic/performance without analytics cookies.
+
+
+## Privacy and staged audience measurement
+
+The shared footer links to `privacy/`, generated from `site/pages/privacy.html`.
+The current Cloudflare beacon remains in the published shell during the staged
+replacement. The notice describes that current state; no new collection is enabled.
+
+`site/audience-client.js` is the exact reviewed shared client (SHA-256
+`c619357d0aca700c77f21797b3df8986666992e94f99e8f5682a776ca5eec891`). Its byte identity
+and privacy behavior are checked in `test/audience-client.test.mjs`, including
+allowlisted payloads, privacy preferences, cancellation and fail-closed storage.
+Formatting preserves these shared bytes; complexity and security checks still apply.
+The website-only `site/audience.js` imports it with `enabled: false` and an exact
+87-path project allowlist in `site/audience-config.js`. Other GitHub Pages projects,
+private/unlisted paths, and the privacy page are excluded. None of these files are
+part of the npm package. Activation requires a qualified collector and controller
+authorization. The same configuration flag selects `site/pages/privacy-active.html`
+and omits the Cloudflare loader during the build, keeping the initial notice and
+collector aligned and preventing dual collection. The privacy page provides the
+local preference control without adding a pageview.

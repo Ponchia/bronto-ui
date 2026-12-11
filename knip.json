@@ -11,6 +11,7 @@
     "site/site.js",
     "site/catalog.js",
     "scripts/smoke-example.mjs",
-    "tooling/publisher/publisher-cli.cjs"
+    "tooling/publisher/publisher-cli.cjs",
+    "site/audience.js"
   ]
 }
