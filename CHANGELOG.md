@@ -5,6 +5,15 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## 0.19.4 — 2026-12-12
+
+### Fixed
+
+- Dropdowns now show a downward chevron in place of the small dot. The
+  marker moves to the left in right-to-left layouts. In forced colors,
+  the browser draws its native arrow. Field sizes and padding stay the same.
+  The default CSS bundle grows by 248 bytes, or 53 bytes after gzip.
+
 ## 0.19.3 — 2026-11-24
 
 ### Fixed
