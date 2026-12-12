@@ -264,6 +264,8 @@ try {
   for (const example of examples) {
     const path = `examples/${example.key}/index.html`;
     const html = new JSDOM(await readFile(join(built, path), 'utf8'));
+    assert.ok(example.pageTitle?.trim(), path);
+    assert.equal(html.window.document.title, `${example.pageTitle} — Bronto UI`, path);
     if (example.starter) {
       const { directory, entry } = example.starter;
       assert(

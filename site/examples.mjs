@@ -3,6 +3,7 @@ export const examples = [
   {
     key: 'workspace',
     name: 'Evidence workspace',
+    pageTitle: 'Build an evidence review workspace with HTML and CSS',
     eyebrow: 'INSPECTABLE TOOLS',
     desc: 'Compare observations, inspect a captured source, record a review, and print the evidence in one coherent interface.',
     story:
@@ -28,8 +29,9 @@ export const examples = [
   {
     key: 'operations',
     name: 'Operations dashboard',
+    pageTitle: 'Build an operations dashboard with HTML and CSS',
     eyebrow: 'APPLICATION UI',
-    desc: 'A full service shell with navigation, workload status, tables, filters, and operational feedback.',
+    desc: 'Inspect the HTML and CSS for a service dashboard with workload tables, filters, navigation and status feedback. Open the live demo or follow the source.',
     story:
       'The same interface grammar works across services. This example assembles familiar pieces into a practical control surface without a component runtime.',
     tech: ['Application shell', 'Metrics & tables', 'Status and feedback'],
@@ -44,8 +46,9 @@ export const examples = [
   {
     key: 'reports',
     name: 'Reliability report',
+    pageTitle: 'Create a printable reliability report in HTML and CSS',
     eyebrow: 'STATIC REPORT',
-    desc: 'An evidence-oriented, print-ready platform report, rendered from ordinary HTML and CSS.',
+    desc: 'Build a printable HTML report with a timeline, tables and supporting evidence. Inspect the CSS and try printing the example to PDF without JavaScript.',
     story:
       'A finished decision report with explicit claims, supporting evidence, timelines, and data context. It works without JavaScript and can be printed as a PDF.',
     tech: ['Readable editorial layout', 'Evidence & provenance', 'Print and PDF'],
@@ -60,6 +63,7 @@ export const examples = [
   {
     key: 'theming',
     name: 'Theme playground',
+    pageTitle: 'Test CSS theme colors and contrast',
     eyebrow: 'DESIGN SYSTEM',
     desc: 'Change the accent, inspect generated color roles, and validate contrast without rebuilding your components.',
     story:
