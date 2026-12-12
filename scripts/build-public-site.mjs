@@ -418,9 +418,17 @@ for (const ex of examples) {
   await mkdir(dirname(target), { recursive: true });
   await writeFile(
     target,
-    rendered(outFile, 'examples', `${ex.name} — Bronto UI`, ex.desc, renderExample(ex, p)),
+    rendered(outFile, 'examples', `${ex.pageTitle} — Bronto UI`, ex.desc, renderExample(ex, p)),
   );
 }
+const guideSummaries = {
+  'getting-started/first-component':
+    'Install Bronto UI in a Vite project, import the stylesheet and build your first card with HTML. Check the markup before adding more components.',
+  'getting-started/react-solid':
+    'Use Bronto UI in React and Solid. Mount interactions after the DOM exists, clean them up and avoid duplicate listeners in React Strict Mode.',
+  reporting:
+    'Create a readable report with semantic HTML, tables and figures. See how the report styles work on screen and in print.',
+};
 for (const doc of docs) {
   const seenHeadings = new Set();
   const markdown = new Marked({
@@ -469,7 +477,8 @@ for (const doc of docs) {
       outFile,
       'docs',
       `${doc.title} — Bronto UI documentation`,
-      `Documentation for ${doc.title} in Bronto UI: patterns, usage notes, examples, and technical details.`,
+      guideSummaries[doc.stem] ??
+        `Documentation for ${doc.title} in Bronto UI: patterns, usage notes, examples, and technical details.`,
       contents,
     ),
   );
