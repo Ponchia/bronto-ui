@@ -93,7 +93,7 @@ replacement. The notice describes that current state; no new collection is enabl
 and privacy behavior are checked in `test/audience-client.test.mjs`, including
 allowlisted payloads, privacy preferences, cancellation and fail-closed storage.
 Formatting preserves these shared bytes; complexity and security checks still apply.
-The website-only `site/audience.js` imports it with `enabled: false` and an exact
+The website-only `site/audience.js` imports it with `enabled: true` and an exact
 87-path project allowlist in `site/audience-config.js`. Other GitHub Pages projects,
 private/unlisted paths, and the privacy page are excluded. None of these files are
 part of the npm package. Activation requires a qualified collector and controller
