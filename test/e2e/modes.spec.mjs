@@ -58,6 +58,17 @@ test('forced-colors: the keyboard focus ring is re-asserted', async ({ page }) =
   expect(parseFloat(o.width)).toBeGreaterThanOrEqual(2);
 });
 
+test('forced-colors: selects restore the native arrow when gradients disappear', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/demo/');
+  const select = page.locator('[data-shot="form"] select.ui-select');
+  await expect(select).toBeVisible();
+  await expect(select).not.toHaveCSS('appearance', 'none');
+  await expect(select).toHaveCSS('background-image', 'none');
+});
+
 test('forced-colors: the active app-nav link keeps a non-colour current-page cue', async ({
   page,
 }) => {

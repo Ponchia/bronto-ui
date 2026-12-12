@@ -44,16 +44,32 @@
 
 .ui-select {
   appearance: none;
-  background-image: radial-gradient(var(--text-dim) 1.5px, transparent 1.5px);
-  background-position: right 0.75rem center;
+
+  /* Overlap the two strokes by one pixel so the chevron has a continuous tip. */
+  background-image:
+    linear-gradient(45deg, transparent 37%, var(--text-dim) 40% 60%, transparent 63%),
+    linear-gradient(-45deg, transparent 37%, var(--text-dim) 40% 60%, transparent 63%);
+  background-position:
+    right calc(0.75rem + 5px) center,
+    right 0.75rem center;
   background-repeat: no-repeat;
-  background-size: 5px 5px;
+  background-size: 6px 6px;
   padding-inline-end: 1.8rem;
 }
 
 /* background-position has no logical form — mirror the marker for RTL. */
 [dir='rtl'] .ui-select {
-  background-position: left 0.75rem center;
+  background-position:
+    left 0.75rem center,
+    left calc(0.75rem + 5px) center;
+}
+
+/* Forced colors can suppress gradients. Let the browser draw its own arrow. */
+@media (forced-colors: active) {
+  .ui-select {
+    appearance: auto;
+    background-image: none;
+  }
 }
 
 .ui-input:focus,
