@@ -1,6 +1,6 @@
 // Activate only with the verified collector and a matching published privacy notice.
 export const audienceConfig = {
-  enabled: false,
+  enabled: true,
   site: 'bronto-ui',
   origins: ['https://ponchia.github.io'],
   paths: [

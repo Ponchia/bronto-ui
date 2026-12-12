@@ -181,13 +181,13 @@ test('failed requests are omitted without a retry and destroy cancels pending wo
   assert.equal(f.handlers.size, 0);
 });
 
-test('shipped client preserves the reviewed shared bytes and remains inactive for this site', () => {
+test('shipped client preserves reviewed bytes and only counts eligible project pages', () => {
   const bytes = readFileSync(new URL('../site/audience-client.js', import.meta.url));
   assert.equal(
     createHash('sha256').update(bytes).digest('hex'),
     'c619357d0aca700c77f21797b3df8986666992e94f99e8f5682a776ca5eec891',
   );
-  assert.equal(audienceConfig.enabled, false);
+  assert.equal(audienceConfig.enabled, true);
   assert.equal(audienceConfig.site, 'bronto-ui');
   assert.deepEqual(audienceConfig.origins, ['https://ponchia.github.io']);
   assert.equal(audienceConfig.paths.length, 87);
@@ -209,7 +209,16 @@ test('shipped client preserves the reviewed shared bytes and remains inactive fo
       pathname: '/bronto-ui/',
     },
   });
-  const inactive = createAudienceMeasurement(audienceConfig, f.environment);
-  assert.equal(inactive.pageview('/bronto-ui/'), false);
-  assert.equal(f.requests.length, 0);
+  const client = createAudienceMeasurement(audienceConfig, f.environment);
+  assert.equal(client.pageview('/bronto-ui/'), true);
+  assert.equal(f.requests[0].options.body.get('site'), 'bronto-ui');
+  for (const path of ['/bronto-ui/privacy/', '/bronto-annotations/']) {
+    f.environment.location.pathname = path;
+    assert.equal(client.pageview(path), false);
+  }
+  client.setDisabled(true);
+  f.environment.location.pathname = '/bronto-ui/docs/';
+  assert.equal(client.pageview('/bronto-ui/docs/'), false);
+  assert.equal(f.requests.length, 1);
+  client.destroy();
 });
