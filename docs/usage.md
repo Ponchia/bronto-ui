@@ -735,6 +735,20 @@ separate breaking minor, 0.20 or later, after consumer acceptance. Follow the
 
 ## Forms: the contracts the markup alone won't tell you
 
+For a short choice in a toolbar, pair `ui-select` with `ui-select--sm`
+(`cls.selectSm`). The select sizes to its options and keeps a minimum height
+of 1.75rem. Coarse pointers retain the full touch target. Use `background-color`
+to change the surface. An unlayered `background` shorthand resets the chevron
+image even when the rule only specifies a color.
+
+```html
+<select class="ui-select ui-select--sm" aria-label="Text alignment">
+  <option>Start</option>
+  <option>Center</option>
+  <option>End</option>
+</select>
+```
+
 - **Disabled — pick one mechanism.** Use the native `disabled` attribute for a
   genuinely inert control (`ui-input`, `ui-select`, `ui-textarea`, `ui-switch`
   /`ui-check`/`ui-segmented` wrapping a native input, `ui-range`, `ui-file`,

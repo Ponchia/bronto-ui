@@ -57,6 +57,15 @@
   padding-inline-end: 1.8rem;
 }
 
+/* Size to the choices in a toolbar. The coarse-pointer floor below still applies. */
+.ui-select--sm {
+  font-size: var(--text-xs);
+  inline-size: auto;
+  max-inline-size: 100%;
+  min-block-size: 1.75rem;
+  padding-block: 0.25rem;
+}
+
 /* background-position has no logical form — mirror the marker for RTL. */
 [dir='rtl'] .ui-select {
   background-position:

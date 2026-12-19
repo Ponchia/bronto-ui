@@ -346,6 +346,8 @@ test.describe('coarse-pointer touch targets', () => {
       expect(coarse, 'expected the emulated context to report a coarse pointer').toBe(true);
 
       const sizes = await page.evaluate(() => {
+        const compact = document.querySelector('[data-shot="form"] select.ui-select');
+        compact.classList.add('ui-select--sm');
         const measure = (sel) => {
           const el = document.querySelector(sel);
           return el ? el.getBoundingClientRect().height : 0;
@@ -359,6 +361,7 @@ test.describe('coarse-pointer touch targets', () => {
         return {
           button: measure('.ui-button'),
           input: measure('.ui-input'),
+          compactSelect: compact.getBoundingClientRect().height,
           alertClose: measure('.ui-alert__close'),
           breadcrumbLink: measureBox('.ui-breadcrumb__item a'),
           footerLink: measureBox('.ui-sitefooter__links a'),
@@ -377,6 +380,7 @@ test.describe('coarse-pointer touch targets', () => {
       const why = `(root font-size ${sizes.rootFontSize}px)`;
       expect(sizes.button, `button ${why}`).toBeGreaterThanOrEqual(TAP_TARGET);
       expect(sizes.input, `input ${why}`).toBeGreaterThanOrEqual(TAP_TARGET);
+      expect(sizes.compactSelect, `compact select ${why}`).toBeGreaterThanOrEqual(TAP_TARGET);
       expect(sizes.alertClose, `alert close ${why}`).toBeGreaterThanOrEqual(TAP_TARGET);
       for (const [name, box] of [
         ['breadcrumb link', sizes.breadcrumbLink],

@@ -5,6 +5,14 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Added
+
+- Pair `.ui-select--sm` with `.ui-select` for compact toolbar choices.
+  The select sizes to its options and retains the touch target on coarse
+  pointers. The default CSS bundle grows by 123 bytes, or 23 bytes after gzip.
+
 ## 0.19.5 — 2026-12-19
 
 ### Fixed

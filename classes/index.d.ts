@@ -108,6 +108,7 @@ export declare const cls: {
   readonly label: 'ui-label';
   readonly input: 'ui-input';
   readonly select: 'ui-select';
+  readonly selectSm: 'ui-select--sm';
   readonly textarea: 'ui-textarea';
   readonly search: 'ui-search';
   readonly check: 'ui-check';
