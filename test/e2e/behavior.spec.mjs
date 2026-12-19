@@ -31,6 +31,32 @@ async function openBehaviorSandbox(page) {
   await page.setContent('<!doctype html><html><body></body></html>');
 }
 
+test('compact selects fit a toolbar and preserve the native choice and chevron', async ({
+  page,
+}) => {
+  await page.goto('/package.json');
+  await page.setContent(`
+    <!doctype html>
+    <link rel="stylesheet" href="/dist/bronto.css">
+    <div style="width: 320px">
+      <select class="ui-select" aria-label="Default"><option>Start</option></select>
+      <select class="ui-select ui-select--sm" aria-label="Alignment" style="background-color: var(--panel)">
+        <option>Start</option><option>Center</option>
+      </select>
+    </div>
+  `);
+  const normal = page.getByLabel('Default');
+  const compact = page.getByLabel('Alignment');
+  const full = await normal.boundingBox();
+  const small = await compact.boundingBox();
+  expect(full.width).toBe(320);
+  expect(small.width).toBeLessThan(full.width);
+  expect(small.height).toBeLessThan(full.height);
+  await expect(compact).toHaveCSS('background-image', /linear-gradient/);
+  await compact.selectOption({ label: 'Center' });
+  await expect(compact).toHaveValue('Center');
+});
+
 test('RTL actually mirrors interactive controls (not just box model)', async ({ page }) => {
   await open(page);
   const sel = '.ui-switch input:checked + .ui-switch__track .ui-switch__thumb';

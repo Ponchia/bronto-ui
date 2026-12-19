@@ -115,6 +115,7 @@ export const cls = Object.freeze({
   label: 'ui-label',
   input: 'ui-input',
   select: 'ui-select',
+  selectSm: 'ui-select--sm',
   textarea: 'ui-textarea',
   search: 'ui-search',
   check: 'ui-check',
