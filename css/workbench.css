@@ -9,7 +9,8 @@
    ========================================================================== */
 
 /* --- Inspector — a panel of details for the selected object. --- */
-.ui-inspector {
+/* Leave a closed dialog's native display rule in control. */
+.ui-inspector:where(:not(dialog), [open]) {
   container: bronto-inspector / inline-size;
   background: var(--panel);
   border: 1px solid var(--line);
