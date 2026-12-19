@@ -8,8 +8,8 @@
    Not imported by core.css.
    ========================================================================== */
 
-/* --- Inspector — a panel of details for the selected object. --- */
-.ui-inspector {
+/* --- Inspector — leave closed dialogs to the browser's native display rule. --- */
+.ui-inspector:where(:not(dialog), [open]) {
   container: bronto-inspector / inline-size;
   background: var(--panel);
   border: 1px solid var(--line);

@@ -5,6 +5,13 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Fixed
+
+- A native dialog with `.ui-inspector` stays hidden until opened and hides
+  again on close. Open dialogs and ordinary inspector panels keep their grid.
+
 ## 0.19.4 — 2026-12-12
 
 ### Fixed

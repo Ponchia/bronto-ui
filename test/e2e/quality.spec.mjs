@@ -95,6 +95,22 @@ test('quality — opt-in showcase leaves are loaded and applied', async ({ page 
   await expect(page.locator('.ui-splitter').first()).toHaveCSS('display', 'grid');
 });
 
+test('an inspector dialog only lays out its grid while open', async ({ page }) => {
+  await page.goto('/demo/');
+  await page.evaluate(() => {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'ui-inspector';
+    dialog.textContent = 'Inspector';
+    document.body.append(dialog);
+  });
+  const inspector = page.locator('dialog.ui-inspector');
+  await expect(inspector).toBeHidden();
+  await inspector.evaluate((dialog) => dialog.showModal());
+  await expect(inspector).toHaveCSS('display', 'grid');
+  await inspector.evaluate((dialog) => dialog.close());
+  await expect(inspector).toBeHidden();
+});
+
 // The kitchen-sink annotation figure is a hand-placed SVG (subject/connector/
 // note grammar on a real chart). The outer <svg> is `overflow: hidden`, so a
 // note positioned past the viewBox is silently clipped — invisible to the
