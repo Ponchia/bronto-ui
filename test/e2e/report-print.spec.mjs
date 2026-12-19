@@ -116,9 +116,10 @@ test('exported PDF is multi-page, carries the module figure, and never overprint
       ])
       .sort((a, b) => a[1] - b[1] || a[0] - b[0]);
 
-    // ui-report__caption text-transforms to uppercase and the print engine
-    // extracts rendered glyphs, so match case-insensitively.
-    if (boxes.some(([, , , , s]) => s.toLowerCase().includes(SENTINEL))) sentinelSeen = true;
+    // A font can split "module-figure-rendered" into three PDF runs at the
+    // fi ligature. Preserve real whitespace and line breaks in document order.
+    const text = content.items.map((item) => item.str + (item.hasEOL ? '\n' : '')).join('');
+    if (text.toLowerCase().includes(SENTINEL)) sentinelSeen = true;
 
     for (let i = 0; i < boxes.length; i++) {
       const [x1, y1, x2, y2, s] = boxes[i];
