@@ -184,3 +184,58 @@ test('a same-document view transition runs to completion where supported (else d
   // Chromium runs it; engines without the API degrade to a plain DOM update.
   expect(['1', 'unsupported']).toContain(result);
 });
+
+test('a menu fades in where it opens, without moving its box', async ({ page }) => {
+  await open(page);
+  const result = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const menu = document.createElement('div');
+        menu.className = 'ui-menu ui-menu--at-pointer';
+        menu.style.left = '40px';
+        menu.style.top = '40px';
+        menu.innerHTML = '<button class="ui-menu__item" type="button">Duplicate</button>';
+        document.body.append(menu);
+        // The box a host measures in the frame the menu opens, to clamp it
+        // to the viewport, must be the box it settles in.
+        const opening = menu.getBoundingClientRect();
+        const entrance = menu
+          .getAnimations()
+          .map((animation) => animation.transitionProperty)
+          .filter(Boolean);
+        setTimeout(() => {
+          const settled = menu.getBoundingClientRect();
+          const opacity = getComputedStyle(menu).opacity;
+          menu.remove();
+          resolve({
+            entrance,
+            starting: 'CSSStartingStyleRule' in window,
+            moved:
+              opening.left !== settled.left ||
+              opening.top !== settled.top ||
+              opening.width !== settled.width ||
+              opening.height !== settled.height,
+            opacity,
+          });
+        }, 400);
+      }),
+  );
+  expect(result.moved).toBe(false);
+  expect(result.opacity).toBe('1');
+  // An engine without @starting-style shows the menu at once, as before.
+  if (result.starting) expect(result.entrance).toEqual(['opacity']);
+});
+
+test('a menu opens at once under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  const entrance = await page.evaluate(() => {
+    const menu = document.createElement('div');
+    menu.className = 'ui-menu ui-menu--at-pointer';
+    document.body.append(menu);
+    const running = menu.getAnimations().length;
+    menu.remove();
+    return running;
+  });
+  expect(entrance).toBe(0);
+});

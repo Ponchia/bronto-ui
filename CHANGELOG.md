@@ -5,6 +5,16 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Changed
+
+- A `.ui-menu` fades in over `--duration-fast` when it opens, in place, as
+  popovers and dialogs already ease in. It does not move or scale, so a host
+  that measures the menu as it opens, to keep it in the viewport, measures the
+  box it settles in. It closes at once. Reduced motion keeps the instant open.
+  The default CSS bundle grows by 149 bytes, or 17 bytes after gzip.
+
 ## 0.19.6 — 2026-12-20
 
 ### Added
