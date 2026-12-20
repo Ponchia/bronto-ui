@@ -33,6 +33,9 @@ actually good?). They have different answers.
   (see below).
 - **Contrast:** `data-contrast="high"` + `prefers-contrast`.
 - **Density:** `data-density="compact|comfortable"`.
+- **Elevation:** `data-elevation="soft"` — a soft shadow and a hairline edge
+  for floating surfaces instead of the flat ring (added in 0.19.6; yields to
+  the contrast axis).
 
 This is the pattern the leaders converged on (Material 3 tonal + contrast axis;
 GitHub Primer's base × {dimmed, high-contrast, colorblind}; Radix light/dark

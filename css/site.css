@@ -232,7 +232,7 @@
 
 .ui-sitemenu__panel {
   background: var(--panel-strong);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised);
   display: grid;

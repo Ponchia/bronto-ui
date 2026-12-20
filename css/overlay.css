@@ -8,7 +8,7 @@
 
 .ui-modal {
   background: var(--panel-strong);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-raised);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-raised);
   color: var(--text);
@@ -235,7 +235,7 @@ html:has(dialog.ui-modal[open]) {
    the border, the radius and the shadow to get one. */
 .ui-menu {
   background: var(--panel-strong);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised);
   display: grid;
@@ -350,7 +350,7 @@ html:has(dialog.ui-modal[open]) {
 
 .ui-combobox__list {
   background: var(--panel-strong);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised);
   display: grid;

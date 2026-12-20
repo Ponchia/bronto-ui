@@ -168,6 +168,21 @@ on `.ui-button` unless every intermediate readable state is verified.
   It only affects the dark theme and is a CSS-only preset (not in the JS token
   model), so it never blacks out the light theme. See
   [ADR-0003](adr/0003-theme-model.md) for the theme-model rationale.
+- **Elevation** — a surface that floats above the page (`ui-menu`,
+  `ui-popover`, `ui-modal`, `ui-toast`, `ui-combobox__list`,
+  `ui-sitemenu__panel`, `ui-selectionbar`) draws a strong 1px border,
+  `--line-raised`, plus the 1px ring of `--shadow-raised`. Together they read
+  as a crisp 2px outline. For an app whose chrome floats over busy content,
+  such as a canvas, map or editor, opt in with `data-elevation="soft"` on
+  `:root`. The edge thins to a translucent hairline and a two-layer shadow
+  carries the lift, with a deeper shadow in the dark theme. It applies only
+  without a contrast preference: `prefers-contrast` and `data-contrast="high"`
+  keep the ring, and forced colors drop shadows anyway. An interactive card's
+  hover lift reads the same shadow. The preset is CSS-only, like
+  `data-density`. Your own floating chrome joins it by using
+  `border-color: var(--line-raised)` and `box-shadow: var(--shadow-raised)`.
+  A colorway may look better flat; the host decides when to set the
+  attribute.
 - **Radius** — `--radius-sm … --radius-xl`, `--radius-pill`. The Nothing
   default is near-sharp; raise these for a softer brand.
 - **Tap targets** — `--tap-target` (44px, WCAG 2.5.5 / iOS HIG / Material) is

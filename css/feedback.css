@@ -250,7 +250,7 @@
     opacity var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
   background: var(--panel-strong);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised);
   color: var(--text-soft);
@@ -455,7 +455,7 @@
    way. */
 .ui-popover {
   background: var(--panel-strong);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised);
   color: var(--text-soft);

@@ -1420,6 +1420,65 @@
           }
         }
       },
+      "line": {
+        "raised": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.658824,
+              0.658824,
+              0.635294
+            ],
+            "alpha": 1,
+            "hex": "#a8a8a2"
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line-raised",
+              "authoredValue": "var(--line-strong)"
+            }
+          }
+        },
+        "DEFAULT": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.847059,
+              0.847059,
+              0.831373
+            ],
+            "alpha": 1,
+            "hex": "#d8d8d4"
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line",
+              "authoredValue": "#d8d8d4"
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.658824,
+              0.658824,
+              0.635294
+            ],
+            "alpha": 1,
+            "hex": "#a8a8a2"
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line-strong",
+              "authoredValue": "#a8a8a2"
+            }
+          }
+        }
+      },
       "edge": {
         "DEFAULT": {
           "$type": "color",
@@ -1554,46 +1613,6 @@
             "com.ponchia.css": {
               "variable": "--panel-soft",
               "authoredValue": "#ececea"
-            }
-          }
-        }
-      },
-      "line": {
-        "DEFAULT": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.847059,
-              0.847059,
-              0.831373
-            ],
-            "alpha": 1,
-            "hex": "#d8d8d4"
-          },
-          "$extensions": {
-            "com.ponchia.css": {
-              "variable": "--line",
-              "authoredValue": "#d8d8d4"
-            }
-          }
-        },
-        "strong": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.658824,
-              0.658824,
-              0.635294
-            ],
-            "alpha": 1,
-            "hex": "#a8a8a2"
-          },
-          "$extensions": {
-            "com.ponchia.css": {
-              "variable": "--line-strong",
-              "authoredValue": "#a8a8a2"
             }
           }
         }
@@ -2645,6 +2664,65 @@
           }
         }
       },
+      "line": {
+        "raised": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.333333,
+              0.333333,
+              0.333333
+            ],
+            "alpha": 1,
+            "hex": "#555555"
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line-raised",
+              "authoredValue": "var(--line-strong)"
+            }
+          }
+        },
+        "DEFAULT": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.219608,
+              0.219608,
+              0.219608
+            ],
+            "alpha": 1,
+            "hex": "#383838"
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line",
+              "authoredValue": "#383838"
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.333333,
+              0.333333,
+              0.333333
+            ],
+            "alpha": 1,
+            "hex": "#555555"
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line-strong",
+              "authoredValue": "#555555"
+            }
+          }
+        }
+      },
       "edge": {
         "DEFAULT": {
           "$type": "color",
@@ -2779,46 +2857,6 @@
             "com.ponchia.css": {
               "variable": "--panel-soft",
               "authoredValue": "#242424"
-            }
-          }
-        }
-      },
-      "line": {
-        "DEFAULT": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.219608,
-              0.219608,
-              0.219608
-            ],
-            "alpha": 1,
-            "hex": "#383838"
-          },
-          "$extensions": {
-            "com.ponchia.css": {
-              "variable": "--line",
-              "authoredValue": "#383838"
-            }
-          }
-        },
-        "strong": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.333333,
-              0.333333,
-              0.333333
-            ],
-            "alpha": 1,
-            "hex": "#555555"
-          },
-          "$extensions": {
-            "com.ponchia.css": {
-              "variable": "--line-strong",
-              "authoredValue": "#555555"
             }
           }
         }

@@ -12,6 +12,15 @@
 - Pair `.ui-select--sm` with `.ui-select` for compact toolbar choices.
   The select sizes to its options and retains the touch target on coarse
   pointers. The default CSS bundle grows by 123 bytes, or 23 bytes after gzip.
+- Opt in to soft elevation with `data-elevation="soft"` on `:root`. Menus,
+  popovers, dialogs, toasts, combobox lists, the site menu panel and the
+  selection bar then trade the flat 2px outline for a translucent hairline
+  edge and a two-layer shadow, deeper in the dark theme. A contrast preference
+  or `data-contrast="high"` keeps the ring. Those surfaces now draw their
+  border with the new `--line-raised` token, which defaults to `--line-strong`,
+  so nothing changes without the attribute. A host's own floating chrome joins
+  the preset through `--line-raised` and `--shadow-raised`. The default CSS
+  bundle grows by 797 bytes, or 119 bytes after gzip.
 
 ## 0.19.5 — 2026-12-19
 
