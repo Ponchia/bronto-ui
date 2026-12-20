@@ -261,6 +261,25 @@ html:has(dialog.ui-modal[open]) {
   z-index: var(--z-popover);
 }
 
+/* Entrance: a fast fade, in place. A menu that appears in one frame reads as
+   a glitch beside popovers and dialogs that ease in. Opacity only, unlike the
+   popover's rise: a host places its menu by measuring it as it opens (clamped
+   to the viewport, flipped above its trigger), and a moving entrance would
+   hand that measurement a shifted, shrunken box. A pointer menu also belongs
+   where the pointer is. No exit fade: a menu mostly closes because its item
+   ran, and a fading surface would cover the result. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-menu {
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  @starting-style {
+    .ui-menu {
+      opacity: 0;
+    }
+  }
+}
+
 .ui-menu__label {
   color: var(--text-dim);
   font-family: var(--sans);
