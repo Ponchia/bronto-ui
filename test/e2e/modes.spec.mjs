@@ -326,8 +326,11 @@ test('elevation=soft: floating surfaces trade the ring for a soft shadow; contra
 
   await set({ 'data-contrast': null });
   await page.emulateMedia({ contrast: 'more' });
-  const prefersMore = await read();
-  expect(prefersMore.shadow).toMatch(/0px 0px 0px 1px$/);
+  // Firefox ignores contrast emulation; assert only where the query holds.
+  if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) {
+    const prefersMore = await read();
+    expect(prefersMore.shadow).toMatch(/0px 0px 0px 1px$/);
+  }
 });
 
 test('theme toggle thumb reflects OS dark when data-theme is absent', async ({ page }) => {
