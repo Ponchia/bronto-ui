@@ -281,6 +281,7 @@ test('surface=oled: dark surfaces flip to true black; the readable text token is
 
 test('elevation=soft: floating surfaces trade the ring for a soft shadow; contrast keeps the ring', async ({
   page,
+  browserName,
 }) => {
   // A convenience preset like data-surface: smoke that it reaches a raised
   // surface in both themes and yields to both contrast signals.
@@ -324,13 +325,13 @@ test('elevation=soft: floating surfaces trade the ring for a soft shadow; contra
   const highContrast = await read();
   expect(highContrast.shadow).toMatch(/0px 0px 0px 1px$/); // the ring wins
 
+  // Firefox's emulated contrast reaches matchMedia but not its stylesheets,
+  // so the OS-signal step runs where emulation is faithful.
+  if (browserName === 'firefox') return;
   await set({ 'data-contrast': null });
   await page.emulateMedia({ contrast: 'more' });
-  // Firefox ignores contrast emulation; assert only where the query holds.
-  if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) {
-    const prefersMore = await read();
-    expect(prefersMore.shadow).toMatch(/0px 0px 0px 1px$/);
-  }
+  const prefersMore = await read();
+  expect(prefersMore.shadow).toMatch(/0px 0px 0px 1px$/);
 });
 
 test('theme toggle thumb reflects OS dark when data-theme is absent', async ({ page }) => {
