@@ -1112,6 +1112,32 @@
           }
         },
         {
+          "name": "line/raised",
+          "type": "COLOR",
+          "sourceCssVariable": "--line-raised",
+          "valuesByMode": {
+            "light": {
+              "r": 0.658824,
+              "g": 0.658824,
+              "b": 0.635294,
+              "a": 1
+            },
+            "dark": {
+              "r": 0.333333,
+              "g": 0.333333,
+              "b": 0.333333,
+              "a": 1
+            }
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--line-raised",
+              "value": "#a8a8a2",
+              "darkValue": "#555555"
+            }
+          }
+        },
+        {
           "name": "line/strong",
           "type": "COLOR",
           "sourceCssVariable": "--line-strong",

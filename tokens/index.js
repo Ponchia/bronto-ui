@@ -144,6 +144,11 @@ export const cssVars = {
     '--surface-muted': 'var(--panel-soft)',
     '--border': 'var(--line)',
     '--border-strong': 'var(--line-strong)',
+    // The border of a surface that floats above the page: a menu, popover,
+    // dialog, toast or selection bar. It is the strong hairline, so the flat
+    // default is unchanged. The soft elevation preset ([data-elevation='soft']
+    // in css/tokens.css) thins it, because its shadow then carries the lift.
+    '--line-raised': 'var(--line-strong)',
     // A line that carries meaning: a relationship between nodes, a connector
     // or annotation leader, a bracket mark. The hairlines (--line,
     // --line-strong) are decorative borders that WCAG 1.4.11 exempts; this is

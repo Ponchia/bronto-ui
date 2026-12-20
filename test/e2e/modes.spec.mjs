@@ -279,6 +279,61 @@ test('surface=oled: dark surfaces flip to true black; the readable text token is
   expect(v.oled.text).toBe('#e6e6e6'); // text untouched — stays the readable token
 });
 
+test('elevation=soft: floating surfaces trade the ring for a soft shadow; contrast keeps the ring', async ({
+  page,
+  browserName,
+}) => {
+  // A convenience preset like data-surface: smoke that it reaches a raised
+  // surface in both themes and yields to both contrast signals.
+  await page.emulateMedia({ contrast: 'no-preference' });
+  await page.goto('/demo/', { waitUntil: 'networkidle' });
+  const read = () =>
+    page.evaluate(() => {
+      const menu = document.createElement('div');
+      menu.className = 'ui-menu';
+      document.body.append(menu);
+      const s = getComputedStyle(menu);
+      const out = { border: s.borderTopColor, shadow: s.boxShadow };
+      menu.remove();
+      return out;
+    });
+  const set = (attrs) =>
+    page.evaluate((next) => {
+      const root = document.documentElement;
+      for (const [name, value] of Object.entries(next)) {
+        if (value === null) root.removeAttribute(name);
+        else root.setAttribute(name, value);
+      }
+    }, attrs);
+
+  await set({ 'data-theme': 'light', 'data-elevation': null, 'data-contrast': null });
+  const flat = await read();
+  // The flat default: an opaque strong border plus a 1px spread ring.
+  expect(flat.shadow).toMatch(/0px 0px 0px 1px$/);
+
+  await set({ 'data-elevation': 'soft' });
+  const soft = await read();
+  expect(soft.shadow).not.toBe(flat.shadow);
+  expect(soft.shadow).toContain('10px 28px -10px'); // the wide ambient layer
+  expect(soft.border).not.toBe(flat.border); // the edge thins to a hairline
+
+  await set({ 'data-theme': 'dark' });
+  const softDark = await read();
+  expect(softDark.shadow).toContain('12px 32px -8px'); // deeper in the dark theme
+
+  await set({ 'data-contrast': 'high' });
+  const highContrast = await read();
+  expect(highContrast.shadow).toMatch(/0px 0px 0px 1px$/); // the ring wins
+
+  // Firefox's emulated contrast reaches matchMedia but not its stylesheets,
+  // so the OS-signal step runs where emulation is faithful.
+  if (browserName === 'firefox') return;
+  await set({ 'data-contrast': null });
+  await page.emulateMedia({ contrast: 'more' });
+  const prefersMore = await read();
+  expect(prefersMore.shadow).toMatch(/0px 0px 0px 1px$/);
+});
+
 test('theme toggle thumb reflects OS dark when data-theme is absent', async ({ page }) => {
   // `applyStoredTheme()` intentionally leaves data-theme absent when there is
   // no stored preference so the token layer follows prefers-color-scheme. The

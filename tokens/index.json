@@ -95,6 +95,7 @@
       "--surface-muted": "var(--panel-soft)",
       "--border": "var(--line)",
       "--border-strong": "var(--line-strong)",
+      "--line-raised": "var(--line-strong)",
       "--edge": "var(--text-dim)"
     },
     "light": {
@@ -263,6 +264,7 @@
       "surface-muted": "var(--panel-soft)",
       "border": "var(--line)",
       "border-strong": "var(--line-strong)",
+      "line-raised": "var(--line-strong)",
       "edge": "var(--text-dim)"
     },
     "color": {

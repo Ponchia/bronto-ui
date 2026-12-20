@@ -230,6 +230,10 @@
       "description": "Theme token. Light: `#d8d8d4` · Dark: `#383838`"
     },
     {
+      "name": "--line-raised",
+      "description": "Global scale token. Value: `var(--line-strong)`"
+    },
+    {
       "name": "--line-strong",
       "description": "Theme token. Light: `#a8a8a2` · Dark: `#555555`"
     },

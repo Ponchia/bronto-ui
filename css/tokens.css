@@ -126,6 +126,7 @@
   --surface-muted: var(--panel-soft);
   --border: var(--line);
   --border-strong: var(--line-strong);
+  --line-raised: var(--line-strong);
   --edge: var(--text-dim);
 }
 
@@ -339,6 +340,44 @@
     --text-dim: var(--text-soft);
     --focus-ring: var(--accent);
     --shadow-raised: 0 0 0 1px var(--text);
+  }
+}
+
+/* Soft elevation — an opt-in alternative to the flat ring for surfaces that
+   float above the page. By default a raised surface (menu, popover, dialog,
+   toast, selection bar) draws a strong 1px border plus a 1px ring, which reads
+   as a 2px outline. With data-elevation="soft" on :root, its edge thins to a
+   translucent hairline and a two-layer shadow (a contact line and a wide, low
+   ambient) carries the lift. Each scheme gets its own shadow: the dark one is
+   deeper, or it vanishes on a near-black page.
+
+   CSS-only, like the presets above. It applies only when the user has no
+   contrast preference and the host has not set data-contrast="high", so both
+   keep the crisp ring. Forced colors drop shadows on their own. Cards and
+   other in-flow surfaces are unaffected, except an interactive card's hover
+   lift, which reads --shadow-raised too. */
+@media (prefers-contrast: no-preference) {
+  :root[data-elevation='soft']:not([data-contrast='high']) {
+    --line-raised: color-mix(in oklch, var(--line-strong) 55%, transparent);
+    --shadow-raised:
+      0 1px 2px rgb(0, 0, 0, 0.06),
+      0 10px 28px -10px rgb(0, 0, 0, 0.22);
+  }
+
+  :root[data-theme='dark'][data-elevation='soft']:not([data-contrast='high']) {
+    --line-raised: color-mix(in oklch, var(--line-strong) 85%, transparent);
+    --shadow-raised:
+      0 1px 2px rgb(0, 0, 0, 0.45),
+      0 12px 32px -8px rgb(0, 0, 0, 0.7);
+  }
+}
+
+@media (prefers-contrast: no-preference) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-elevation='soft']:not([data-contrast='high']) {
+    --line-raised: color-mix(in oklch, var(--line-strong) 85%, transparent);
+    --shadow-raised:
+      0 1px 2px rgb(0, 0, 0, 0.45),
+      0 12px 32px -8px rgb(0, 0, 0, 0.7);
   }
 }
 
