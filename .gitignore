@@ -44,8 +44,10 @@ code-quality-audits/**/readiness*/
 code-quality-audits/**/visual*/
 code-quality-audits/**/browser-*.png
 
-# Local Claude Code harness state
-.claude/
+# Local Claude Code harness state. The committed settings hold only Entire's
+# capture hooks.
+.claude/*
+!.claude/settings.json
 
 # Multi-agent audit scratch (dated review writeups) — local-only, never commit
 reports-lab/

@@ -276,3 +276,15 @@ test('WebKit Noble is an independent required non-pixel workflow and Jammy retai
   assert.equal(webkitRun.status, 0, webkitRun.stderr);
   assert.equal(webkitRun.stdout.trim(), 'playwright test --project=webkit --shard=2/3');
 });
+
+test("main accepts pull requests only from this repository's dev branch", () => {
+  const script = workflowScript(
+    'release-source.yml',
+    '      - name: Require the dev branch of this repository',
+  );
+  const run = (HEAD_REPO, HEAD_REF) =>
+    runShell(script, { GITHUB_REPOSITORY: 'owner/ui', HEAD_REPO, HEAD_REF }).status;
+  assert.equal(run('owner/ui', 'dev'), 0);
+  assert.equal(run('owner/ui', 'work/change'), 1);
+  assert.equal(run('fork/ui', 'dev'), 1);
+});

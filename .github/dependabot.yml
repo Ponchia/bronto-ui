@@ -4,6 +4,7 @@ updates:
   # means no automatic upstream updates, so Dependabot owns the bumps).
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     # Version updates only; GitHub exempts security updates from cooldown.
@@ -16,6 +17,7 @@ updates:
   # Dev-only npm deps (the package itself ships zero runtime deps).
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     # Version updates only; GitHub exempts security updates from cooldown.
@@ -58,6 +60,7 @@ updates:
   # Review these updates with the release authority checks before merging.
   - package-ecosystem: npm
     directory: /tooling/publisher
+    target-branch: dev
     schedule:
       interval: weekly
     # Version updates only; GitHub exempts security updates from cooldown.

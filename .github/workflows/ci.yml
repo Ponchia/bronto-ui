@@ -1,11 +1,11 @@
-# Validation only. Runs on every PR, and on direct pushes to `main`.
+# Validation only. Runs on every PR, and on pushes to `main` and `dev`.
 #
 # We deliberately do NOT also run on every branch push: a push and its PR
 # fall in different `concurrency` groups (push ref `refs/heads/<branch>`
 # vs PR ref `refs/pull/<n>/merge`), so each branch push with an open PR
 # ran the WHOLE pipeline — e2e included — twice. PRs already cover feature
-# branches; `main` pushes still run so a direct commit is validated and
-# Pages can deploy from a green commit.
+# branches; `main` and `dev` pushes still run so each landed commit is
+# validated and Pages can deploy from a green `main` commit.
 #
 # This workflow NEVER publishes or creates a release — see release.yml,
 # which is gated on `v*` tags. Successful main CI can deploy the website
@@ -14,7 +14,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   # Manual full run: dispatch on any branch to exercise firefox + webkit
   # and the cross-browser packed examples before merging an engine-sensitive
