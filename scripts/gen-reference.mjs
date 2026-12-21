@@ -131,8 +131,8 @@ works in any framework without a binding layer:
   \`initDialog()\` for open/close triggers and focus return. Call
   \`showModal()\` to open the top layer; a CSS class is not an open state.
 - **Current page** — mark the active link with \`aria-current="page"\`; it is
-  the programmatic cue the navs honour (\`ui-sitenav\`, \`ui-app-nav\`). The
-  \`.is-active\` class is the visual-only equivalent on \`ui-app-nav\`/\`ui-tab\`;
+  the programmatic cue \`ui-sitenav\` honours. The
+  \`.is-active\` class is the visual-only equivalent on \`ui-tab\`;
   prefer \`aria-current\` so assistive tech announces the current page.
 - **Form validation wiring** — \`initFormValidation\` (\`@ponchia/ui/behaviors\`)
   reads these attributes; they ARE the contract, not styling. Markup that omits
@@ -153,10 +153,9 @@ works in any framework without a binding layer:
   forced-colors, so it ALWAYS needs an adjacent text/aria label — never ship a
   bare coloured dot as the sole signal.
 - **Opt-in component CSS** — a few classes are not in the core bundle and need
-  their leaf imported, or they render unstyled: \`ui-property\`/\`ui-readout\` →
-  \`@ponchia/ui/css/workbench.css\`; \`ui-mark\`/\`ui-bracket-note\` →
-  \`@ponchia/ui/css/marks.css\`; the analytical leaves (\`ui-annotation\`,
-  \`ui-crosshair\`, \`ui-spotlight\`, …) → their matching leaf.
+  their leaf imported, or they render unstyled: \`ui-property\` →
+  \`@ponchia/ui/css/workbench.css\`; \`ui-figure\`, \`ui-annotation\`,
+  \`ui-legend\`, … → their matching leaf.
 - **Loaders need their children** — \`ui-dotspinner\` requires exactly eight
   \`<i>\` children, \`ui-dotloader\` three \`<span>\`, and a static \`ui-dotbar\`
   lights a segment with \`<i class="is-on">\`. A childless

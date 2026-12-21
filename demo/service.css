@@ -31,8 +31,7 @@
        insets resolve to 0px there. The inline-start inset covers a landscape
        rotation that puts the cutout on the rail's side. */
     padding: max(var(--space-md), var(--safe-area-top)) var(--space-md)
-      max(var(--space-md), var(--safe-area-bottom))
-      max(var(--space-md), var(--safe-area-left));
+      max(var(--space-md), var(--safe-area-bottom)) max(var(--space-md), var(--safe-area-left));
     position: sticky;
     inset-block-start: 0;
     block-size: 100svh;

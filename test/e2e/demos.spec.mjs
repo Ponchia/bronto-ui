@@ -6,7 +6,7 @@ import { attachGuards, blocking, scan, settle, structuralIssues } from './_demo-
 /**
  * Coverage for the per-feature demo pages. The main `/demo/` kitchen sink is
  * gated by quality.spec + a11y.spec; the feature specs (annotations, legends,
- * marks, connectors, spotlight, crosshair, selection, report) assert geometry
+ * report) assert geometry
  * but never listened for console errors, uncaught exceptions, failed network
  * requests, or ran axe — so a throw on load or a 404 asset on these SVG-heavy
  * pages would not fail CI. This sweeps them with the shared guards in both
@@ -27,23 +27,10 @@ const SHOWCASE = [
   'annotations',
   'discussion',
   'legends',
-  'marks',
-  'connectors',
-  'spotlight',
-  'crosshair',
-  'selection',
-  'highlights',
   'sources',
-  'interval',
-  'clamp',
   'diff',
   'code',
-  'spark',
-  'sidenote',
-  'textref',
-  'bullet',
   'term',
-  'toc',
   'tree',
   'state',
   'generated',

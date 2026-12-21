@@ -173,12 +173,6 @@ A label/value pair, denser than `ui-key-value` and tuned for an inspector. The
 
 ## Selection bar — `.ui-selectionbar`
 
-> **Name note:** `.ui-selectionbar` is the workbench bulk-action bar (this
-> section). It is unrelated to the `.ui-sel--on` / `.ui-sel--off` /
-> `.ui-sel--maybe` selection-emphasis state classes in
-> [`css/selection.css`](./selection.md), which style host-managed selection
-> state on individual items.
-
 A raised bar of actions on the current selection: a `__count` on one side,
 `__actions` on the other. The host owns what is selected and what the actions do.
 
@@ -256,9 +250,7 @@ persistence — this leaf has no behavior.
 No recipes for the structural containers and rows; apply the classes directly
 (or read them from `cls.toolstrip`, `cls.pane`, `cls.splitter`, `cls.inspector`,
 `cls.property`, …). `ui.toolstrip()` and `ui.selectionbar()` exist only to
-compose the variant/anchor modifiers. Pair the selection bar with the
-cross-cutting
-[`ui-sel`](./selection.md) states on the selected items themselves. Bronto styles
+compose the variant/anchor modifiers. Bronto styles
 the chrome and wires the splitter affordance; the host owns hit-testing,
 persistence, pane contents, viewport semantics, and commands.
 

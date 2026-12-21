@@ -128,7 +128,6 @@ import {
 
 // cls values are literal, not widened to `string`.
 const btn: 'ui-button' = cls.button;
-const appShell: 'ui-app-shell' = cls.appShell;
 const tt: 'ui-themetoggle__button' = cls.themetoggleButton;
 const report: 'ui-report' = cls.report;
 const reportSection: 'ui-report__section' = cls.reportSection;
@@ -165,27 +164,7 @@ ui.legendSwatch({ series: 9 });
 // @ts-expect-error — invalid swatch shape rejected.
 ui.legendSwatch({ shape: 'star' });
 
-const mk: string = ui.mark({ style: 'underline', tone: 'accent', motion: 'draw' });
-const bn: string = ui.bracketNote({ tone: 'warning' });
-// @ts-expect-error — invalid mark style rejected.
-ui.mark({ style: 'wavy' });
-// @ts-expect-error — the old 'evidence' tone was renamed to 'accent' (0.5.0).
-ui.mark({ tone: 'evidence' });
-// 'success' IS a valid bracket-note tone — the factory emits ui-bracket-note--success
-// (added 0.6.0; the union now matches, gated by check:recipe-types).
-const bnSuccess: string = ui.bracketNote({ tone: 'success' });
 const mtInfo: string = ui.meter({ tone: 'info' });
-
-const conn: string = ui.connector({ tone: 'accent', dashed: true, motion: 'draw' });
-const spot: string = ui.spotlight({ ring: true });
-// @ts-expect-error — connector motion is only 'draw'.
-ui.connector({ motion: 'pulse' });
-
-const xh: string = ui.crosshair({ muted: true });
-const selOn: string = ui.sel({ state: 'on' });
-void [xh, selOn];
-// @ts-expect-error — selection state is a closed union.
-ui.sel({ state: 'highlighted' });
 
 const cite: string = ui.citation({ chip: true, state: 'verified' });
 const src: string = ui.source({ state: 'generated' });
@@ -558,7 +537,6 @@ void [
 
 void [
   btn,
-  appShell,
   tt,
   report,
   reportSection,

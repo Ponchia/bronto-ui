@@ -232,7 +232,10 @@ const SURFACES = [
     demos: ['demo/report.html', 'demo/report-standalone.html'],
     specs: [
       { file: 'test/e2e/report-print.spec.mjs', includes: ['print media demotes'] },
-      { file: 'test/e2e/render-geometry.spec.mjs', includes: ['report-kit does not turn'] },
+      {
+        file: 'test/e2e/report-primitives.spec.mjs',
+        includes: ['composes the report primitive batch'],
+      },
     ],
   }),
   surface('sources', {

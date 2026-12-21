@@ -88,7 +88,7 @@ composition guidance.
 
 Read more: [frontier primitives](./frontier-primitives.md),
 [reporting](./reporting.md#the-analytical-toolbox-in-a-report),
-[annotations](./annotations.md), [connectors](./connectors.md), and
+[annotations](./annotations.md), [connector geometry](./connectors.md), and
 [Vega](./vega.md).
 
 ## The default bundle is identity, not inventory

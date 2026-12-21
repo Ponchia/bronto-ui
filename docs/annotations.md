@@ -387,10 +387,8 @@ Annotations are not only for charts. Two report uses worth calling out:
 </svg>
 ```
 
-- **Bracketing a passage of prose belongs to marks, not here.** To bracket a
-  sentence or paragraph in running text, use `.ui-bracket-note` from the
-  [marks layer](./marks.md) — it is the prose analogue of
-  `ui-annotation--bracket`. SVG annotations are for SVG figures.
+- **SVG annotations are for SVG figures.** To set off a passage of running text,
+  use a `<blockquote>` inside `.ui-prose`.
 
 ## Sizing: the user-unit trap
 

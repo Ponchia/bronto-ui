@@ -329,7 +329,7 @@ const NAMED_CHROMATIC = new RegExp(
 
 // `color: var(--accent)` as READABLE TEXT must instead use `--accent-text` (the
 // AA-darkened ramp step): raw --accent drops to ~1.5:1 after a one-knob re-brand
-// to a paler accent (the sidenote C6 trap, which shipped green because nothing
+// to a paler accent (this once shipped green because nothing
 // gated it). Accent-as-ICON is fine — a glyph is a graphical object (3:1), not
 // small text — so exempt selectors that target an icon/glyph/pseudo-element.
 const ACCENT_AS_TEXT = /^\s*color:\s*var\(\s*--accent(?:-strong)?\s*\)\s*;?\s*$/;

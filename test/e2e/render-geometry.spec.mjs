@@ -144,25 +144,3 @@ test('multiple CSS tooltips stay positioned on their own trigger', async ({ page
     expect(item.delta, `${item.id} tooltip should be centered on its own trigger`).toBeLessThan(2);
   }
 });
-
-test('report-kit does not turn standalone dot readouts into crosshair chips', async ({ page }) => {
-  await page.goto('/demo/', { waitUntil: 'domcontentloaded' });
-  await page.setContent(`
-    <link rel="stylesheet" href="/dist/bronto.css" />
-    <link rel="stylesheet" href="/dist/css/report-kit.css" />
-    <span id="standalone" class="ui-readout" role="img" aria-label="12">
-      <span class="ui-dotmatrix" aria-hidden="true"><span class="ui-dotmatrix__cell"></span></span>
-    </span>
-    <figure data-bronto-crosshair style="position: relative; width: 200px; height: 100px">
-      <div class="ui-crosshair is-active" style="--crosshair-x: 40px; --crosshair-y: 30px">
-        <div id="pinned" class="ui-readout">40%</div>
-      </div>
-    </figure>`);
-
-  await expect
-    .poll(() => page.locator('#standalone').evaluate((el) => getComputedStyle(el).position))
-    .toBe('static');
-  await expect
-    .poll(() => page.locator('#pinned').evaluate((el) => getComputedStyle(el).position))
-    .toBe('absolute');
-});

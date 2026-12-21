@@ -439,53 +439,6 @@ export declare const cls: {
   readonly annotationPulse: 'ui-annotation--pulse';
   readonly annotationReveal: 'ui-annotation--reveal';
   readonly annotationFocus: 'ui-annotation--focus';
-  readonly mark: 'ui-mark';
-  readonly markAccent: 'ui-mark--accent';
-  readonly markSuccess: 'ui-mark--success';
-  readonly markWarning: 'ui-mark--warning';
-  readonly markDanger: 'ui-mark--danger';
-  readonly markInfo: 'ui-mark--info';
-  readonly markMuted: 'ui-mark--muted';
-  readonly markUnderline: 'ui-mark--underline';
-  readonly markBox: 'ui-mark--box';
-  readonly markStrike: 'ui-mark--strike';
-  readonly markDraw: 'ui-mark--draw';
-  readonly bracketNote: 'ui-bracket-note';
-  readonly bracketNoteLabel: 'ui-bracket-note__label';
-  readonly bracketNoteAccent: 'ui-bracket-note--accent';
-  readonly bracketNoteSuccess: 'ui-bracket-note--success';
-  readonly bracketNoteWarning: 'ui-bracket-note--warning';
-  readonly bracketNoteDanger: 'ui-bracket-note--danger';
-  readonly bracketNoteInfo: 'ui-bracket-note--info';
-  readonly connector: 'ui-connector';
-  readonly connectorPath: 'ui-connector__path';
-  readonly connectorEnd: 'ui-connector__end';
-  readonly connectorDashed: 'ui-connector--dashed';
-  readonly connectorAccent: 'ui-connector--accent';
-  readonly connectorMuted: 'ui-connector--muted';
-  readonly connectorSuccess: 'ui-connector--success';
-  readonly connectorWarning: 'ui-connector--warning';
-  readonly connectorDanger: 'ui-connector--danger';
-  readonly connectorInfo: 'ui-connector--info';
-  readonly connectorDraw: 'ui-connector--draw';
-  readonly spotlight: 'ui-spotlight';
-  readonly spotlightHole: 'ui-spotlight__hole';
-  readonly spotlightRing: 'ui-spotlight--ring';
-  readonly tourNote: 'ui-tour-note';
-  readonly tourNoteStep: 'ui-tour-note__step';
-  readonly tourNoteTitle: 'ui-tour-note__title';
-  readonly tourNoteBody: 'ui-tour-note__body';
-  readonly tourNoteActions: 'ui-tour-note__actions';
-  readonly crosshair: 'ui-crosshair';
-  readonly crosshairMuted: 'ui-crosshair--muted';
-  readonly crosshairLine: 'ui-crosshair__line';
-  readonly crosshairLineX: 'ui-crosshair__line--x';
-  readonly crosshairLineY: 'ui-crosshair__line--y';
-  readonly crosshairBadge: 'ui-crosshair__badge';
-  readonly sel: 'ui-sel';
-  readonly selOn: 'ui-sel--on';
-  readonly selOff: 'ui-sel--off';
-  readonly selMaybe: 'ui-sel--maybe';
   readonly citation: 'ui-citation';
   readonly citationChip: 'ui-citation--chip';
   readonly sourceList: 'ui-source-list';
@@ -505,19 +458,6 @@ export declare const cls: {
   readonly srcReviewed: 'ui-src--reviewed';
   readonly srcStale: 'ui-src--stale';
   readonly srcConflict: 'ui-src--conflict';
-  readonly interval: 'ui-interval';
-  readonly intervalTrack: 'ui-interval__track';
-  readonly intervalRange: 'ui-interval__range';
-  readonly intervalPoint: 'ui-interval__point';
-  readonly intervalLabel: 'ui-interval__label';
-  readonly intervalBounds: 'ui-interval__bounds';
-  readonly clamp: 'ui-clamp';
-  readonly clampBody: 'ui-clamp__body';
-  readonly clampToggle: 'ui-clamp__toggle';
-  readonly clampControl: 'ui-clamp__control';
-  readonly clampMore: 'ui-clamp__more';
-  readonly clampLess: 'ui-clamp__less';
-  readonly highlights: 'ui-highlights';
   readonly diff: 'ui-diff';
   readonly diffSplit: 'ui-diff--split';
   readonly diffPane: 'ui-diff__pane';
@@ -537,32 +477,11 @@ export declare const cls: {
   readonly codeLineAdd: 'ui-code__line--add';
   readonly codeLineRemove: 'ui-code__line--remove';
   readonly codeLineHl: 'ui-code__line--hl';
-  readonly spark: 'ui-spark';
-  readonly sparkDots: 'ui-spark--dots';
-  readonly sparkBar: 'ui-spark__bar';
-  readonly sparkBarAccent: 'ui-spark__bar--accent';
-  readonly sparkBarPos: 'ui-spark__bar--pos';
-  readonly sparkBarNeg: 'ui-spark__bar--neg';
-  readonly sidenote: 'ui-sidenote';
-  readonly marginnote: 'ui-marginnote';
-  readonly sidenoteRef: 'ui-sidenote__ref';
-  readonly textref: 'ui-textref';
-  readonly bullet: 'ui-bullet';
-  readonly bulletMeasure: 'ui-bullet__measure';
-  readonly bulletMeasureAccent: 'ui-bullet__measure--accent';
-  readonly bulletMeasurePos: 'ui-bullet__measure--pos';
-  readonly bulletMeasureNeg: 'ui-bullet__measure--neg';
-  readonly bulletTarget: 'ui-bullet__target';
-  readonly bulletLabel: 'ui-bullet__label';
   readonly term: 'ui-term';
   readonly def: 'ui-def';
   readonly glossary: 'ui-glossary';
   readonly glossaryTerm: 'ui-glossary__term';
   readonly glossaryDef: 'ui-glossary__def';
-  readonly toc: 'ui-toc';
-  readonly tocTitle: 'ui-toc__title';
-  readonly tocList: 'ui-toc__list';
-  readonly tocLink: 'ui-toc__link';
   readonly tree: 'ui-tree';
   readonly treeBranch: 'ui-tree__branch';
   readonly treeLeaf: 'ui-tree__leaf';
@@ -691,23 +610,6 @@ export declare const cls: {
   readonly scrollProgress: 'ui-scroll-progress';
   readonly scrollReveal: 'ui-scroll-reveal';
   readonly vt: 'ui-vt';
-  readonly appShell: 'ui-app-shell';
-  readonly appShellFull: 'ui-app-shell--full';
-  readonly appRail: 'ui-app-rail';
-  readonly appRailBrand: 'ui-app-rail__brand';
-  readonly appRailFoot: 'ui-app-rail__foot';
-  readonly appRailAccount: 'ui-app-rail__account';
-  readonly appTopbar: 'ui-app-topbar';
-  readonly appTopbarTitle: 'ui-app-topbar__title';
-  readonly appToolbar: 'ui-app-toolbar';
-  readonly appToolbarGroup: 'ui-app-toolbar__group';
-  readonly appNav: 'ui-app-nav';
-  readonly appNavSection: 'ui-app-nav__section';
-  readonly appMain: 'ui-app-main';
-  readonly appContent: 'ui-app-content';
-  readonly appPanel: 'ui-app-panel';
-  readonly appPanelHead: 'ui-app-panel__head';
-  readonly appPanelTitle: 'ui-app-panel__title';
   readonly appMetrics: 'ui-app-metrics';
   readonly appMetric: 'ui-app-metric';
   readonly appMetricLabel: 'ui-app-metric__label';
@@ -881,35 +783,6 @@ export interface AnnotationOpts {
   tone?: 'accent' | 'muted' | 'success' | 'warning' | 'danger' | 'info';
   motion?: 'draw' | 'pulse' | 'reveal' | 'focus';
 }
-export interface MarkOpts {
-  /** How the mark is drawn. Omit for the highlight fill. */
-  style?: 'underline' | 'box' | 'strike';
-  /** `accent` is the rationed accent; status tones for status-bearing emphasis; `muted` for de-emphasis. */
-  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'muted';
-  /** Draw-on highlight sweep (respects `prefers-reduced-motion`). */
-  motion?: 'draw';
-}
-export interface BracketNoteOpts {
-  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info';
-}
-export interface ConnectorOpts {
-  tone?: 'accent' | 'muted' | 'success' | 'warning' | 'danger' | 'info';
-  dashed?: boolean;
-  /** Stroke the line in once (respects `prefers-reduced-motion`). */
-  motion?: 'draw';
-}
-export interface SpotlightOpts {
-  /** Add a ring around the cutout. */
-  ring?: boolean;
-}
-export interface CrosshairOpts {
-  /** A subtler, neutral crosshair instead of the accent. */
-  muted?: boolean;
-}
-export interface SelOpts {
-  /** Selection emphasis: `on` (selected), `off` (excluded), `maybe` (live-brush candidate). */
-  state?: 'on' | 'off' | 'maybe';
-}
 /** Trust state for the source/citation/provenance layer. Pair with an author-written label — never colour alone. */
 export type SrcState = 'verified' | 'unverified' | 'generated' | 'reviewed' | 'stale' | 'conflict';
 export interface CitationOpts {
@@ -970,14 +843,6 @@ export interface CodeLineOpts {
    *  surfaces share one vocabulary. */
   change?: 'add' | 'remove' | 'hl';
 }
-export interface SparkBarOpts {
-  /** Emphasise / tone a single bar. The meaning must still be in the spark's aria-label. */
-  tone?: 'accent' | 'pos' | 'neg';
-}
-export interface BulletMeasureOpts {
-  /** Emphasise / tone the measure bar. The meaning must still be in the bullet's aria-label. */
-  tone?: 'accent' | 'pos' | 'neg';
-}
 
 export interface Ui {
   button(opts?: ButtonOpts): string;
@@ -1014,12 +879,6 @@ export interface Ui {
   legendItem(opts?: LegendItemOpts): string;
   legendSwatch(opts?: LegendSwatchOpts): string;
   annotation(opts?: AnnotationOpts): string;
-  mark(opts?: MarkOpts): string;
-  bracketNote(opts?: BracketNoteOpts): string;
-  connector(opts?: ConnectorOpts): string;
-  spotlight(opts?: SpotlightOpts): string;
-  crosshair(opts?: CrosshairOpts): string;
-  sel(opts?: SelOpts): string;
   citation(opts?: CitationOpts): string;
   source(opts?: SourceOpts): string;
   provenance(opts?: ProvenanceOpts): string;
@@ -1027,8 +886,6 @@ export interface Ui {
   diffRow(opts?: DiffRowOpts): string;
   code(opts?: CodeOpts): string;
   codeLine(opts?: CodeLineOpts): string;
-  sparkBar(opts?: SparkBarOpts): string;
-  bulletMeasure(opts?: BulletMeasureOpts): string;
   state(opts?: StateOpts): string;
   job(opts?: JobOpts): string;
   originLabel(opts?: OriginLabelOpts): string;

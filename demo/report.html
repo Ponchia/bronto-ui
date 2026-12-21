@@ -72,22 +72,6 @@
             The report fixture should prove that a generated HTML report can be readable, printable,
             and traceable without behavior JavaScript.
           </p>
-          <div
-            class="ui-interval"
-            style="--lo: 0.74; --hi: 0.94"
-            role="img"
-            aria-label="Fixture readiness confidence between 74 and 94 percent, point estimate 86 percent"
-          >
-            <span class="ui-interval__label">Readiness confidence</span>
-            <span class="ui-interval__track" aria-hidden="true">
-              <span class="ui-interval__range"></span>
-              <span class="ui-interval__point" style="--v: 0.86"></span>
-            </span>
-            <span class="ui-interval__bounds" aria-hidden="true">
-              <span>74%</span>
-              <span>94%</span>
-            </span>
-          </div>
           <p class="ui-report__decision-meta">
             <span>Confidence: high</span>
             <span>Scope: fixture data</span>
@@ -142,18 +126,11 @@
           <article class="ui-evidence-item">
             <h3 class="ui-evidence-item__title">Print path</h3>
             <p class="ui-evidence-item__meta">Chromium PDF · checked</p>
-            <div class="ui-clamp" style="--clamp-lines: 2">
-              <input class="ui-clamp__toggle" id="fixture-print-excerpt" type="checkbox" />
-              <p class="ui-evidence-item__body ui-clamp__body">
-                The e2e fixture exports a non-empty PDF with background graphics. The excerpt is
-                deliberately longer than the card needs on screen so the clamp can prove dense
-                source text remains reachable and expands in print.
-              </p>
-              <label class="ui-clamp__control" for="fixture-print-excerpt">
-                <span class="ui-clamp__more">Show more</span>
-                <span class="ui-clamp__less">Show less</span>
-              </label>
-            </div>
+            <p class="ui-evidence-item__body">
+              The e2e fixture exports a non-empty PDF with background graphics. The excerpt is
+              deliberately long, so the card shows how dense source text wraps on screen and in
+              print.
+            </p>
           </article>
         </div>
 

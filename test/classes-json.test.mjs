@@ -20,7 +20,7 @@ test('classes.json: the flat list is exactly the cls values, sorted and unique',
 
 test('classes.json: every group member is a real class under its base', () => {
   // Classification is coarse BEM: a member with `--` is a modifier (including
-  // a part-modifier like `ui-crosshair__line--x`); a member with `__` and no
+  // a part-modifier like `ui-legend__swatch--circle`); a member with `__` and no
   // `--` is a part. Every member shares the base prefix by construction.
   for (const [base, g] of Object.entries(m.groups)) {
     // `g.base` is the standalone base class when it exists, else null for a

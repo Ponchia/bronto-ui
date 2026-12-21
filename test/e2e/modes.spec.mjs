@@ -320,17 +320,17 @@ test('theme toggle thumb reflects OS dark when data-theme is absent', async ({ p
   // toggle chrome must reflect that same dark state, not only explicit
   // data-theme="dark".
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/test/e2e/_app-shell.fixture.html', { waitUntil: 'networkidle' });
-  await page.evaluate(() => {
-    document.documentElement.removeAttribute('data-theme');
-    document.body.innerHTML = `
-      <button class="ui-themetoggle__button" type="button" data-bronto-theme-toggle>
-        <span class="ui-themetoggle__prefix">Theme</span>
-        <span class="ui-themetoggle__label">Dark</span>
-        <span class="ui-themetoggle__track"><span class="ui-themetoggle__thumb"></span></span>
-      </button>
-    `;
-  });
+  await page.goto('/demo/first-steps.html', { waitUntil: 'domcontentloaded' });
+  await page.setContent(
+    `<!doctype html>
+    <link rel="stylesheet" href="/dist/bronto.css" />
+    <button class="ui-themetoggle__button" type="button" data-bronto-theme-toggle>
+      <span class="ui-themetoggle__prefix">Theme</span>
+      <span class="ui-themetoggle__label">Dark</span>
+      <span class="ui-themetoggle__track"><span class="ui-themetoggle__thumb"></span></span>
+    </button>`,
+    { waitUntil: 'load' },
+  );
 
   const states = await page.evaluate(() => {
     const root = document.documentElement;
