@@ -3,11 +3,11 @@
   "url": "http://127.0.0.1:18775/demo/service.html",
   "widths": [320, 340, 375, 430, 768, 1280],
   "selectors": {
-    "shell": ".ui-app-shell",
-    "rail": ".ui-app-rail",
-    "main": ".ui-app-main",
-    "topbar": ".ui-app-topbar",
-    "toolbar": ".ui-app-toolbar",
+    "shell": ".ops-shell",
+    "rail": ".ops-rail",
+    "main": ".ops-main",
+    "topbar": ".ops-topbar",
+    "toolbar": ".ops-toolbar",
     "jobs": "#jobs",
     "jobResults": "#job-results",
     "statGrid": ".ui-statgrid"

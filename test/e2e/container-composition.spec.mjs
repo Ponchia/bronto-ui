@@ -147,7 +147,7 @@ test('service specimen filters, recovers and creates without misrepresenting una
   await expect(trigger).toBeFocused();
   await expect(page.getByRole('cell', { name: 'review-011', exact: true })).toBeVisible();
   for (const target of ['integrations', 'settings']) {
-    await page.locator(`.ui-app-nav a[href="#${target}"]`).click();
+    await page.locator(`.ops-nav a[href="#${target}"]`).click();
     await expect(page.locator(`#${target}`)).toBeInViewport();
   }
 });
@@ -156,15 +156,15 @@ test('service navigation keeps long names reachable without page overflow', asyn
   await page.setViewportSize({ width: 360, height: 844 });
   await page.goto('/demo/service.html');
   await page.evaluate(() => {
-    document.querySelector('.ui-app-nav a[href="#integrations"]').textContent =
+    document.querySelector('.ops-nav a[href="#integrations"]').textContent =
       'Integration configuration and connection recovery';
-    document.querySelector('.ui-app-rail__account .ui-muted').textContent =
+    document.querySelector('.ops-rail__account .ui-muted').textContent =
       'a-long-account-identifier@example-with-a-long-domain.test';
   });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
   ).toBeLessThanOrEqual(1);
-  for (const link of await page.locator('.ui-app-nav a').all()) {
+  for (const link of await page.locator('.ops-nav a').all()) {
     const rect = await link.boundingBox();
     expect(rect.x).toBeGreaterThanOrEqual(0);
     expect(rect.x + rect.width).toBeLessThanOrEqual(361);

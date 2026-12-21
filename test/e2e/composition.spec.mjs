@@ -13,7 +13,7 @@ for (const theme of ['light', 'dark']) {
         root: style('html').fontSize,
         title: style('h1').fontFamily,
         label: style('.ui-label').fontSize,
-        nav: [...document.querySelectorAll('.ui-app-nav a')].map((el) => {
+        nav: [...document.querySelectorAll('.ops-nav a')].map((el) => {
           const rect = el.getBoundingClientRect();
           return rect.left >= 0 && rect.right <= innerWidth + 1;
         }),

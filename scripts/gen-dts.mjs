@@ -208,35 +208,6 @@ export interface AnnotationOpts {
   tone?: 'accent' | 'muted' | 'success' | 'warning' | 'danger' | 'info';
   motion?: 'draw' | 'pulse' | 'reveal' | 'focus';
 }
-export interface MarkOpts {
-  /** How the mark is drawn. Omit for the highlight fill. */
-  style?: 'underline' | 'box' | 'strike';
-  /** \`accent\` is the rationed accent; status tones for status-bearing emphasis; \`muted\` for de-emphasis. */
-  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'muted';
-  /** Draw-on highlight sweep (respects \`prefers-reduced-motion\`). */
-  motion?: 'draw';
-}
-export interface BracketNoteOpts {
-  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info';
-}
-export interface ConnectorOpts {
-  tone?: 'accent' | 'muted' | 'success' | 'warning' | 'danger' | 'info';
-  dashed?: boolean;
-  /** Stroke the line in once (respects \`prefers-reduced-motion\`). */
-  motion?: 'draw';
-}
-export interface SpotlightOpts {
-  /** Add a ring around the cutout. */
-  ring?: boolean;
-}
-export interface CrosshairOpts {
-  /** A subtler, neutral crosshair instead of the accent. */
-  muted?: boolean;
-}
-export interface SelOpts {
-  /** Selection emphasis: \`on\` (selected), \`off\` (excluded), \`maybe\` (live-brush candidate). */
-  state?: 'on' | 'off' | 'maybe';
-}
 /** Trust state for the source/citation/provenance layer. Pair with an author-written label — never colour alone. */
 export type SrcState = 'verified' | 'unverified' | 'generated' | 'reviewed' | 'stale' | 'conflict';
 export interface CitationOpts {
@@ -297,14 +268,6 @@ export interface CodeLineOpts {
    *  surfaces share one vocabulary. */
   change?: 'add' | 'remove' | 'hl';
 }
-export interface SparkBarOpts {
-  /** Emphasise / tone a single bar. The meaning must still be in the spark's aria-label. */
-  tone?: 'accent' | 'pos' | 'neg';
-}
-export interface BulletMeasureOpts {
-  /** Emphasise / tone the measure bar. The meaning must still be in the bullet's aria-label. */
-  tone?: 'accent' | 'pos' | 'neg';
-}
 
 export interface Ui {
   button(opts?: ButtonOpts): string;
@@ -341,12 +304,6 @@ export interface Ui {
   legendItem(opts?: LegendItemOpts): string;
   legendSwatch(opts?: LegendSwatchOpts): string;
   annotation(opts?: AnnotationOpts): string;
-  mark(opts?: MarkOpts): string;
-  bracketNote(opts?: BracketNoteOpts): string;
-  connector(opts?: ConnectorOpts): string;
-  spotlight(opts?: SpotlightOpts): string;
-  crosshair(opts?: CrosshairOpts): string;
-  sel(opts?: SelOpts): string;
   citation(opts?: CitationOpts): string;
   source(opts?: SourceOpts): string;
   provenance(opts?: ProvenanceOpts): string;
@@ -354,8 +311,6 @@ export interface Ui {
   diffRow(opts?: DiffRowOpts): string;
   code(opts?: CodeOpts): string;
   codeLine(opts?: CodeLineOpts): string;
-  sparkBar(opts?: SparkBarOpts): string;
-  bulletMeasure(opts?: BulletMeasureOpts): string;
   state(opts?: StateOpts): string;
   job(opts?: JobOpts): string;
   originLabel(opts?: OriginLabelOpts): string;

@@ -6,8 +6,8 @@ import { dirname, resolve } from 'node:path';
 import { buildBundles } from '../scripts/build-dist.mjs';
 
 // `css/tool.css` is the default bundle for a tool: core in core's order, less
-// the four leaves of site and app chrome. A leaf added to core lands in the
-// tool entry too unless it is one of those four, and nothing it keeps may lean
+// the three leaves of site chrome. A leaf added to core lands in the
+// tool entry too unless it is one of those three, and nothing it keeps may lean
 // on what it drops.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(resolve(root, p), 'utf8');
@@ -15,9 +15,9 @@ const imports = (p) =>
   [...read(p).matchAll(/@import url\('\.\/([a-z0-9-]+)\.css'\) layer\(bronto\);/g)].map(
     (m) => m[1],
   );
-const DROPPED = ['navigation', 'site', 'table', 'app'];
+const DROPPED = ['navigation', 'site', 'table'];
 
-test('the tool entry is core without the site and app chrome, in core order', () => {
+test('the tool entry is core without the site chrome, in core order', () => {
   assert.deepEqual(
     imports('css/tool.css'),
     imports('css/core.css').filter((leaf) => !DROPPED.includes(leaf)),
@@ -40,7 +40,7 @@ test('the tool bundle drops the chrome selectors and keeps what a tool draws', (
   const css = buildBundles()['dist/css/tool.css'];
   // A kept leaf may NAME a dropped class (base's print rules hide the site nav),
   // so look for the rule that defines it.
-  for (const cls of ['ui-app-shell', 'ui-sitenav', 'ui-table', 'ui-themetoggle__button']) {
+  for (const cls of ['ui-sitenav', 'ui-table', 'ui-themetoggle__button']) {
     assert.ok(
       !new RegExp(`\\.${cls}\\s*\\{`).test(css),
       `${cls} should not be defined in the tool bundle`,

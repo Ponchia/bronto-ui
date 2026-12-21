@@ -254,8 +254,6 @@ textarea:focus-visible,
   /* Decorative / interactive chrome never prints. */
   .ui-dotfield,
   .ui-toast-stack,
-  .ui-app-rail,
-  .ui-app-topbar,
   .ui-sitenav,
   .ui-themetoggle__button,
   .ui-sitemenu,
