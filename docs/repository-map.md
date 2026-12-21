@@ -38,7 +38,7 @@ commands only when the edited source has a single known projection.
 
 | Edited source | Generated outputs | Regeneration script |
 | --- | --- | --- |
-| `tokens/index.js` | `css/tokens.css`, token JSON, DTCG, resolved tokens, Figma variables, token `.d.ts`, contrast docs, renderer themes, chart JSON, dist CSS. | `npm run build:artifacts` |
+| `tokens/index.js` | `css/tokens.css`, token JSON, DTCG, resolved tokens, token `.d.ts`, contrast docs, renderer themes, chart JSON, dist CSS. | `npm run build:artifacts` |
 | `tokens/skins.js` | `css/skins.css`, `tokens/skins.d.ts`, skin contrast rows. | `npm run skins:build` and `npm run contrast:build` |
 | `tokens/charts.js` | `css/dataviz.css`, `tokens/charts.json`, `tokens/charts.d.ts`, chart-backed renderer themes, contrast rows. | `npm run charts:build`, `npm run mermaid:build`, `npm run vega:build`, and `npm run contrast:build` |
 | `classes/index.js` | `classes/index.d.ts`, `classes/classes.json`, VS Code custom data, `docs/reference.md`. | `npm run dts:build`, `npm run classes:json:build`, `npm run vscode:build`, and `npm run reference:build` |

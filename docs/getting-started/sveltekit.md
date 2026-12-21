@@ -1,12 +1,7 @@
 # SvelteKit
 
-The maintained example uses SvelteKit 3, static adapter 4, and Node 22.17 or
-newer. Its adapter and prerender settings live in the `sveltekit({...})` plugin
-in `vite.config.js`; SvelteKit 3 no longer reads `svelte.config.js`. Existing
-SvelteKit 2 applications can keep their framework configuration while using
-the lifecycle pattern below. See the
-[upstream migration guide](https://svelte.dev/docs/kit/migrating-to-sveltekit-3)
-when upgrading the host framework.
+The pattern below works with SvelteKit 2 and 3. The repository no longer builds
+a SvelteKit example, so check the result in your own application.
 
 ```bash
 npm i @ponchia/ui
@@ -76,7 +71,7 @@ navigation, so always return it from `onMount`:
 ```
 
 Use the same scoped mount/cleanup pattern for other initializers. The snippet
-uses Svelte's supported legacy component syntax, as does the maintained example.
+uses Svelte's supported legacy component syntax.
 `toast()` is callable from a client-side event handler and creates its own markup;
 it returns a dismiss function.
 

@@ -76,7 +76,6 @@ const requiredSubpathMentions = [
   '@ponchia/ui/tailwind',
   '@ponchia/ui/tailwind.css',
   '@ponchia/ui/vscode.css-custom-data.json',
-  'tokens/figma.variables.json',
   'schemas/report-claims.v1.schema.json',
   '@ponchia/ui/mermaid',
   '@ponchia/ui/mermaid.json',

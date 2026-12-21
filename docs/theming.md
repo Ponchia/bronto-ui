@@ -571,14 +571,6 @@ and em-based letter-spacing remain in `@ponchia/ui/tokens.json` rather than
 becoming fake DTCG values. The root extension lists every deliberately omitted
 CSS variable.
 
-`@ponchia/ui/tokens/figma.variables.json` is the resolved local handoff for
-Figma Variables import/sync scripts. It is generated from `tokens/resolved.json`
-and keeps a `Bronto / Color` collection with `Light` and `Dark` modes plus a
-`Bronto / Scale` collection for spacing, radius, type, z-index and motion.
-Colour values are exported as Figma-style RGBA objects; non-colour values keep
-their original CSS value under `$extensions["com.ponchia.css"]` so importer
-scripts do not lose units.
-
 ## Reading tokens from JS
 
 `@ponchia/ui/tokens` exposes the model as data. The ergonomic view only

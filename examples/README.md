@@ -39,7 +39,6 @@ detection) without committing platform-specific PNG baselines.
 | -------------------------------- | ---------------- | ----------------------------------------- |
 | [`vanilla-vite`](vanilla-vite)   | Vite, no framework | [Workspace starter](vanilla-vite/README.md) · [Vanilla integration](../docs/getting-started/vanilla.md) |
 | [`astro`](astro)                 | Astro            | [docs/getting-started/astro.md](../docs/getting-started/astro.md)       |
-| [`sveltekit`](sveltekit)         | SvelteKit (static) | [docs/getting-started/sveltekit.md](../docs/getting-started/sveltekit.md) |
 | [`react-vite`](react-vite)       | React + Vite     | [docs/getting-started/react-solid.md](../docs/getting-started/react-solid.md) |
 | [`tailwind-vite`](tailwind-vite) | Tailwind v4 + Vite | [docs/interop/tailwind.md](../docs/interop/tailwind.md)                 |
 | [`report-static`](report-static) | Static report + Vite | [docs/reporting.md](../docs/reporting.md) |
@@ -88,7 +87,7 @@ after changing library source.
 
 Each example shows the three integration concerns: load the CSS, the no-flash
 inline theme script, and behavior lifecycle wiring with cleanup. The
-React and Svelte examples exercise scoped vanilla behavior initialization and
-cleanup in their normal framework lifecycle. The Tailwind
+React example exercises scoped vanilla behavior initialization and cleanup in
+its normal framework lifecycle. The Tailwind
 example proves the CSS-only `@ponchia/ui/tailwind` bridge through Tailwind's
 v4 Vite plugin.

@@ -395,6 +395,11 @@
           "old": "@ponchia/ui/css/toc.css / .ui-toc*",
           "new": "host-owned markup and CSS",
           "note": "Use the in-flow ui-report__toc, or a <nav> in host CSS."
+        },
+        {
+          "old": "@ponchia/ui/tokens/figma.variables.json",
+          "new": "@ponchia/ui/tokens.dtcg.json",
+          "note": "Use the DTCG file for design tooling, or tokens/resolved.json for literal light and dark values."
         }
       ],
       "codemod": "None. Each removal needs a decision about what replaces it. Run bronto-ui-check with --migration 0.20 to list the literal uses.",
