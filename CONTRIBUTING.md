@@ -59,8 +59,10 @@ reusable CI browser workflow retains failed-attempt traces, screenshots, and
 reports when a job fails or a test passes on retry; these remain available in
 the run's artifacts for seven days.
 
-`main` is protected. Changes land through a PR, squash-merged with the branch
-up to date and the required **`ci-gate`** status green. That aggregate verifies
+Development happens on `dev`; `main` holds released versions only. Branch from
+`dev` and open the PR against `dev`. It is squash-merged once the required
+**`ci-gate`** status is green. [Branches](docs/release.md#branches) describes
+the release path into `main`. That aggregate verifies
 `check`, `e2e`, `examples`, `layout`, and successful `sast` execution, including
 the workflow's documented handling of docs-only changes. Semgrep blocks new or
 changed findings: the only accepted results are the explicitly reviewed,
@@ -253,7 +255,7 @@ npm and are tag-driven:
 # re-pin doc/demo
 # version literals (check:release / check:versions enforce this):
 npm run release:prep -- X.Y.Z
-# land on main, let CI go green, then:
+# land on dev, squash dev into main (docs/release.md#branches), then on main:
 git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 

@@ -1,5 +1,64 @@
 # Release Runbook
 
+## Branches
+
+Development happens on `dev`. `main` is the default branch and holds one squash
+commit per release.
+
+| Branch | Moves by | Rules |
+| --- | --- | --- |
+| `dev` | squash-merged pull requests, one commit per change | green `ci-gate` and CodeQL; no force push or deletion |
+| `main` | one squash-merged release pull request from `dev` | as `dev`, plus `Release comes from dev`; squash only |
+
+Release tags (`v*`) can be neither moved nor deleted. Dependabot's version
+updates target `dev`. Its automatic security pull requests are off, because they
+can only target `main`; its alerts stay on, and the fix lands on `dev`. The
+website follows `main`, so it changes only with a release.
+
+Changes are developed through [Entire](https://entire.com). Checkpoints contain
+agent transcripts, so they go to the separate private repository named in
+`.entire/settings.json`, never to this one:
+
+```sh
+git ls-remote origin 'refs/entire/*'   # prints nothing
+```
+
+A squash merge into `dev` keeps the default message. It lists each squashed
+commit with its `Entire-Checkpoint` trailer, which links the merged commit to
+its sessions.
+
+### Land a change through a Trail
+
+Start the agent session inside a worktree of `dev`, then:
+
+```sh
+git push -u origin HEAD:<branch>
+entire trail create --base dev --title "<change>" --branch <branch>
+entire trail ci-pr                # opens the pull request into dev; CI runs there
+gh pr edit <number> --title "<change>"
+entire trail merge --dry-run      # lists any gate that still blocks
+entire trail merge
+```
+
+The squash commit takes the pull request title, and `ci-pr` starts with the
+branch name, so set the title before merging. External contributors open an
+ordinary pull request against `dev`.
+
+### Move a release to main
+
+After the release commit is on `dev`, squash it into `main` with the CHANGELOG
+section as the message, then merge `main` back so the next release's diff starts
+from this one. Merge commits are allowed only for that sync:
+
+```sh
+gh pr create --base main --head dev --title "Release X.Y.Z" --body-file notes.md
+gh pr merge <number> --squash --subject "Release X.Y.Z" --body-file notes.md
+gh pr create --base dev --head main --title "Sync dev with X.Y.Z" --body ""
+gh api -X PATCH repos/Ponchia/bronto-ui -F allow_merge_commit=true
+gh pr merge <number> --merge
+gh api -X PATCH repos/Ponchia/bronto-ui -F allow_merge_commit=false
+```
+
 ## Before Tagging
 
 **Public install contract:** Version preparation belongs in an isolated release
@@ -46,9 +105,9 @@ is not a substitute for this live check.
 
 ## Publish
 
-1. Land the release commit on `main` through the protected PR workflow, with
-   `ci-gate` green and the branch up to date.
-2. Push a `vX.Y.Z` tag. Stable tags publish to `latest`; prerelease tags publish
+1. Land the release commit on `dev`, then [move it to `main`](#move-a-release-to-main)
+   with `ci-gate` green.
+2. Push a `vX.Y.Z` tag on the `main` commit. Stable tags publish to `latest`; prerelease tags publish
    to `next`.
 3. Wait for `validate`, `e2e`, `examples`, and `publish-preflight` to pass.
    Release examples include Chromium, Firefox, WebKit, and desktop/mobile

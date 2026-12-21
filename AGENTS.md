@@ -19,6 +19,16 @@ only carries maintainer doctrine that fits nowhere else.
   branches, keeping links to their source PRs (see CONTRIBUTING.md →
   Commit attribution).
 
+## Branches and changes
+
+Develop on `dev`; `main` changes only through a release
+([docs/release.md#branches](docs/release.md#branches)). Base every branch and
+worktree on `origin/dev`, start the agent session inside that worktree so Entire
+links the session to its commits, and land the change through an Entire Trail
+([docs/release.md#land-a-change-through-a-trail](docs/release.md#land-a-change-through-a-trail)).
+Never push `refs/entire/*` to this repository; checkpoints belong to the private
+remote in `.entire/settings.json`.
+
 ## Changes to responsive layout
 
 The repository's **required** [semantic layout contracts](test/layout/README.md)

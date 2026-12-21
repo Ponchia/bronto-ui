@@ -1,0 +1,25 @@
+name: Release source
+
+# main holds one squash commit per public release. Development lands on dev,
+# so a pull request into main must come from dev (docs/release.md#branches).
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  dev-only:
+    name: Release comes from dev
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require the dev branch of this repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ] || [ "$HEAD_REF" != dev ]; then
+            echo "::error::main takes releases from dev only; open this pull request against dev."
+            exit 1
+          fi
