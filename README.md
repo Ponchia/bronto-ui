@@ -150,6 +150,7 @@ have explicit imports:
 | --- | --- | --- |
 | Application CSS | `@ponchia/ui` | Default flattened bundle, including the Doto font declarations |
 | Source CSS entrypoint | `@ponchia/ui/css` | The same core through a bundler-resolved import fan-out; use instead of the default bundle |
+| Plain HTML pages | `@ponchia/ui/css/document.css` | One file, used instead of the default bundle, that makes a report or note written in ordinary HTML look finished with no classes |
 | Reports | `@ponchia/ui/css/report-kit.css` | Report layout, findings, evidence, source references, analytical leaves, and print utilities |
 | Analytical figures | `@ponchia/ui/css/analytical.css` | Figure frames, annotations, and legends |
 | Tool panels | `@ponchia/ui/css/workbench.css`, `@ponchia/ui/css/command.css` | Inspectors, property rows, splitters, selection bars, and command-palette styling |

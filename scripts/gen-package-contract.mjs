@@ -221,7 +221,14 @@ function cssExportClass(key) {
     return [
       'CSS roll-up',
       'Stable additive',
-      'Generated layered roll-up: the default bundle without the navigation, site, table and app leaves. Import it instead of the default bundle.',
+      'Generated layered roll-up: the default bundle without the navigation, site and table leaves. Import it instead of the default bundle.',
+    ];
+  }
+  if (key === './css/document.css') {
+    return [
+      'CSS roll-up',
+      'Stable additive',
+      'Generated layered file for a plain HTML page: tokens, base and the element rules. Link it instead of the default bundle.',
     ];
   }
   if (key === './css/report-kit.css') {

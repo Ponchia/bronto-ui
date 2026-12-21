@@ -1,5 +1,52 @@
 # Static reports
 
+## Plain HTML, one stylesheet
+
+Most reports need no classes. Write ordinary HTML and link one file, instead of
+the default bundle:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restore drill</title>
+    <link rel="stylesheet" href="./node_modules/@ponchia/ui/dist/css/document.css" />
+  </head>
+  <body>
+    <header>
+      <h1>The nightly backup restores in 11 minutes</h1>
+      <p>What happened, in two sentences.</p>
+    </header>
+    <main>
+      <aside><strong>Decision needed.</strong> Keep attachments for 90 days.</aside>
+      <h2>What was measured</h2>
+      <table>…</table>
+    </main>
+  </body>
+</html>
+```
+
+It covers headings, lists, tables, figures, code, quotes, `details` and form
+groups, in light, dark and print, down to a phone.
+
+- `aside` is the box for a verdict or a caveat. `header` and `footer` get a rule.
+- Two or more pictures inside one `figure` stand side by side and stack on a
+  phone.
+- A wide table scrolls by itself on a phone. Give it `tabindex="0"` so a
+  keyboard can scroll it too.
+- `--document-width` and `--document-measure` on `body` set the page and text
+  widths. Your own `<style>` always wins, because these rules sit in
+  `@layer bronto`.
+- The selectors are elements, so keep the file away from a page that also runs
+  an application.
+
+[`demo/document.html`](https://github.com/Ponchia/bronto-ui/blob/main/demo/document.html) is a complete page. Use the report
+classes below when a report needs findings, evidence or a decision grid.
+
+## The report classes
+
 Reports use readable screen prose, a 68ch measure, sentence-case headings, and
 an independent print treatment. Put the decision before navigation. Use
 `details.ui-report__toc` for collapsed contents and `nav.ui-report__toc` for

@@ -18,6 +18,10 @@
   package's own rules read them where the value already matched, so a host can
   re-tune them in one place.
 - `ui-truncate`, one line that gives up its end first.
+- `css/document.css`, one stylesheet that makes plain HTML look finished with no
+  classes: a report, a comparison or a note, in both themes, in print and on a
+  phone. Link it instead of the default bundle. See
+  [reporting](docs/reporting.md#plain-html-one-stylesheet).
 
 ### Changed
 
