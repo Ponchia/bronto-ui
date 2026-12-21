@@ -235,6 +235,7 @@ export declare const cls: {
   readonly stack: 'ui-stack';
   readonly cluster: 'ui-cluster';
   readonly clusterBetween: 'ui-cluster--between';
+  readonly truncate: 'ui-truncate';
   readonly grid: 'ui-grid';
   readonly sidebar: 'ui-sidebar';
   readonly switcher: 'ui-switcher';

@@ -250,6 +250,13 @@ const customProperties = [
     note: 'vertical rhythm between stacked children (default var(--space-md))',
   },
   {
+    name: '--control-size',
+    on: 'any container',
+    type: 'length',
+    example: 'var(--tap-target)',
+    note: 'height of every control inside: buttons, inputs, selects, search, tabs, segmented options, menu items, rows and clickable chips. Unset by default. A coarse pointer keeps --tap-target as the floor. Always a length with a unit',
+  },
+  {
     name: '--cluster-gap',
     on: '.ui-cluster',
     type: 'length',

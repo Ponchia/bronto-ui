@@ -156,11 +156,11 @@
   cursor: pointer;
   font-family: var(--sans);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   line-height: 1;
-  min-block-size: 1.9rem;
-  padding: 0.48rem 0.7rem;
+  min-block-size: var(--control-size, 1.9rem);
+  padding: min(0.48rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.7rem;
   text-transform: none;
 }
 
@@ -365,6 +365,14 @@
     background: var(--panel);
     border-color: var(--line-strong);
     color: var(--text);
+  }
+}
+
+/* These are buttons, so they float to the touch floor like the rest. */
+@media (pointer: coarse) {
+  .ui-segmented-buttons__button {
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
+    min-inline-size: max(var(--tap-target), var(--control-size, 0px));
   }
 }
 

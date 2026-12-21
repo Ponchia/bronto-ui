@@ -9,7 +9,7 @@ rendering of every class is the kitchen-sink demo:
 **<https://ponchia.github.io/bronto-ui/>**. Theming knobs and the token
 contract: [docs/theming.md](theming.md).
 
-- 607 classes across 166 component groups
+- 608 classes across 167 component groups
 - Import the typed registry: `import { cls, ui, cx } from '@ponchia/ui/classes'`
 - Validate markup as data (no JS/TS): `@ponchia/ui/classes.json` — the same
   vocabulary as language-neutral JSON (`groups`, `classes`, `states`,
@@ -1441,6 +1441,12 @@ each one matches a real selector in the stylesheet.
 | `cls.treeLeaf` | `ui-tree__leaf` | part |
 | `cls.treeSummary` | `ui-tree__summary` | part |
 
+### `.ui-truncate`
+
+| Registry key | Class | Kind |
+| --- | --- | --- |
+| `cls.truncate` | `ui-truncate` | base |
+
 ### `.ui-visually-hidden`
 
 | Registry key | Class | Kind |
@@ -1569,7 +1575,7 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--space-0-75` | `0.1875rem` |
 | `--space-1-5` | `0.375rem` |
 | `--space-2-5` | `0.625rem` |
-| `--tap-target` | `max(44px, 2.9rem)` |
+| `--tap-target` | `max(44px, 2.75rem)` |
 | `--tap-target-min` | `max(24px, 1.6rem)` |
 | `--safe-area-top` | `env(safe-area-inset-top, 0px)` |
 | `--safe-area-right` | `env(safe-area-inset-right, 0px)` |
@@ -1587,6 +1593,14 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--text-base` | `1rem` |
 | `--text-lg` | `1.125rem` |
 | `--text-xl` | `1.5rem` |
+| `--leading-tight` | `1.2` |
+| `--leading-snug` | `1.4` |
+| `--leading-normal` | `1.5` |
+| `--leading-relaxed` | `1.6` |
+| `--weight-regular` | `400` |
+| `--weight-strong` | `600` |
+| `--weight-heading` | `650` |
+| `--weight-bold` | `700` |
 | `--tracking-wide` | `0.14em` |
 | `--tracking-wider` | `0.22em` |
 | `--ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` |

@@ -34,7 +34,7 @@
   font-family: var(--mono);
   font-size: var(--text-xs);
   grid-template-columns: auto auto minmax(0, 1fr);
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
   overflow: hidden;
 }
 

@@ -438,6 +438,90 @@
         }
       }
     },
+    "leading": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.2,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-tight",
+            "authoredValue": "1.2"
+          }
+        }
+      },
+      "snug": {
+        "$type": "number",
+        "$value": 1.4,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-snug",
+            "authoredValue": "1.4"
+          }
+        }
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-normal",
+            "authoredValue": "1.5"
+          }
+        }
+      },
+      "relaxed": {
+        "$type": "number",
+        "$value": 1.6,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-relaxed",
+            "authoredValue": "1.6"
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-regular",
+            "authoredValue": "400"
+          }
+        }
+      },
+      "strong": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-strong",
+            "authoredValue": "600"
+          }
+        }
+      },
+      "heading": {
+        "$type": "fontWeight",
+        "$value": 650,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-heading",
+            "authoredValue": "650"
+          }
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-bold",
+            "authoredValue": "700"
+          }
+        }
+      }
+    },
     "ease": {
       "standard": {
         "$type": "cubicBezier",

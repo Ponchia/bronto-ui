@@ -25,6 +25,7 @@
 }
 
 .ui-tab {
+  align-items: center;
   background: transparent;
   border: 0;
   border-block-end: 2px solid transparent;
@@ -37,7 +38,8 @@
   gap: 0.4rem;
   letter-spacing: 0;
   margin-block-end: -1px;
-  padding: 0.6rem 0.85rem;
+  min-block-size: var(--control-size, auto);
+  padding: min(0.6rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.85rem;
   text-transform: none;
   transition:
     color var(--duration-fast) var(--ease-standard),
@@ -48,7 +50,7 @@
    tabs are easy to mis-tap on touch (WCAG 2.5.8 — C24). */
 @media (pointer: coarse) {
   .ui-tab {
-    min-block-size: var(--tap-target);
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
   }
 }
 
@@ -188,6 +190,7 @@
 }
 
 .ui-segmented__option {
+  align-content: center;
   border-radius: var(--radius-sm);
   color: var(--text-soft);
   cursor: pointer;
@@ -195,7 +198,8 @@
   font-family: var(--sans);
   font-size: var(--text-xs);
   letter-spacing: 0;
-  padding: 0.42rem 0.8rem;
+  min-block-size: var(--control-size, auto);
+  padding: min(0.42rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.8rem;
   text-align: center;
   text-transform: none;
   transition:
@@ -218,6 +222,12 @@
 .ui-segmented__option:has(input:focus-visible) {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+@media (pointer: coarse) {
+  .ui-segmented__option {
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
+  }
 }
 
 @media (hover: hover) {
@@ -372,7 +382,7 @@
   flex: 0 0 auto;
   font-family: var(--sans);
   font-size: calc(var(--av-size) * 0.38);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   block-size: var(--av-size);
   justify-content: center;
   letter-spacing: 0.04em;

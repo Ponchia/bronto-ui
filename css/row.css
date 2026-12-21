@@ -42,8 +42,9 @@
      that min-content is the WHOLE title. Without this a long title stops the
      row shrinking and pushes its container past the viewport instead of
      truncating. Caught at 320/360/390px by the overflow specs. */
+  min-block-size: var(--control-size, auto);
   min-inline-size: 0;
-  padding: 0.4rem 0.5rem;
+  padding: min(0.4rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.5rem;
   text-align: start;
   inline-size: 100%;
 }
@@ -134,7 +135,7 @@
    tap-target rather than the 24px minimum. */
 @media (pointer: coarse) {
   .ui-row {
-    min-block-size: var(--tap-target);
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
   }
 }
 

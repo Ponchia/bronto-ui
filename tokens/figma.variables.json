@@ -1915,6 +1915,66 @@
           "unit": "px"
         },
         {
+          "name": "leading/normal",
+          "type": "FLOAT",
+          "sourceCssVariable": "--leading-normal",
+          "valuesByMode": {
+            "global": 1.5
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--leading-normal",
+              "value": "1.5"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "leading/relaxed",
+          "type": "FLOAT",
+          "sourceCssVariable": "--leading-relaxed",
+          "valuesByMode": {
+            "global": 1.6
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--leading-relaxed",
+              "value": "1.6"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "leading/snug",
+          "type": "FLOAT",
+          "sourceCssVariable": "--leading-snug",
+          "valuesByMode": {
+            "global": 1.4
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--leading-snug",
+              "value": "1.4"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "leading/tight",
+          "type": "FLOAT",
+          "sourceCssVariable": "--leading-tight",
+          "valuesByMode": {
+            "global": 1.2
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--leading-tight",
+              "value": "1.2"
+            }
+          },
+          "unit": "number"
+        },
+        {
           "name": "mono",
           "type": "STRING",
           "sourceCssVariable": "--mono",
@@ -2243,12 +2303,12 @@
           "type": "STRING",
           "sourceCssVariable": "--tap-target",
           "valuesByMode": {
-            "global": "max(44px, 2.9rem)"
+            "global": "max(44px, 2.75rem)"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--tap-target",
-              "value": "max(44px, 2.9rem)"
+              "value": "max(44px, 2.75rem)"
             }
           }
         },
@@ -2412,6 +2472,66 @@
             "com.ponchia.css": {
               "variable": "--ui-zoom",
               "value": "1"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "weight/bold",
+          "type": "FLOAT",
+          "sourceCssVariable": "--weight-bold",
+          "valuesByMode": {
+            "global": 700
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--weight-bold",
+              "value": "700"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "weight/heading",
+          "type": "FLOAT",
+          "sourceCssVariable": "--weight-heading",
+          "valuesByMode": {
+            "global": 650
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--weight-heading",
+              "value": "650"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "weight/regular",
+          "type": "FLOAT",
+          "sourceCssVariable": "--weight-regular",
+          "valuesByMode": {
+            "global": 400
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--weight-regular",
+              "value": "400"
+            }
+          },
+          "unit": "number"
+        },
+        {
+          "name": "weight/strong",
+          "type": "FLOAT",
+          "sourceCssVariable": "--weight-strong",
+          "valuesByMode": {
+            "global": 600
+          },
+          "$extensions": {
+            "com.ponchia.css": {
+              "variable": "--weight-strong",
+              "value": "600"
             }
           },
           "unit": "number"

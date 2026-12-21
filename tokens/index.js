@@ -41,17 +41,15 @@ export const cssVars = {
     '--space-1-5': '0.375rem',
     '--space-2-5': '0.625rem',
     // Tap targets. Both floors are clamped in px against the rem so they cannot
-    // shrink below the standard when a host re-points the root font size —
-    // under a 15px root a bare 2.9rem is 43.5px, half a pixel short of the
-    // target floor.
+    // shrink below the standard when a host re-points the root font size.
     // `--tap-target` is the WCAG 2.5.5 (AAA) / iOS-HIG / Material 44px target
     // every coarse-pointer control floats to. `--tap-target-min` is the WCAG
     // 2.5.8 (AA) 24px minimum, for controls that only have to clear the smaller
     // bar (standalone CTA links, disclosure carets).
-    '--tap-target': 'max(44px, 2.9rem)',
+    '--tap-target': 'max(44px, 2.75rem)',
     '--tap-target-min': 'max(24px, 1.6rem)',
     // Display cutouts and system gesture areas. Every viewport-anchored surface
-    // Bronto ships — the app rail and topbar, a sticky site header, the skip
+    // Bronto ships — a sticky site header, the skip
     // link, the toast stacks, the drawer and the lightbox — reads these instead
     // of calling env() at the point of use. The indirection is the point: env()
     // cannot be emulated by a desktop browser runner, so routing every inset
@@ -76,6 +74,16 @@ export const cssVars = {
     '--text-base': '1rem',
     '--text-lg': '1.125rem',
     '--text-xl': '1.5rem',
+    // Line height and weight, named by what the text is for. A control on one
+    // line keeps a plain `line-height: 1`; report prose keeps its own measure.
+    '--leading-tight': '1.2', // headings, titles, figures
+    '--leading-snug': '1.4', // rows, captions and labels that may wrap
+    '--leading-normal': '1.5', // interface text in sentences
+    '--leading-relaxed': '1.6', // reading text and code blocks
+    '--weight-regular': '400', // body, and undoing an inherited emphasis
+    '--weight-strong': '600', // controls, keys, names in a list
+    '--weight-heading': '650', // titles in the sans face
+    '--weight-bold': '700', // emphasis, and labels too small for 600
     '--tracking-wide': '0.14em',
     '--tracking-wider': '0.22em',
     '--ease-standard': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
