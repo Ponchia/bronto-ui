@@ -35,7 +35,6 @@ const read = (rel) => readFileSync(resolve(root, rel), 'utf8');
 // name classes that deliberately do not exist:
 const CLASS_SCAN_EXCLUDES = new Set([
   'CHANGELOG.md', // historical: references removed classes (e.g. ui-chart)
-  'docs/frontier-primitives.md', // names candidate primitives by design (ui-job, ui-interval, …)
 ]);
 const isMigrationDoc = (rel) => rel.startsWith('docs/migrations/');
 
@@ -569,7 +568,7 @@ function checkRequiredParts(rel, rootNode, classNames, messagePrefix) {
 }
 
 function hasWord(text, word) {
-  return new RegExp(`\\b${word}\\b`, 'i').test(text);
+  return text.toLowerCase().split(/\W+/).includes(word.toLowerCase());
 }
 
 function checkReportingToolbox(src) {

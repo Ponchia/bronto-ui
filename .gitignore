@@ -38,11 +38,6 @@ sonar-project.properties
 # Local SAST scanner output — keep reports, not raw machine artifacts.
 .codeql/
 .semgrep/
-code-quality-audits/**/semgrep*/
-code-quality-audits/**/trufflehog-exclude-paths.txt
-code-quality-audits/**/readiness*/
-code-quality-audits/**/visual*/
-code-quality-audits/**/browser-*.png
 
 # Local Claude Code harness state. The committed settings hold only Entire's
 # capture hooks.

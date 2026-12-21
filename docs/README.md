@@ -25,7 +25,7 @@ The original Markdown remains available for offline agents and direct reading.
 | Change a theme | [Theming](./theming.md) and [contrast evidence](./contrast.md) |
 | Choose between Bronto projects | [Related projects](./integration.md#related-bronto-projects): UI, annotations, layout checks and visual models |
 | Upgrade a consumer | [Upgrade checklist](./getting-started/upgrade.md) and [stability contract](./stability.md) |
-| Understand project direction | [Frontier primitives](./frontier-primitives.md) and [architecture](./architecture.md) |
+| Understand project direction | [Architecture](./architecture.md) and the [roadmap](https://github.com/Ponchia/bronto-ui/blob/main/ROADMAP.md) |
 
 The core stylesheet is sufficient for ordinary styled markup. Persistence and
 interactive behaviors need explicit JavaScript initialization; report,
@@ -44,7 +44,6 @@ analytical, workbench, and command styles are separate opt-in imports.
 
 - [concepts.md](./concepts.md) — the canonical mental model: CSS-first surface, cascade layer, colour tiers, primitive ownership, token projections, and package shape.
 - [usage.md](./usage.md) — the decision guide: which primitive to reach for when.
-- [frontier-primitives.md](./frontier-primitives.md) — the design line for new analytical/communication primitives.
 - [reference.md](./reference.md) — the generated catalog of every `.ui-*` class and token. _(generated — do not hand-edit)_
 
 ## Theming & color
