@@ -248,6 +248,7 @@ export const cls = Object.freeze({
   stack: 'ui-stack',
   cluster: 'ui-cluster',
   clusterBetween: 'ui-cluster--between',
+  truncate: 'ui-truncate',
   grid: 'ui-grid',
   sidebar: 'ui-sidebar',
   switcher: 'ui-switcher',

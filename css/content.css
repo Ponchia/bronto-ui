@@ -217,7 +217,7 @@
   color: var(--text-dim);
   font-family: var(--sans);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -240,7 +240,7 @@
 
 .ui-prose pre {
   font-size: var(--text-sm);
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
   overflow-x: auto;
 }
 
@@ -309,7 +309,7 @@
   background: var(--panel);
   color: var(--text-dim);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -353,7 +353,7 @@
   --prose-list-column: 24px;
 
   color: var(--text);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 .ui-prose--blocks > *,
@@ -386,7 +386,7 @@
   padding-block: var(--prose-heading-lead) var(--prose-block);
   border: 0;
   font-size: 1em;
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   line-height: 1.25;
 }
 
@@ -476,7 +476,7 @@
   font-size: var(--text-xl);
   font-weight: var(--display-weight);
   gap: var(--space-sm);
-  line-height: 1.2;
+  line-height: var(--leading-tight);
   margin-block: var(--space-xl);
   max-inline-size: 40ch;
   text-wrap: balance;

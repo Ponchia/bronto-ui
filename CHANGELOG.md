@@ -7,6 +7,34 @@
 
 ## Unreleased
 
+### Added
+
+- `--control-size`: set it on a container and every control inside takes that
+  height, from buttons and inputs to menu items and clickable chips. A coarse
+  pointer keeps `--tap-target` as the floor. Unset, nothing changes. See
+  [theming](docs/theming.md#other-supported-knobs).
+- Four line-height steps, `--leading-tight`, `-snug`, `-normal` and `-relaxed`,
+  and four weights, `--weight-regular`, `-strong`, `-heading` and `-bold`. The
+  package's own rules read them where the value already matched, so a host can
+  re-tune them in one place.
+- `ui-truncate`, one line that gives up its end first.
+
+### Changed
+
+- `--tap-target` is 44px at the default font size, down from 46.4px. The extra
+  made up for a 15px root the package no longer sets. It still grows with a
+  larger root font and never falls below 44px.
+
+### Fixed
+
+- A `ui-chip` that is a button or a link, `ui-segmented__option` and
+  `ui-segmented-buttons__button` now reach `--tap-target` on a coarse pointer.
+  They were the only controls that did not.
+- A `ui-textarea` keeps its 6rem minimum on a coarse pointer. The touch floor
+  had replaced it with a smaller one.
+- `initCommand` no longer scrolls the page to an inline palette when it starts.
+  It reveals the active row only while focus is inside the palette.
+
 ### Removed
 
 - **BREAKING:** fourteen opt-in or shell stylesheets that no active project used:

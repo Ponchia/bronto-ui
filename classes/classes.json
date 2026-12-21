@@ -1,8 +1,8 @@
 {
   "$comment": "@ponchia/ui class vocabulary as language-neutral data — validate emitted markup without executing the ESM cls map or parsing the .d.ts. Generated from classes/index.js — do not edit by hand; run `npm run classes:json:build`. Drift-checked in CI. `groups[].base` is null for a parts-only namespace (no standalone base class — do NOT emit it). A modifier whose name contains `__` (e.g. `ui-diff__row--add`) attaches to THAT part, not the base host. `states` is the author-applied `is-*` hooks (runtime/behavior-managed hooks are excluded); `behaviorAttributes` are the `data-bronto-*` wiring hooks the optional behaviors delegate on; `requiredAria` is the role/aria a generator must emit per component. `states` + `customProperties` are documented in docs/reference.md and ship outside `cls` by design.",
   "counts": {
-    "classes": 607,
-    "groups": 166
+    "classes": 608,
+    "groups": 167
   },
   "groups": {
     "ui-accordion": {
@@ -1384,6 +1384,11 @@
         "ui-tree__summary"
       ]
     },
+    "ui-truncate": {
+      "base": "ui-truncate",
+      "modifiers": [],
+      "parts": []
+    },
     "ui-visually-hidden": {
       "base": "ui-visually-hidden",
       "modifiers": [],
@@ -2005,6 +2010,7 @@
     "ui-tree__label",
     "ui-tree__leaf",
     "ui-tree__summary",
+    "ui-truncate",
     "ui-visually-hidden",
     "ui-vt",
     "ui-waffle"
@@ -2182,6 +2188,13 @@
       "type": "length",
       "example": "1.5rem",
       "note": "vertical rhythm between stacked children (default var(--space-md))"
+    },
+    {
+      "name": "--control-size",
+      "on": "any container",
+      "type": "length",
+      "example": "var(--tap-target)",
+      "note": "height of every control inside: buttons, inputs, selects, search, tabs, segmented options, menu items, rows and clickable chips. Unset by default. A coarse pointer keeps --tap-target as the floor. Always a length with a unit"
     },
     {
       "name": "--cluster-gap",

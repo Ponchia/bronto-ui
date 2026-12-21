@@ -14,7 +14,7 @@
   display: inline-flex;
   font-family: var(--sans);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   gap: 0.4rem;
   justify-content: center;
   letter-spacing: 0;
@@ -40,7 +40,7 @@
 
 .ui-themetoggle__label {
   color: var(--text);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
 }
 
 .ui-themetoggle__track {

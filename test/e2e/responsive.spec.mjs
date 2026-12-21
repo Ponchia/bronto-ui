@@ -10,7 +10,7 @@ import { awaitDemoReady } from './_demo.mjs';
  * (css/site.css ~236, `max-width: 720px`), overlays that become bottom
  * sheets / full-width drawers (css/overlay.css ~343, `max-width: 560px`) and
  * coarse-pointer touch-target enlargement (`@media (pointer: coarse)` →
- * `min-block-size: 2.9rem`). These are asserted from computed layout, never
+ * `min-block-size: var(--tap-target)`). These are asserted from computed layout, never
  * screenshots, so they run cross-engine (no pixels). All projects are Desktop,
  * so viewport is set per-test with `page.setViewportSize` — the same idiom
  * annotations.spec already uses at 390x844. The coarse-pointer block is the

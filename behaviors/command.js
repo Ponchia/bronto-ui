@@ -199,7 +199,8 @@ export function initCommand({ root, match, headless = false } = {}) {
       activeItem = item;
       if (item) {
         input.setAttribute('aria-activedescendant', item.id);
-        scrollIntoViewSafe(item);
+        // Seeding the first row must not scroll a page nobody is typing in.
+        if (box.contains(box.ownerDocument.activeElement)) scrollIntoViewSafe(item);
       } else {
         input.removeAttribute('aria-activedescendant');
       }

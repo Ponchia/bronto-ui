@@ -311,9 +311,9 @@
   flex: none;
   font-family: var(--mono);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-wide);
-  line-height: 1.2;
+  line-height: var(--leading-tight);
   padding: 0.1rem 0.4rem;
   text-transform: uppercase;
 }

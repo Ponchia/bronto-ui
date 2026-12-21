@@ -429,6 +429,9 @@ without it these widgets are unlabelled or unannounced:
   Drop `--icon` and the same markup renders glyph + word. The slot also
   ellipsis rather than wrapping, so a labelled button in a width-constrained
   bar shrinks instead of pushing its neighbours out.
+- **`ui-truncate`** keeps text on one line and cuts its end. It carries the
+  `min-inline-size: 0` a flex or grid item needs before it can shrink. Offer the
+  full text elsewhere, because a cut end is invisible to a sighted reader.
 - **`ui-button--dense`** is for bars whose height is the constraint — a pane
   title bar, a packed toolbar, a table row's actions. It lowers only the
   *visual* floor, to the WCAG 2.5.8 24px minimum. The coarse-pointer block

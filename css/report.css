@@ -89,7 +89,7 @@
   color: var(--text);
   font-family: var(--sans);
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   letter-spacing: 0;
   line-height: 1.15;
   margin: 0;
@@ -101,7 +101,7 @@
 .ui-report__subtitle {
   color: var(--text-dim);
   font-size: var(--text-lg);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
   margin: 0;
   max-inline-size: var(--report-measure);
 }
@@ -145,7 +145,7 @@
 .ui-report__toc > summary {
   cursor: pointer;
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   min-block-size: var(--tap-target);
   padding-block: var(--space-xs);
 }
@@ -217,7 +217,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
 
 .ui-report__decision-body {
   color: var(--text-soft);
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
   margin: 0;
   max-inline-size: var(--report-measure);
 }
@@ -264,7 +264,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
 .ui-report__decision-value {
   overflow-wrap: anywhere;
   color: var(--text-soft);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 .ui-report__finding {
@@ -301,13 +301,13 @@ details.ui-report__toc:not([open]) > :not(summary) {
 .ui-report__finding-title {
   color: var(--text);
   font-size: var(--text-base);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   line-height: 1.25;
 }
 
 .ui-report__finding-claim {
   color: var(--text);
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
 }
 
 .ui-report__finding-impact,
@@ -364,7 +364,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
 
 .ui-claim__statement {
   color: var(--text);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   line-height: 1.45;
 }
 
@@ -414,7 +414,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
   color: var(--text);
   font-family: var(--sans);
   font-size: var(--text-xl);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   letter-spacing: 0;
   line-height: 1.1;
   margin: 0;
@@ -444,7 +444,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
   font-family: var(--sans);
   font-size: var(--text-2xs);
   letter-spacing: 0;
-  line-height: 1.5;
+  line-height: var(--leading-normal);
   text-transform: none;
 }
 
@@ -466,7 +466,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
 .ui-evidence-item__title {
   color: var(--text);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   margin: 0;
 }
 
@@ -507,13 +507,13 @@ details.ui-report__toc:not([open]) > :not(summary) {
 .ui-evidence-item__value {
   color: var(--text);
   font-size: var(--text-base);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
 }
 
 .ui-evidence-item__caveat {
   color: var(--text-dim);
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 .ui-evidence-ledger {
@@ -565,7 +565,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
 
 .ui-report__action-title {
   color: var(--text);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   line-height: 1.45;
 }
 
@@ -583,7 +583,7 @@ details.ui-report__toc:not([open]) > :not(summary) {
 .ui-report__action-criteria {
   color: var(--text-soft);
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 @container bronto-decision (max-width: 32rem) {
