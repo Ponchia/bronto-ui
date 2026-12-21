@@ -40,6 +40,7 @@ const SHOWCASE = [
   'command',
   'service',
   'dots',
+  'document',
   'report',
   'report-standalone',
   'version-history-report',

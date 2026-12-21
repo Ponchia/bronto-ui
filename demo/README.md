@@ -24,6 +24,8 @@ beside the page they serve.
   and [`version-history-report.html`](./version-history-report.html) are static
   report fixtures. `report-standalone.html` is the no-build, no-JS report pattern
   covered by a dedicated Playwright spec.
+- [`document.html`](./document.html) is a report in plain HTML: no classes, one
+  stylesheet (`css/document.css`).
 - Feature specimen pages cover the opt-in leaves and helpers:
   `annotations`, `figure`, `legends`, `sources`, `diff`, `code`, `term`,
   `tree`, `state`, `generated`, `workbench`, `command`, and `dots`.

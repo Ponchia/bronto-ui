@@ -227,6 +227,11 @@ const SURFACES = [
     ],
     shots: ['report-semantics'],
   }),
+  surface('document', {
+    docs: [doc('docs/reporting.md', ['css/document.css'])],
+    demos: ['demo/document.html'],
+    specs: [{ file: 'test/e2e/document.spec.mjs', includes: ['one stylesheet and no classes'] }],
+  }),
   surface('report-kit', {
     docs: ['docs/reporting.md'],
     demos: ['demo/report.html', 'demo/report-standalone.html'],

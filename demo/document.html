@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+  A report with no classes and no JavaScript. It links one stylesheet.
+  To copy it, replace the href with a real URL; see docs/reporting.md.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>@ponchia/ui — a report in plain HTML</title>
+    <link rel="stylesheet" href="../dist/css/document.css" />
+  </head>
+  <body>
+    <header>
+      <h1>The nightly backup restores in 11 minutes</h1>
+      <p>
+        Restore drill of 18 December. All 214 canvases came back with matching checksums. One
+        attachment folder needs a longer retention.
+      </p>
+    </header>
+    <main>
+      <aside>
+        <strong>Decision needed.</strong> Keep attachments for 90 days instead of 30. It costs 14 GB
+        more.
+      </aside>
+      <h2>What was measured</h2>
+      <p>
+        The drill restored the newest off-box copy into an empty directory and compared it with
+        <code>collab.sqlite</code>. See the <a href="https://example.com/runbook">runbook</a> for
+        the steps.
+      </p>
+      <table tabindex="0">
+        <caption>
+          Restore time by store, in seconds
+        </caption>
+        <thead>
+          <tr>
+            <th>Store</th>
+            <th>Size</th>
+            <th>Copy</th>
+            <th>Verify</th>
+            <th>Rows compared</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Canvases</td>
+            <td>4.1 GB</td>
+            <td>312</td>
+            <td>96</td>
+            <td>1,204,118</td>
+            <td>Identical</td>
+          </tr>
+          <tr>
+            <td>Agents</td>
+            <td>820 MB</td>
+            <td>64</td>
+            <td>22</td>
+            <td>88,410</td>
+            <td>Identical</td>
+          </tr>
+          <tr>
+            <td>Attachments</td>
+            <td>9.7 GB</td>
+            <td>141</td>
+            <td>38</td>
+            <td>3,902</td>
+            <td>17 files expired</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Total</td>
+            <td>14.6 GB</td>
+            <td>517</td>
+            <td>156</td>
+            <td>1,296,430</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <h2>What to change</h2>
+      <ol>
+        <li>Raise attachment retention to 90 days.</li>
+        <li>
+          Run the drill every month.
+          <ul>
+            <li>First run: 18 January.</li>
+            <li>Alert when it takes over 20 minutes.</li>
+          </ul>
+        </li>
+      </ol>
+      <h3>The command</h3>
+      <pre
+        tabindex="0"
+      ><code>backup restore --from offbox --latest --into ~/.cache/restore-drill --verify checksums --report /tmp/restore-drill.json</code></pre>
+      <figure>
+        <svg viewBox="0 0 640 120" role="img" aria-label="Restore time per month">
+          <g fill="var(--accent)">
+            <rect x="0" y="30" width="80" height="90" />
+            <rect x="140" y="50" width="80" height="70" />
+            <rect x="280" y="62" width="80" height="58" />
+            <rect x="420" y="70" width="80" height="50" />
+          </g>
+        </svg>
+        <figcaption>Restore time since September. Each bar is one drill.</figcaption>
+      </figure>
+      <blockquote>A backup nobody has restored is a hope, not a backup.</blockquote>
+      <dl>
+        <dt>Recovery point</dt>
+        <dd>Six hours of work at most.</dd>
+        <dt>Recovery time</dt>
+        <dd>11 minutes, measured.</dd>
+      </dl>
+      <details open>
+        <summary>Files that had expired</summary>
+        <p>17 attachments older than 30 days, all from archived canvases.</p>
+      </details>
+      <details>
+        <summary>Raw log</summary>
+        <pre tabindex="0">
+restore: copied 517 s
+restore: verified 156 s
+restore: 17 files expired</pre>
+      </details>
+    </main>
+    <footer><p>Measured on 18 December 2026. Source: restore-drill.json.</p></footer>
+  </body>
+</html>

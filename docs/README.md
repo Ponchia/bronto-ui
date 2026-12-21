@@ -20,6 +20,7 @@ The original Markdown remains available for offline agents and direct reading.
 | --- | --- |
 | Build a first page | [First component](./getting-started/first-component.md), then [integration](./integration.md) for your framework |
 | Choose classes and patterns | [Usage](./usage.md), [compositions](./compositions.md), and the generated [reference](./reference.md) |
+| Style a page of plain HTML | [One stylesheet, no classes](./reporting.md#plain-html-one-stylesheet) |
 | Build a report, audit, or provenance view | [Reporting cookbook](./reporting.md), [sources](./sources.md), and [generated content](./generated.md) |
 | Change a theme | [Theming](./theming.md) and [contrast evidence](./contrast.md) |
 | Choose between Bronto projects | [Related projects](./integration.md#related-bronto-projects): UI, annotations, layout checks and visual models |
