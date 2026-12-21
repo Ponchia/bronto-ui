@@ -243,6 +243,7 @@ html:has(dialog.ui-modal[open]) {
   gap: 1px;
   min-inline-size: 11rem;
   padding: 0.3rem;
+  font-size: var(--text-sm);
 }
 
 /* The dropdown placement this class always had: anchored under its trigger

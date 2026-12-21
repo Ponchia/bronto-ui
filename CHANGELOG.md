@@ -44,6 +44,8 @@
   `ui-segmented-buttons__button` now reach `--tap-target` on a coarse pointer.
   They were the only controls that did not.
 - Text beside the buttons in a `ui-modal__foot` is centred on them.
+- `ui-menu` sets the text size, so a plain `ui-row` inside it matches a
+  `ui-menu__item`.
 - A `ui-textarea` keeps its 6rem minimum on a coarse pointer. The touch floor
   had replaced it with a smaller one.
 - `initCommand` no longer scrolls the page to an inline palette when it starts.
