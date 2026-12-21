@@ -120,7 +120,6 @@ semantic versioning contract for the surfaces listed here.
 | `./docs/stability.md` | `./docs/stability.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/package-contract.md` | `./docs/package-contract.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/usage.md` | `./docs/usage.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
-| `./docs/frontier-primitives.md` | `./docs/frontier-primitives.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/reporting.md` | `./docs/reporting.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/dots.md` | `./docs/dots.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/glyphs.md` | `./docs/glyphs.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
@@ -235,7 +234,6 @@ always includes `package.json`, `README.md`, `LICENSE`, and
 | `docs/stability.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/package-contract.md` | Generated documentation | Committed generated doc; never hand-edit. |
 | `docs/usage.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
-| `docs/frontier-primitives.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/reporting.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/dots.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/glyphs.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |

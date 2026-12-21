@@ -30,7 +30,6 @@ export const audienceConfig = {
     '/bronto-ui/docs/discussion.html',
     '/bronto-ui/docs/dots.html',
     '/bronto-ui/docs/figure.html',
-    '/bronto-ui/docs/frontier-primitives.html',
     '/bronto-ui/docs/generated.html',
     '/bronto-ui/docs/getting-started/astro.html',
     '/bronto-ui/docs/getting-started/first-component.html',

@@ -54,6 +54,8 @@
   the unused-surface exception instead of a deprecation window. See the
   [migration guide](docs/migrations/0.19-to-0.20.md), and run
   `bronto-ui-check --migration 0.20` to list the literal uses.
+- `docs/frontier-primitives.md`. It repeated the roadmap and
+  [architecture](docs/architecture.md#surface-admission-rule), which stay.
 - `css/analytical.css` and `css/report-kit.css` no longer include those leaves.
   The report kit falls from 62,716 to 45,756 bytes, and the default bundle from
   98,059 to 92,666 bytes.

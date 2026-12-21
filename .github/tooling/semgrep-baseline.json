@@ -48,20 +48,6 @@
     {
       "identity": [
         "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
-        "scripts/check-report.mjs",
-        572,
-        10,
-        572,
-        42,
-        "d8bd2c8e9341db6b986b913b72465ee22f51693f119e6c75b4c0d99d7760c930",
-        "b31b0c27ff5842425087b029db7f5e11ce55cc03d3323867607dd4e80ece0bba"
-      ],
-      "reason": "hasWord receives only fixed FINDING_SEVERITIES or CLAIM_STATUSES enumerators; report text is matched data, never a regex pattern. This is a repository gate, not a regex service.",
-      "evidence": "npm run check:report; scripts/lib/reporting-toolbox.mjs"
-    },
-    {
-      "identity": [
-        "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
         "scripts/check-schemas.mjs",
         153,
         24,

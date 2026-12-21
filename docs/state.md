@@ -202,7 +202,7 @@ arithmetic: it normalises each event to a position in `0..1` and writes it as
 `--at`, where `0` is the oldest edge and `1` is now. Bronto owns the rail, the
 now marker, and the mark. There are no scales, no ticks, no axis labels, and no
 time parsing — a surface that wants those wants a chart, and Bronto
-[refuses chart scales](./frontier-primitives.md).
+[refuses chart scales](./architecture.md#surface-admission-rule).
 
 `data-outside` marks an event older than the window. It stays at the edge at
 reduced weight rather than vanishing, because a strip reading "quiet" while a

@@ -126,13 +126,6 @@ if (ledgerStart === -1 || ledgerEnd === -1) {
   }
 }
 
-if (!pkg.files?.includes('docs/frontier-primitives.md')) {
-  errors.push('package.json files must ship docs/frontier-primitives.md');
-}
-if (pkg.exports?.['./docs/frontier-primitives.md'] !== './docs/frontier-primitives.md') {
-  errors.push('package.json exports must expose ./docs/frontier-primitives.md');
-}
-
 const contributing = read('CONTRIBUTING.md');
 if (!contributing.includes('complexity budget')) {
   errors.push('CONTRIBUTING.md check summary must mention the complexity budget');
