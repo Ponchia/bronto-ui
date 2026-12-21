@@ -48,12 +48,6 @@ const ALLOWLIST = [
     /^(?:ui-app-metrics|ui-app-metric(?:$|__label$|__value$|__delta$)|ui-app-empty-state)$/,
     'permanent app-shell aliases grouped on shell-agnostic primitive rules',
   ),
-  allow(
-    'css/base.css',
-    /^(?:ui-app-rail|ui-app-topbar)$/,
-    'global print reset hides interactive app chrome',
-  ),
-  allow('css/content.css', /^ui-mark$/, 'prose mark exclusion lets the opt-in marks leaf win'),
 ];
 
 for (const file of cssFiles()) {

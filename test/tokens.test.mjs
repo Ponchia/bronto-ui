@@ -49,8 +49,6 @@ test('every viewport-anchored surface reads a safe-area inset', async () => {
   const { readFileSync } = await import('node:fs');
   const { fileURLToPath } = await import('node:url');
   const anchored = [
-    ['app.css', '.ui-app-rail'],
-    ['app.css', '.ui-app-topbar'],
     ['site.css', '.ui-siteheader--sticky'],
     ['site.css', '.ui-skiplink:focus'],
     ['feedback.css', '.ui-toast-stack'],

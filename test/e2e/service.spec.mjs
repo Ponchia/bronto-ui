@@ -19,10 +19,7 @@ test('service navigation changes the current destination, title and visible cont
   ]) {
     await page.getByRole('navigation', { name: 'Primary' }).locator(`[href="#${id}"]`).click();
     await expect(page.locator('h1')).toHaveText(title);
-    await expect(page.locator('.ops-nav [aria-current="page"]')).toHaveAttribute(
-      'href',
-      `#${id}`,
-    );
+    await expect(page.locator('.ops-nav [aria-current="page"]')).toHaveAttribute('href', `#${id}`);
     await expect(page.locator('.ops-nav [aria-current="page"]')).toHaveCount(1);
     await expect(page.locator('#settings')).toBeVisible({ visible: id === 'settings' });
     await expect(page.locator('#integrations')).toBeVisible({ visible: id === 'integrations' });

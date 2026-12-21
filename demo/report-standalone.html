@@ -67,22 +67,6 @@
             The observed reliability gains outweigh the remaining follow-up work. Continue watching
             error-budget burn and review the retry policy before the next rollout.
           </p>
-          <div
-            class="ui-interval"
-            style="--lo: 0.58; --hi: 0.82"
-            role="img"
-            aria-label="Retry-volume risk window between 58 and 82 percent, point estimate 66 percent"
-          >
-            <span class="ui-interval__label">Retry-volume risk window</span>
-            <span class="ui-interval__track" aria-hidden="true">
-              <span class="ui-interval__range"></span>
-              <span class="ui-interval__point" style="--v: 0.66"></span>
-            </span>
-            <span class="ui-interval__bounds" aria-hidden="true">
-              <span>58%</span>
-              <span>82%</span>
-            </span>
-          </div>
           <dl class="ui-report__decision-grid">
             <div class="ui-report__decision-item">
               <dt class="ui-report__decision-label">Basis</dt>
@@ -247,18 +231,11 @@
             <p class="ui-evidence-item__body">
               Recovery completed within the same hour with no manual rollback.
             </p>
-            <div class="ui-clamp" style="--clamp-lines: 2">
-              <input class="ui-clamp__toggle" id="incident-excerpt-toggle" type="checkbox" />
-              <p class="ui-evidence-item__body ui-clamp__body">
-                The on-call note says the alert opened at 09:12 and closed at 09:54 after automated
-                retries drained. No manual rollback was required, but the reviewed note still
-                recommends revisiting retry-policy thresholds before the next production rollout.
-              </p>
-              <label class="ui-clamp__control" for="incident-excerpt-toggle">
-                <span class="ui-clamp__more">Show more</span>
-                <span class="ui-clamp__less">Show less</span>
-              </label>
-            </div>
+            <p class="ui-evidence-item__body">
+              The on-call note says the alert opened at 09:12 and closed at 09:54 after automated
+              retries drained. No manual rollback was required, but the reviewed note still
+              recommends revisiting retry-policy thresholds before the next production rollout.
+            </p>
             <p class="ui-evidence-item__source">
               Source: <a class="ui-citation" href="#source-incident">S2</a>
             </p>

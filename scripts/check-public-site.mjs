@@ -307,7 +307,7 @@ try {
     html.window.close();
   }
   const docs = JSON.parse(await readFile(join(built, 'docs/search-index.json'), 'utf8'));
-  assert(docs.length >= 70, `Missing reference docs: ${docs.length}`);
+  assert(docs.length >= 60, `Missing reference docs: ${docs.length}`);
   assert(
     docs.every((d) => existsSync(join(built, d.url))),
     'Search results point to unavailable docs',

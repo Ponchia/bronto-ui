@@ -17,7 +17,7 @@ priorities. This document is a design guide, not a queue of promised components.
   vocabulary, tokens, accessibility guidance, pure geometry helpers, and small
   behavior initializers.
 - **The host owns product meaning and state:** data mapping, chart scales,
-  fetching, persistence, routing, selection, command execution, tour order,
+  fetching, persistence, routing, selection, command execution,
   orchestration, and announcements requiring product-specific wording.
 - **Specialized surfaces are opt-in.** Add their CSS beside the default bundle,
   or compose the leaves required by a narrower surface. Universal application
@@ -41,20 +41,16 @@ is the authoritative path inventory.
 | Task | Surface and guide | Host responsibility |
 | --- | --- | --- |
 | Explain a figure | [Figure](./figure.md), [annotations](./annotations.md), and [legends](./legends.md) | Render the chart or diagram, choose the data mapping, and provide accessible descriptions and fallback data. |
-| Connect related elements | [Connectors](./connectors.md) | Identify endpoints and explain the relationship; the geometry helper computes a path. |
+| Connect related elements | [Connector geometry](./connectors.md) | Draw the line, identify endpoints and explain the relationship; the helper computes a path. |
 | Show provenance | [Sources](./sources.md) and [generated content](./generated.md) | Supply source records, claim relationships, authorship, trust decisions, and redaction. |
 | Explain a change | [Diff](./diff.md) and [code evidence](./code.md) | Compute and classify changes, tokenize code, and supply lines and context. |
-| Show compact quantitative evidence | [Spark](./spark.md), [bullet](./bullet.md), and [interval](./interval.md) | Normalize values, define units and thresholds, and provide a written equivalent. |
-| Help readers navigate evidence | [Marks](./marks.md), [highlights](./highlights.md), [text references](./textref.md), [sidenotes](./sidenote.md), [terms](./term.md), and [contents rail](./toc.md) | Register ranges, build URLs, supply definitions and notes, and update active-section state. |
+| Help readers navigate evidence | [Terms](./term.md) | Supply definitions and notes. |
 | Present lifecycle state | [State and jobs](./state.md) | Own polling, saving, retry, cancellation, and the source of truth for status. |
 | Build a tool panel | [Workbench](./workbench.md), [command palette](./command.md), and [tree outline](./tree.md) | Own pane content, saved layout, selection, actions, hierarchy data, and product shortcuts. |
-| Emphasize a selection or location | [Selection](./selection.md), [crosshair](./crosshair.md), and [spotlight](./spotlight.md) | Own hit-testing, data readouts, selected objects, and tour state. |
 | Present discussion | [Discussion](./discussion.md) | Own posting, persistence, identity, resolution, anchors, and focus policy. |
 
 The `@ponchia/ui/css/analytical.css` roll-up includes **figure, annotations,
-legend, marks, connectors, spotlight, crosshair, selection, and highlights**.
-It does not include all rows in the table. `sources`, `interval`, `clamp`,
-`state`, `generated`, `workbench`, `command`, and `discussion` remain separate
+and legend**. It does not include all rows in the table. `sources`, `state`, `generated`, `workbench`, `command`, and `discussion` remain separate
 imports. The report cookbook documents which additional leaves a report needs.
 
 ## Important distinctions
@@ -104,11 +100,9 @@ and apply the shared visual vocabulary to that implementation.
 
 ### Progressive enhancement and essential content
 
-Custom Highlight API paint, text-fragment targeting, anchor positioning, and
-some motion effects depend on browser support. Preserve useful text, links,
-controls, and print output when an enhancement is absent. A highlighted range
-still needs a meaningful citation; a popover definition used by a report also
-needs a printable glossary entry.
+Anchor positioning and some motion effects depend on browser support. Preserve
+useful text, links, controls, and print output when an enhancement is absent. A
+popover definition used by a report also needs a printable glossary entry.
 
 ## Priority
 

@@ -12,8 +12,6 @@ import {
   initCarousel,
   initDotGlyph,
   initLegend,
-  initConnectors,
-  initCrosshair,
   initCommand,
   initSplitter,
   toast,
@@ -196,13 +194,11 @@ initFormValidation();
 initTableSort();
 initCarousel(); // wires both the inline carousel and the lightbox's
 initDotGlyph(); // expands [data-bronto-glyph] placeholders (incl. the skin preview)
-initConnectors(); // draws + tracks the leader lines in the analytical tier
-initCrosshair(); // pointer-tracking crosshair in the analytical tier
 initLegend(); // interactive legend toggle in the analytical tier
 initCommand(); // command-palette filtering in the frontier tier
 initSplitter(); // workbench pane resizing in the frontier tier
 
-// Command palette: host-owned, like the legend/crosshair below. Bronto filters
+// Command palette: host-owned, like the legend below. Bronto filters
 // + navigates and emits the event; the host (this demo) owns what a selection
 // DOES — here we just echo it so the specimen isn't a dead end.
 const commandStatus = document.getElementById('command-status');
@@ -221,22 +217,6 @@ document.addEventListener('bronto:legend:toggle', (e) => {
   if (bar) bar.style.display = active ? '' : 'none';
   if (legendStatus) legendStatus.textContent = `${series} ${active ? 'shown' : 'hidden'}`;
 });
-
-// Crosshair: host-owned. Bronto reports position; we map + render the readout.
-const xhReadout = document.getElementById('xh-readout');
-const xhStatus = document.getElementById('xh-status');
-const plot = document.querySelector('[data-bronto-crosshair]');
-if (plot) {
-  plot.addEventListener('bronto:crosshair:move', (e) => {
-    const { fx, fy } = e.detail;
-    const text = `x ${(fx * 100).toFixed(0)}% · y ${((1 - fy) * 100).toFixed(0)}%`;
-    xhReadout.textContent = text;
-    xhStatus.textContent = `Pointer: ${text}`;
-  });
-  plot.addEventListener('bronto:crosshair:leave', () => {
-    xhStatus.textContent = 'Pointer: —';
-  });
-}
 
 // Unified theme picker: light/dark (data-theme), colorway (data-bronto-skin),
 // dark surface (data-surface) — all set on <html>, the way a real consumer themes.

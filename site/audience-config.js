@@ -50,6 +50,7 @@ export const audienceConfig = {
     '/bronto-ui/docs/migrations/0.10-to-0.11.html',
     '/bronto-ui/docs/migrations/0.11-to-0.12.html',
     '/bronto-ui/docs/migrations/0.16-to-0.17.html',
+    '/bronto-ui/docs/migrations/0.19-to-0.20.html',
     '/bronto-ui/docs/migrations/0.2-to-0.3.html',
     '/bronto-ui/docs/migrations/0.3-to-0.4.html',
     '/bronto-ui/docs/migrations/0.4-to-0.5.html',

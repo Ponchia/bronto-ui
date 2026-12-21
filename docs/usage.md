@@ -55,8 +55,7 @@ every component carries every tone. The status tones
 (`--success`/`--warning`/`--danger`) plus `--info` ride the status families —
 `ui-alert`, `ui-toast`, `ui-meter`, `ui-dot`, and `ui-badge` all carry `--info`.
 The neutral `--muted` is **not** a status tone: it rides several *neutral*
-bases (`ui-badge`, `ui-num`, `ui-eyebrow`, `ui-mark`,
-`ui-connector`, `ui-crosshair`) but is deliberately absent from the status
+bases (`ui-badge`, `ui-num`, `ui-eyebrow`) but is deliberately absent from the status
 families `ui-dot`/`ui-alert`/`ui-toast`/`ui-meter`. Because the CSS is a
 plain class list, a hand-written unknown modifier (e.g. `ui-dot--muted`,
 `ui-meter--muted`) **silently no-ops** — CSS can't warn. The `ui.*` builders are
@@ -435,59 +434,17 @@ without it these widgets are unlabelled or unannounced:
   *visual* floor, to the WCAG 2.5.8 24px minimum. The coarse-pointer block
   still floats it to the full `--tap-target`, so a control you shrink for a
   mouse is never shrunk for a finger.
-- **`ui-sitenav` / `ui-app-nav`** — signal the current link with
-  `aria-current="page"` (both honour it; `ui-app-nav` also accepts the
-  visual-only `.is-active`, but prefer `aria-current`).
+- **`ui-sitenav`** — signal the current link with `aria-current="page"`.
 - **`ui-skiplink`** — keep it the first focusable element and point its `href`
   at the `id` of your main landmark.
 
-## App shell: the service frame
+## The service frame
 
-`ui-app-shell` is the default cross-service identity frame: a CSS-only
-two-column app shell (sidebar rail + main column) that collapses to a single
-column with a horizontal rail below 880px — no behavior required. Use it for
-ops tools, admin apps, internal services, generated dashboards, and any workflow
-surface that should feel like part of the same system. The nesting matters; the
-rail is `ui-app-rail` and the content side is `ui-app-main`:
+The application owns its frame: the package has no sidebar shell. Build one from
+a grid and the tokens, then compose the parts:
 
-```html
-<div class="ui-app-shell">
-  <aside class="ui-app-rail">
-    <span class="ui-app-rail__brand">Acme</span>
-    <nav class="ui-app-nav" aria-label="Primary">
-      <span class="ui-app-nav__section">Main</span>
-      <a href="/overview" aria-current="page">Overview</a>
-      <a href="/jobs">Jobs</a>
-      <a href="/integrations">Integrations</a>
-      <a href="/settings">Settings</a>
-    </nav>
-    <div class="ui-app-rail__account">…</div>
-  </aside>
-  <main class="ui-app-main">
-    <header class="ui-app-topbar"><h1 class="ui-app-topbar__title">Overview</h1></header>
-    <div class="ui-app-content">
-      <section class="ui-app-panel">
-        <div class="ui-app-panel__head"><h2 class="ui-app-panel__title">KPIs</h2></div>
-        <div class="ui-app-metrics">…<div class="ui-app-metric">…</div></div>
-      </section>
-    </div>
-  </main>
-</div>
-```
-
-Knobs: `--app-rail` sets the rail width (default 14rem); `ui-app-shell--full`
-drops the rail for a single-column app. `ui-app-nav` honours `aria-current="page"`
-(preferred) and the visual-only `.is-active`.
-
-Service composition checklist:
-
-- Start with `ui-app-shell`, `ui-app-rail`, `ui-app-nav`, `ui-app-main`,
-  `ui-app-topbar`, and `ui-app-content`.
-- Put brand and account identity in the rail; do not rebuild that frame per app.
-- Use `ui-app-toolbar` for filters/actions above a workflow surface.
-- Use `ui-app-panel` for grouped operational sections, not nested cards.
 - Use `ui-statgrid`/`ui-stat`, `ui-table`, `ui-field`, `ui-alert`, and
-  `ui-progress` inside panels; add opt-in `state.css` for `ui-state` lifecycle
+  `ui-progress` inside it; add opt-in `state.css` for `ui-state` lifecycle
   labels.
 - Keep nav current state on `aria-current="page"` so the visual cue and AT cue
   match.
