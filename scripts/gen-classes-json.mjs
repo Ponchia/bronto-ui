@@ -196,28 +196,6 @@ const customProperties = [
     note: 'REQUIRED — the view-transition-name; .ui-vt is inert (no transition) without it',
   },
   {
-    name: '--v',
-    on: '.ui-spark__bar',
-    type: 'number 0..1',
-    example: '0.7',
-    required: true,
-    note: 'REQUIRED — the normalised bar height (0..1). The host normalises; Bronto only paints. A bar with no --v collapses to the 1px floor. Pair every spark with a host-written role="img" + aria-label.',
-  },
-  {
-    name: '--sidenote-width',
-    on: '.ui-sidenote, .ui-marginnote',
-    type: 'length',
-    example: '12rem',
-    note: 'width of the floated margin note on wide viewports (default 12rem). The container must reserve a matching inline-end gutter — see docs/sidenote.md.',
-  },
-  {
-    name: '--textref-highlight',
-    on: '.ui-textref',
-    type: 'color',
-    example: 'var(--accent-soft)',
-    note: 'the ::target-text highlight wash for the matched cited sentence (default var(--accent-soft)). The host builds the #:~:text= href; Bronto owns the paint — see docs/textref.md.',
-  },
-  {
     name: '--figure-max-inline',
     on: '.ui-figure__stage',
     type: 'length',
@@ -237,93 +215,6 @@ const customProperties = [
     type: 'length',
     example: '12rem',
     note: 'width of the right-side key column before the figure body collapses to one column (default 14rem).',
-  },
-  {
-    name: '--v',
-    on: '.ui-bullet__measure',
-    type: 'number 0..1',
-    example: '0.62',
-    required: true,
-    note: 'REQUIRED — the normalised measure (0..1). The host normalises; Bronto only paints. A measure with no --v collapses to the 2px floor. Pair every bullet with a host-written role="img" + aria-label.',
-  },
-  {
-    name: '--t',
-    on: '.ui-bullet__target',
-    type: 'number 0..1',
-    example: '0.9',
-    note: 'the normalised target tick position (0..1). Omit to drop the target mark.',
-  },
-  {
-    name: '--band-lo',
-    on: '.ui-bullet',
-    type: 'number 0..1',
-    example: '0.5',
-    note: 'the lower qualitative-band boundary (0..1, default 0.5). Bands are grayscale by Few-design — meaning lives in the required aria-label.',
-  },
-  {
-    name: '--band-hi',
-    on: '.ui-bullet',
-    type: 'number 0..1',
-    example: '0.8',
-    note: 'the upper qualitative-band boundary (0..1, default 0.8). Must be ≥ --band-lo.',
-  },
-  {
-    name: '--toc-top',
-    on: '.ui-toc',
-    type: 'length',
-    example: '1rem',
-    note: 'the sticky inset from the top of the scroll container (default var(--space-md)).',
-  },
-  {
-    name: '--lo',
-    on: '.ui-interval',
-    type: 'number 0..1',
-    example: '0.22',
-    required: true,
-    note: 'REQUIRED — normalised lower bound of the interval. The host normalises; Bronto only paints.',
-  },
-  {
-    name: '--hi',
-    on: '.ui-interval',
-    type: 'number 0..1',
-    example: '0.68',
-    required: true,
-    note: 'REQUIRED — normalised upper bound of the interval. The host normalises; Bronto only paints.',
-  },
-  {
-    name: '--v',
-    on: '.ui-interval__point',
-    type: 'number 0..1',
-    example: '0.52',
-    note: 'optional normalised point estimate inside the interval. Omit the point element when there is no point estimate.',
-  },
-  {
-    name: '--clamp-lines',
-    on: '.ui-clamp',
-    type: 'integer',
-    example: '3',
-    note: 'number of lines shown before the optional reveal control expands the excerpt (default 4).',
-  },
-  {
-    name: '--highlight-evidence',
-    on: '.ui-highlights',
-    type: 'color',
-    example: 'var(--accent-soft)',
-    note: 'CSS Custom Highlight API wash for host-registered bronto-evidence ranges.',
-  },
-  {
-    name: '--highlight-search',
-    on: '.ui-highlights',
-    type: 'color',
-    example: 'var(--warning-soft)',
-    note: 'CSS Custom Highlight API wash for host-registered bronto-search ranges.',
-  },
-  {
-    name: '--highlight-current',
-    on: '.ui-highlights',
-    type: 'color',
-    example: 'color-mix(in srgb, var(--accent) 22%, transparent)',
-    note: 'CSS Custom Highlight API wash for the host-registered bronto-current range.',
   },
   {
     name: '--splitter-pos',
@@ -347,7 +238,7 @@ const customProperties = [
     note: 'minimum first-pane size before the grid track clamps (default 0px); pair with matching aria-valuemin when the limit is user-visible.',
   },
 
-  // Layout-primitive tuning knobs — the Every-Layout intrinsics + app-shell.
+  // Layout-primitive tuning knobs — the Every-Layout intrinsics.
   // Undiscoverable before (prose-only / not even prose) so an author couldn't
   // set a column min, sidebar width, ratio, or rail width from the contract.
   // Each falls back to the listed default when unset.
@@ -437,13 +328,6 @@ const customProperties = [
     type: 'ratio',
     example: '4 / 3',
     note: 'intrinsic aspect ratio of the box (default 16 / 9). Give .ui-ratio EXACTLY ONE child — only :first-child is sized to fill; a second child silently breaks the ratio. For a caption/overlay, position it absolutely inside the single child',
-  },
-  {
-    name: '--app-rail',
-    on: '.ui-app-shell',
-    type: 'length',
-    example: '16rem',
-    note: 'width of the app-shell sidebar rail column (default 14rem)',
   },
   // Page-frame container caps: real, working sizing knobs the manifest never
   // surfaced. `.ui-container` is a border-box
@@ -538,55 +422,6 @@ const customProperties = [
     type: 'length',
     example: '0.42rem',
     note: 'dot-spinner dot size (default 0.26rem)',
-  },
-  {
-    name: '--crosshair-color',
-    on: '.ui-crosshair',
-    type: 'color',
-    example: 'var(--accent)',
-    note: 'crosshair rule + badge colour (default var(--accent); the --muted modifier uses --line-strong)',
-  },
-  {
-    name: '--connector-color',
-    on: '.ui-connector',
-    type: 'color',
-    example: 'var(--accent)',
-    note: 'leader-line stroke + label colour (default var(--line-strong); the --muted/--accent modifiers reset it)',
-  },
-  {
-    name: '--connector-width',
-    on: '.ui-connector',
-    type: 'number',
-    example: '2',
-    note: 'leader-line stroke width (default 1.5)',
-  },
-  {
-    name: '--mark-color',
-    on: '.ui-mark',
-    type: 'color',
-    example: 'var(--accent)',
-    note: 'hand-drawn mark colour; a tone modifier sets it (no base default — each draw style falls back to --line-strong)',
-  },
-  {
-    name: '--spot-pad',
-    on: '.ui-spotlight',
-    type: 'length',
-    example: '12px',
-    note: 'padding between the spotlit target and the cutout edge (default 8px)',
-  },
-  {
-    name: '--spot-radius',
-    on: '.ui-spotlight',
-    type: 'length',
-    example: '12px',
-    note: 'spotlight cutout corner radius (default var(--radius-md))',
-  },
-  {
-    name: '--spot-backdrop',
-    on: '.ui-spotlight',
-    type: 'color',
-    example: 'color-mix(in srgb, #000 70%, transparent)',
-    note: 'the dimming backdrop colour outside the cutout (default 55% black)',
   },
 ];
 
@@ -859,26 +694,6 @@ const behaviorAttributes = [
     note: 'each .ui-legend__item is a <button aria-pressed>; clicking flips aria-pressed + .is-inactive and dispatches bronto:legend:toggle { series, active }. The host runs the actual series show/hide.',
   },
   {
-    name: 'data-bronto-crosshair',
-    on: 'a plot containing a .ui-crosshair overlay',
-    behavior: 'initCrosshair',
-    note: 'tracks the pointer, sets --crosshair-x/y on the overlay, and emits bronto:crosshair:move { x, y, fx, fy }. Reports WHERE the pointer is — it does not map pixels to data.',
-  },
-  {
-    name: 'data-bronto-connector',
-    on: 'a .ui-connector SVG overlay',
-    value: 'via child data-from / data-to (element ids), optional data-shape / data-*-side',
-    behavior: 'initConnectors',
-    note: 'draws + keeps leader lines in sync between the referenced elements; re-routes on resize/scroll.',
-  },
-  {
-    name: 'data-bronto-spotlight',
-    on: 'a .ui-spotlight overlay',
-    value: 'via data-target (id of the element to highlight)',
-    behavior: 'initSpotlight',
-    note: 'measures the target and sets --spot-x/y/w/h on the overlay, re-placing on resize/scroll. Positioning only — not a tour engine.',
-  },
-  {
     name: 'data-bronto-carousel',
     on: 'a carousel host containing a .ui-carousel__viewport',
     behavior: 'initCarousel',
@@ -1000,7 +815,7 @@ const requiredAria = [
 export function buildClassesJson() {
   return {
     $comment:
-      '@ponchia/ui class vocabulary as language-neutral data — validate emitted markup without executing the ESM cls map or parsing the .d.ts. Generated from classes/index.js — do not edit by hand; run `npm run classes:json:build`. Drift-checked in CI. `groups[].base` is null for a parts-only namespace (no standalone base class — do NOT emit it). A modifier whose name contains `__` (e.g. `ui-spark__bar--pos`) attaches to THAT part, not the base host. `states` is the author-applied `is-*` hooks (runtime/behavior-managed hooks are excluded); `behaviorAttributes` are the `data-bronto-*` wiring hooks the optional behaviors delegate on; `requiredAria` is the role/aria a generator must emit per component. `states` + `customProperties` are documented in docs/reference.md and ship outside `cls` by design.',
+      '@ponchia/ui class vocabulary as language-neutral data — validate emitted markup without executing the ESM cls map or parsing the .d.ts. Generated from classes/index.js — do not edit by hand; run `npm run classes:json:build`. Drift-checked in CI. `groups[].base` is null for a parts-only namespace (no standalone base class — do NOT emit it). A modifier whose name contains `__` (e.g. `ui-diff__row--add`) attaches to THAT part, not the base host. `states` is the author-applied `is-*` hooks (runtime/behavior-managed hooks are excluded); `behaviorAttributes` are the `data-bronto-*` wiring hooks the optional behaviors delegate on; `requiredAria` is the role/aria a generator must emit per component. `states` + `customProperties` are documented in docs/reference.md and ship outside `cls` by design.',
     counts: { classes: all.length, groups: Object.keys(sortedGroups).length },
     groups: sortedGroups,
     classes: all,

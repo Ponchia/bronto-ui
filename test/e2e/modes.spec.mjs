@@ -69,26 +69,6 @@ test('forced-colors: selects restore the native arrow when gradients disappear',
   await expect(select).toHaveCSS('background-image', 'none');
 });
 
-test('forced-colors: the active app-nav link keeps a non-colour current-page cue', async ({
-  page,
-}) => {
-  // Regression: under HCM var(--accent) (border + bg + text) flattens to one
-  // system colour, so the .is-active link collapsed into its siblings. The fix
-  // adds a NON-colour channel — font-weight 700 — that the OS palette can't strip.
-  await page.emulateMedia({ forcedColors: 'active' });
-  await page.goto('/test/e2e/_app-shell.fixture.html', { waitUntil: 'networkidle' });
-  const weights = await page.evaluate(() => {
-    const links = [...document.querySelectorAll('.ui-app-nav a')];
-    const active = links.find((a) => a.classList.contains('is-active'));
-    const inactive = links.find((a) => !a.classList.contains('is-active'));
-    return {
-      active: getComputedStyle(active).fontWeight,
-      inactive: getComputedStyle(inactive).fontWeight,
-    };
-  });
-  expect(Number(weights.active)).toBeGreaterThan(Number(weights.inactive));
-});
-
 test('prefers-reduced-motion: the dot spinner stops animating', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/demo/', { waitUntil: 'networkidle' });

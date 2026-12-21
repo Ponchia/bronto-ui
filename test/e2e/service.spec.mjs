@@ -19,11 +19,11 @@ test('service navigation changes the current destination, title and visible cont
   ]) {
     await page.getByRole('navigation', { name: 'Primary' }).locator(`[href="#${id}"]`).click();
     await expect(page.locator('h1')).toHaveText(title);
-    await expect(page.locator('.ui-app-nav [aria-current="page"]')).toHaveAttribute(
+    await expect(page.locator('.ops-nav [aria-current="page"]')).toHaveAttribute(
       'href',
       `#${id}`,
     );
-    await expect(page.locator('.ui-app-nav [aria-current="page"]')).toHaveCount(1);
+    await expect(page.locator('.ops-nav [aria-current="page"]')).toHaveCount(1);
     await expect(page.locator('#settings')).toBeVisible({ visible: id === 'settings' });
     await expect(page.locator('#integrations')).toBeVisible({ visible: id === 'integrations' });
   }
@@ -44,7 +44,7 @@ test('service toolbar aligns labeled controls and keeps account identity on one 
   expect(
     Math.max(...fields.map((f) => f.bottom)) - Math.min(...fields.map((f) => f.bottom)),
   ).toBeLessThanOrEqual(2);
-  const account = await page.locator('.ui-app-rail__account .ui-muted').evaluate((el) => ({
+  const account = await page.locator('.ops-rail__account .ui-muted').evaluate((el) => ({
     height: el.getBoundingClientRect().height,
     line: parseFloat(getComputedStyle(el).lineHeight),
   }));
@@ -75,7 +75,7 @@ test('service destinations support direct links, history and keyboard focus', as
   await openService(page);
   await page.goto('/demo/service.html#settings');
   await expect(page.locator('h1')).toHaveText('Settings');
-  const jobs = page.locator('.ui-app-nav a[href="#jobs"]');
+  const jobs = page.locator('.ops-nav a[href="#jobs"]');
   await jobs.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toHaveText('Jobs');
@@ -160,16 +160,16 @@ test('service dialog rejects blank and duplicate names and resets after cancel o
 
 test('service appearance preferences apply, survive navigation, and reset', async ({ page }) => {
   await openService(page);
-  await page.locator('.ui-app-nav a[href="#settings"]').click();
+  await page.locator('.ops-nav a[href="#settings"]').click();
   await page.getByLabel('Theme', { exact: true }).selectOption('light');
   await page.getByLabel('Density', { exact: true }).selectOption('roomy');
   await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-density', 'roomy');
   await expect(page.locator('#preferences-notice')).toContainText('Saved for this tab');
-  await page.locator('.ui-app-nav a[href="#overview"]').click();
+  await page.locator('.ops-nav a[href="#overview"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.locator('.ui-app-nav a[href="#settings"]').click();
+  await page.locator('.ops-nav a[href="#settings"]').click();
   await expect(page.getByLabel('Density', { exact: true })).toHaveValue('roomy');
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -219,7 +219,7 @@ for (const width of [320, 390, 760]) {
     ).toBeLessThanOrEqual(1);
     for (const control of await page
       .locator(
-        '.ui-app-nav a, .service-toolbar input, .service-toolbar select, .service-actions button',
+        '.ops-nav a, .service-toolbar input, .service-toolbar select, .service-actions button',
       )
       .all()) {
       const rect = await control.boundingBox();
@@ -251,10 +251,10 @@ for (const motion of ['no-preference', 'reduce']) {
     await page.goto('/_site/examples/operations/');
     const frame = page.frameLocator('.iframe-frame iframe');
     await expect(frame.locator('html')).toHaveAttribute('data-demo-ready', '1');
-    await frame.locator('.ui-app-nav a[href="#settings"]').click();
+    await frame.locator('.ops-nav a[href="#settings"]').click();
     await expect(frame.locator('h1')).toHaveText('Settings');
     await expect(page).toHaveURL(/\/examples\/operations\/$/);
-    await frame.locator('.ui-app-nav a[href="#jobs"]').click();
+    await frame.locator('.ops-nav a[href="#jobs"]').click();
     await frame.getByRole('button', { name: 'New job', exact: true }).click();
     await expect(frame.getByRole('dialog')).toBeVisible();
     const workingFrame = await page.locator('.iframe-frame iframe').boundingBox();
@@ -318,7 +318,7 @@ for (const [theme, width] of [
     await accessible();
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
     for (const view of ['integrations', 'settings']) {
-      await page.locator(`.ui-app-nav a[href="#${view}"]`).click();
+      await page.locator(`.ops-nav a[href="#${view}"]`).click();
       await accessible();
     }
   });
