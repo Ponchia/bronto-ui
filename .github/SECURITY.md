@@ -8,8 +8,8 @@ the README).
 
 | Version | Supported |
 | ------- | --------- |
-| 0.19.x   | ✅        |
-| < 0.19   | ❌        |
+| 0.20.x   | ✅        |
+| < 0.20   | ❌        |
 
 ## Reporting a vulnerability
 

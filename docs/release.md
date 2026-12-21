@@ -92,7 +92,7 @@ is not a substitute for this live check.
 2. Run `npm run check` and `npm run test:e2e:nonpixel` locally. `npm run check`
    already includes the node:test unit and contract suite. Run
    `npm run test:e2e` in the pinned Playwright container when visual baselines
-   changed, or run `npm run test:e2e:visual:container` with Docker running for a
+   changed, or run `npm run test:e2e:visual:container` with Docker or Podman for a
    local dry-run of the Chromium screenshot gate.
 3. Run `npm run size:report` and call out any intentional payload increase in
    the changelog.
