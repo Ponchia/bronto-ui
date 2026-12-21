@@ -18,6 +18,8 @@
   package's own rules read them where the value already matched, so a host can
   re-tune them in one place.
 - `ui-truncate`, one line that gives up its end first.
+- `ui-row` has a pressed state and a disabled one, from `disabled` or
+  `aria-disabled="true"`. A disabled row no longer lights up on hover.
 - `css/document.css`, one stylesheet that makes plain HTML look finished with no
   classes: a report, a comparison or a note, in both themes, in print and on a
   phone. Link it instead of the default bundle. See
@@ -41,6 +43,7 @@
 - A `ui-chip` that is a button or a link, `ui-segmented__option` and
   `ui-segmented-buttons__button` now reach `--tap-target` on a coarse pointer.
   They were the only controls that did not.
+- Text beside the buttons in a `ui-modal__foot` is centred on them.
 - A `ui-textarea` keeps its 6rem minimum on a coarse pointer. The touch floor
   had replaced it with a smaller one.
 - `initCommand` no longer scrolls the page to an inline palette when it starts.

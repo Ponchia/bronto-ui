@@ -232,7 +232,10 @@ and the a11y gate caught it before release.
   `listbox`, or another role that accepts it.
 - `.is-selected` — when neither fits.
 
-All three paint the same, so the visual state cannot disagree with the announced
+A row that cannot be used takes `disabled`, or `aria-disabled="true"` when it must
+stay reachable. It dims and no longer answers hover or a press.
+
+The three selected forms paint the same, so the visual state cannot disagree with the announced
 one. Rows carrying a severity should use `ui-severity-row` (`css/state.css`)
 instead, which adds the tone gutter.
 

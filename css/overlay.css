@@ -101,6 +101,7 @@ html:has(dialog.ui-modal[open]) {
 }
 
 .ui-modal__foot {
+  align-items: center;
   border-block-start: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
@@ -317,12 +318,12 @@ html:has(dialog.ui-modal[open]) {
 }
 
 @media (hover: hover) {
-  .ui-menu__item:hover {
+  .ui-menu__item:not(:disabled, [aria-disabled='true']):hover {
     background: var(--bg-accent);
     color: var(--text);
   }
 
-  .ui-menu__item:hover::before {
+  .ui-menu__item:not(:disabled, [aria-disabled='true']):hover::before {
     opacity: 1;
   }
 }
@@ -341,14 +342,14 @@ html:has(dialog.ui-modal[open]) {
    such fallback). Re-assert a system Highlight like the combobox/command rows,
    for parity with those sibling surfaces. */
 @media (forced-colors: active) {
-  .ui-menu__item:hover,
+  .ui-menu__item:not(:disabled, [aria-disabled='true']):hover,
   .ui-menu__item:focus-visible {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }
 
-  .ui-menu__item:hover::before,
+  .ui-menu__item:not(:disabled, [aria-disabled='true']):hover::before,
   .ui-menu__item:focus-visible::before {
     background: HighlightText;
     opacity: 1;
