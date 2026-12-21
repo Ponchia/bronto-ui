@@ -187,39 +187,37 @@ test('a same-document view transition runs to completion where supported (else d
 
 test('a menu fades in where it opens, without moving its box', async ({ page }) => {
   await open(page);
-  const result = await page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const menu = document.createElement('div');
-        menu.className = 'ui-menu ui-menu--at-pointer';
-        menu.style.left = '40px';
-        menu.style.top = '40px';
-        menu.innerHTML = '<button class="ui-menu__item" type="button">Duplicate</button>';
-        document.body.append(menu);
-        // The box a host measures in the frame the menu opens, to clamp it
-        // to the viewport, must be the box it settles in.
-        const opening = menu.getBoundingClientRect();
-        const entrance = menu
-          .getAnimations()
-          .map((animation) => animation.transitionProperty)
-          .filter(Boolean);
-        setTimeout(() => {
-          const settled = menu.getBoundingClientRect();
-          const opacity = getComputedStyle(menu).opacity;
-          menu.remove();
-          resolve({
-            entrance,
-            starting: 'CSSStartingStyleRule' in window,
-            moved:
-              opening.left !== settled.left ||
-              opening.top !== settled.top ||
-              opening.width !== settled.width ||
-              opening.height !== settled.height,
-            opacity,
-          });
-        }, 400);
-      }),
-  );
+  const result = await page.evaluate(async () => {
+    const menu = document.createElement('div');
+    menu.className = 'ui-menu ui-menu--at-pointer';
+    menu.style.left = '40px';
+    menu.style.top = '40px';
+    menu.innerHTML = '<button class="ui-menu__item" type="button">Duplicate</button>';
+    document.body.append(menu);
+    // The box a host measures in the frame the menu opens, to clamp it
+    // to the viewport, must be the box it settles in.
+    const opening = menu.getBoundingClientRect();
+    const animations = menu.getAnimations();
+    const entrance = animations.map((animation) => animation.transitionProperty).filter(Boolean);
+    // Wait for the fade and a drawn frame, not for a fixed time: an idle
+    // WebKit page can go past 400 ms without a frame and still report the
+    // starting opacity.
+    await Promise.all(animations.map((animation) => animation.finished));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const settled = menu.getBoundingClientRect();
+    const opacity = getComputedStyle(menu).opacity;
+    menu.remove();
+    return {
+      entrance,
+      starting: 'CSSStartingStyleRule' in window,
+      moved:
+        opening.left !== settled.left ||
+        opening.top !== settled.top ||
+        opening.width !== settled.width ||
+        opening.height !== settled.height,
+      opacity,
+    };
+  });
   expect(result.moved).toBe(false);
   expect(result.opacity).toBe('1');
   // An engine without @starting-style shows the menu at once, as before.
