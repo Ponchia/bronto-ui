@@ -48,19 +48,10 @@ jobs:
         run: |
           npx playwright test --project=webkit --shard="$SHARD"/3
 
-      - name: Determine browser report retention
+      - name: Name the tests that passed only on a retry
         id: reports
         if: ${{ !cancelled() && steps.e2e.outcome == 'success' }}
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const report = JSON.parse(fs.readFileSync('test-results/results.json', 'utf8'));
-          const flaky = report.stats?.flaky;
-          if (!Number.isInteger(flaky) || flaky < 0) {
-            throw new Error('Playwright JSON report is missing a valid flaky count');
-          }
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `flaky=${flaky > 0}\n`);
-          NODE
+        run: node scripts/report-flaky.mjs test-results/results.json
 
       - if: failure() || steps.reports.outputs.flaky == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

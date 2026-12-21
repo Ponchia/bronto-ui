@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 // Execute the workflow's shell itself: a string-presence check cannot prove
@@ -201,10 +202,16 @@ test('Semgrep gates findings and preserves scanner execution failures', () => {
 });
 
 test('browser report retention preserves successful retries and rejects malformed reports', () => {
-  const script = workflowScript('e2e.yml', '      - name: Determine browser report retention');
+  const script = fileURLToPath(new URL('../scripts/report-flaky.mjs', import.meta.url));
+  for (const file of ['e2e.yml', 'e2e-webkit-noble.yml'])
+    assert.match(
+      readFileSync(new URL(`../.github/workflows/${file}`, import.meta.url), 'utf8'),
+      /id: reports\n.*\n        run: node scripts\/report-flaky\.mjs test-results\/results\.json\n/,
+    );
   const dir = mkdtempSync(join(tmpdir(), 'bronto-browser-report-'));
   const output = join(dir, 'outputs');
-  mkdirSync(join(dir, 'test-results'));
+  const page = join(dir, 'summary');
+  const report = join(dir, 'results.json');
   try {
     for (const [stats, expected] of [
       [{ flaky: 0 }, 'false'],
@@ -214,17 +221,26 @@ test('browser report retention preserves successful retries and rejects malforme
       [{ flaky: -1 }, null],
       [{ flaky: '1' }, null],
     ]) {
-      writeFileSync(join(dir, 'test-results/results.json'), JSON.stringify({ stats }));
+      const specs = Array.from({ length: Math.max(0, Number(stats.flaky) || 0) }, (_, index) => ({
+        title: `case ${index}`,
+        file: 'menu.spec.mjs',
+        line: 1,
+        tests: [{ projectName: 'webkit', status: 'flaky', results: [] }],
+      }));
+      writeFileSync(report, JSON.stringify({ stats, suites: [{ specs }] }));
       writeFileSync(output, '');
-      const result = runShell(`cd "$REPORT_DIR"\n${script}`, {
-        REPORT_DIR: dir,
-        GITHUB_OUTPUT: output,
+      writeFileSync(page, '');
+      const result = spawnSync(process.execPath, [script, report], {
+        encoding: 'utf8',
+        env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: page },
       });
       if (expected === null) {
         assert.notEqual(result.status, 0, `Accepted invalid stats: ${JSON.stringify(stats)}`);
       } else {
         assert.equal(result.status, 0, result.stdout + result.stderr);
         assert.equal(readFileSync(output, 'utf8'), `flaky=${expected}\n`);
+        assert.equal((result.stdout.match(/^::warning /gm) ?? []).length, stats.flaky);
+        assert.equal(readFileSync(page, 'utf8') !== '', stats.flaky > 0);
       }
     }
   } finally {

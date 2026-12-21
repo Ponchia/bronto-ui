@@ -41,6 +41,8 @@
 
 ### Removed
 
+- **BREAKING:** `tokens/figma.variables.json`. Nothing read it. Use
+  `tokens.dtcg.json`, which Figma importers accept, or `tokens/resolved.json`.
 - **BREAKING:** fourteen opt-in or shell stylesheets that no active project used:
   `app`, `bullet`, `clamp`, `connectors`, `crosshair`, `highlights`, `interval`,
   `marks`, `selection`, `sidenote`, `spark`, `spotlight`, `textref` and `toc`.
@@ -703,6 +705,8 @@ See [the migration guide](docs/migrations/0.10-to-0.11.md).
 
 ### Removed
 
+- **BREAKING:** `tokens/figma.variables.json`. Nothing read it. Use
+  `tokens.dtcg.json`, which Figma importers accept, or `tokens/resolved.json`.
 - **BREAKING:** the five framework adapter subpaths and optional framework
   peers, deprecated in 0.7. Initialize vanilla behaviors in the host lifecycle.
 - **BREAKING:** the controlled modal initializer, detail type, data attribute,
@@ -1684,6 +1688,8 @@ and D2. The data-viz **palette** (`--chart-*`, `tokens/charts.json`) and the
 
 ### Removed
 
+- **BREAKING:** `tokens/figma.variables.json`. Nothing read it. Use
+  `tokens.dtcg.json`, which Figma importers accept, or `tokens/resolved.json`.
 - **BREAKING: the local static bar-chart renderer (`.ui-chart`, `.ui-chart__plot`,
   `__bar`, `__label`, `__track`, `__fill`, `__fallback`, `__caption`).** A chart
   needs scales and data binding — out of scope for a CSS-first analytical layer

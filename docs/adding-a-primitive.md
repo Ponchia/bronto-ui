@@ -78,7 +78,7 @@ Public behavior exports must have:
   `scripts/test-e2e-nonpixel.mjs`.
 
 `scripts/check-behavior-matrix.mjs` enforces those three owners.
-Verify the vanilla lifecycle in the maintained React and Svelte examples when
+Verify the vanilla lifecycle in the maintained React example when
 the behavior contract changes. The package has no framework adapter matrix.
 
 If the new public surface is a helper in `classes/`, `connectors/`, `renderer/`,

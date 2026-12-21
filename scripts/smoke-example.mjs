@@ -452,18 +452,6 @@ async function assertExample(page, name) {
     await assertWorkspaceToolbar(page, false);
     return;
   }
-  if (name === 'sveltekit') {
-    await page.getByRole('heading', { name: 'SvelteKit' }).waitFor();
-    await assertThemeToggle();
-    await assertScopedThemeToggle();
-    await assertToast();
-    await assertDialog();
-    await assertTabsAndGlyphs();
-    await assertWorkspaceToolbar(page);
-    await assertLifecycleCleanup();
-    await assertWorkspaceToolbar(page, false);
-    return;
-  }
   if (name === 'tailwind-vite') {
     await page.getByRole('heading', { name: 'Tailwind + Vite' }).waitFor();
     await assertThemeToggle();
