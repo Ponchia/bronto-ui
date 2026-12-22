@@ -15,6 +15,7 @@
   invisible on the main button.
 - `ui-tags` and `ui-meta` inside `ui-prose` line up: the first item no longer sits
   higher than the rest, and the row starts at the text's edge.
+- A sortable heading over a numeric column lines up with its numbers.
 
 ## 0.20.0 — 2026-12-22
 
