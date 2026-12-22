@@ -10,9 +10,9 @@ import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(resolve(root, p), 'utf8');
 const firstFamily = (token) => {
-  const value = read('css/tokens.css').match(new RegExp(`${token}:\\s*([^;]+);`))?.[1] ?? '';
+  const [, value = ''] = read('css/tokens.css').split(`${token}:`);
   return value
-    .split(',')[0]
+    .split(/[,;]/)[0]
     .trim()
     .replace(/^['"]|['"]$/g, '');
 };
