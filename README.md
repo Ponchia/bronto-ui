@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@ponchia/ui?logo=npm)](https://www.npmjs.com/package/@ponchia/ui)
 [![npm provenance](https://img.shields.io/badge/npm-provenance-blue?logo=npm)](https://www.npmjs.com/package/@ponchia/ui#provenance)
 [![runtime deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](https://github.com/Ponchia/bronto-ui/blob/main/package.json)
-[![default CSS](https://img.shields.io/badge/default%20CSS-~90kB%20%2F%20~16kB%20gzip-informational)](https://github.com/Ponchia/bronto-ui/blob/main/scripts/check-dist.mjs)
+[![default CSS](https://img.shields.io/badge/default%20CSS-~92kB%20%2F%20~17kB%20gzip-informational)](https://github.com/Ponchia/bronto-ui/blob/main/scripts/check-dist.mjs)
 [![CI](https://github.com/Ponchia/bronto-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/Ponchia/bronto-ui/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Ponchia/bronto-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/Ponchia/bronto-ui)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Ponchia/bronto-ui/blob/main/LICENSE)
@@ -64,7 +64,7 @@ Or use a stylesheet URL in plain HTML, with no installation or build step:
 Both routes load the default stylesheet for the **version selected**.
 The CDN URL deliberately pins a published release; this repository can contain
 unreleased changes between npm publications. The source-built `dist/bronto.css` currently measures
-(~90 kB raw / ~16 kB gzip), as the badge states. It may differ from the
+(~92 kB raw / ~17 kB gzip), as the badge states. It may differ from the
 CDN-pinned release. Fonts, optional stylesheets, JavaScript and the complete
 tarball are separate.
 
@@ -150,6 +150,7 @@ have explicit imports:
 | --- | --- | --- |
 | Application CSS | `@ponchia/ui` | Default flattened bundle, including the Doto font declarations |
 | Source CSS entrypoint | `@ponchia/ui/css` | The same core through a bundler-resolved import fan-out; use instead of the default bundle |
+| Plain HTML pages | `@ponchia/ui/css/document.css` | One file, used instead of the default bundle, that makes a report or note written in ordinary HTML look finished with no classes |
 | Reports | `@ponchia/ui/css/report-kit.css` | Report layout, findings, evidence, source references, analytical leaves, and print utilities |
 | Analytical figures | `@ponchia/ui/css/analytical.css` | Figure frames, annotations, and legends |
 | Tool panels | `@ponchia/ui/css/workbench.css`, `@ponchia/ui/css/command.css` | Inspectors, property rows, splitters, selection bars, and command-palette styling |

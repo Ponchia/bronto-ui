@@ -187,3 +187,21 @@ test('headless: host-rendered rows take the keyboard without a re-init', async (
   await page.evaluate(() => window.__headlessStop());
   await expect(input).not.toHaveAttribute('role', /.+/);
 });
+
+test('an inline palette does not scroll the page when it starts', async ({ page }) => {
+  await open(page);
+  const scrolled = await page.evaluate(async () => {
+    const behaviorPath = '/behaviors/index.js';
+    const { initCommand } = await import(behaviorPath);
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '4000px';
+    document.body.prepend(spacer);
+    window.scrollTo(0, 0);
+    const stop = initCommand();
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const y = window.scrollY;
+    stop();
+    return y;
+  });
+  expect(scrolled).toBe(0);
+});

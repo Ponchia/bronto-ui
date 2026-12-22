@@ -20,20 +20,6 @@
     {
       "identity": [
         "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
-        "scripts/check-component-matrix.mjs",
-        290,
-        17,
-        290,
-        36,
-        "3039b3495f5360e20482cf496e2df5a0948565633687171858ca8e7550fc8522",
-        "c152ceb7953589880f428fcb7c92c0c80334a1f388ac87ffe3afcb064d220fd2"
-      ],
-      "reason": "Array names come from checked-in ownership declarations and escapeRegExp quotes every regex metacharacter before fixed array syntax is added. Re-reviewed 21 December: the rows of 14 removed stylesheets above this helper were deleted, moving it from line 360 to 290; the helper, its escaping and its literal callers are unchanged.",
-      "evidence": "npm run check:component-matrix"
-    },
-    {
-      "identity": [
-        "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
         "scripts/check-release.mjs",
         82,
         10,

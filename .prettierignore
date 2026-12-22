@@ -42,3 +42,6 @@ site/googlecd800168743a1e13.html
 
 # Shared audited client: exact bytes are integrity-checked in test/audience-client.test.mjs.
 site/audience-client.js
+
+# Entire keeps session files here while an agent works; git ignores them.
+.entire/tmp

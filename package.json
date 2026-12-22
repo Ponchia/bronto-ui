@@ -281,6 +281,8 @@
     "./css/analytical.css": "./dist/css/analytical.css",
     "./css/report-kit.css": "./dist/css/report-kit.css",
     "./css/tool.css": "./dist/css/tool.css",
+    "./css/document.css": "./dist/css/document.css",
+    "./css/unlayered/document.css": "./css/document.css",
     "./css/unlayered/tokens.css": "./css/tokens.css",
     "./css/unlayered/fonts.css": "./css/fonts.css",
     "./css/unlayered/base.css": "./css/base.css",

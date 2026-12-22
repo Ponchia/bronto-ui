@@ -227,6 +227,11 @@ const SURFACES = [
     ],
     shots: ['report-semantics'],
   }),
+  surface('document', {
+    docs: [doc('docs/reporting.md', ['css/document.css'])],
+    demos: ['demo/document.html'],
+    specs: [{ file: 'test/e2e/document.spec.mjs', includes: ['one stylesheet and no classes'] }],
+  }),
   surface('report-kit', {
     docs: ['docs/reporting.md'],
     demos: ['demo/report.html', 'demo/report-standalone.html'],
@@ -280,19 +285,14 @@ function doc(file, includes) {
   return { file, includes };
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function jsStringArrayValues(rel, name) {
-  const body = text(rel);
-  const pattern = 'const\\s+' + escapeRegExp(name) + '\\s*=\\s*\\[([\\s\\S]*?)\\];';
-  const match = new RegExp(pattern).exec(body);
-  if (!match) {
+  const [, body] = text(rel).split(`const ${name} = [`);
+  if (body === undefined) {
     errors.push(`${rel} is missing ${name} array`);
     return [];
   }
-  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]);
+  const values = body.slice(0, body.indexOf('];'));
+  return [...values.matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]);
 }
 
 const surfacesByCss = new Map();

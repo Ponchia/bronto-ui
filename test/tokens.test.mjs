@@ -27,11 +27,10 @@ test('tokens is the -- stripped ergonomic view; default export === tokens', asyn
 
 // The tap-target floors are the one part of the scale where the value is a
 // standard rather than a taste, so they are pinned literally. Both clamp in px
-// against the rem: a bare rem cannot survive a re-pointed root font size, and a
-// bare rem is exactly how the 44px floor silently became 43.5px under Bronto's
-// own `html { font-size: 0.9375rem }`.
+// against the rem: a bare rem cannot survive a re-pointed root font size, and that
+// is how the 44px floor once became 43.5px without anyone noticing.
 test('tap-target floors clamp in px so a re-pointed root cannot shrink them', () => {
-  assert.equal(cssVars.global['--tap-target'], 'max(44px, 2.9rem)');
+  assert.equal(cssVars.global['--tap-target'], 'max(44px, 2.75rem)');
   assert.equal(cssVars.global['--tap-target-min'], 'max(24px, 1.6rem)');
 });
 

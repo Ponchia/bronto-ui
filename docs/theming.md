@@ -193,16 +193,49 @@ on `.ui-button` unless every intermediate readable state is verified.
   standard** if you re-point `html { font-size }`. If you override them, keep
   the clamp — a bare rem is how a 44px floor quietly becomes 43.5px. Raise them
   for a glove-friendly or kiosk build; do not lower them.
+- **Control size** — set `--control-size` on a container and every control
+  inside it takes that height: `ui-button` (all sizes), `ui-input`, `ui-select`,
+  `ui-search`, `ui-tab`, both segmented controls, `ui-switch`, `ui-check`,
+  `ui-row`, `ui-menu__item`, and a `ui-chip` that is a button or a link. It is
+  unset by default, so each control keeps its own size.
+
+  ```css
+  .review-panel { --control-size: var(--tap-target); } /* always touch height */
+  .format-bar   { --control-size: 1.75rem; }           /* tight, for a mouse */
+  ```
+
+  A value below a control's natural height trims its block padding. On a coarse
+  pointer `--tap-target` still wins over a smaller value, so a tight bar grows
+  for a finger without a second rule. A `ui-textarea` ignores it. Menus and
+  dialogs inherit from where they sit in the document, so set it on the smallest
+  container that needs it. Your own control joins with
+  `min-block-size: var(--control-size, <default>)`. The value needs a unit:
+  write `0px`, never `0`.
 - **Safe areas** — `--safe-area-top / -right / -bottom / -left` default to
   `env(safe-area-inset-*, 0px)`, so they are 0 everywhere except a device with
   a display cutout or a gesture bar. Every viewport-anchored surface Bronto
-  ships reads them: the app rail and topbar, a sticky site header, the skip
+  ships reads them: a sticky site header, the skip
   link, both toast stacks, the drawer modal and the lightbox. Override them
   when your host supplies its own insets — an embedded webview, a kiosk frame,
   or a test runner that cannot emulate `env()`, which is the reason the values
   are indirected through custom properties rather than called at the point of
   use. Consumers positioning their own floating chrome should follow the same
   convention: `inset-block-end: max(<your offset>, var(--safe-area-bottom))`.
+- **Line height and weight** — pick a step by what the text is for:
+
+  | Token | Value | For |
+  | --- | --- | --- |
+  | `--leading-tight` | 1.2 | headings, titles, figures |
+  | `--leading-snug` | 1.4 | rows, captions and labels that may wrap |
+  | `--leading-normal` | 1.5 | interface text in sentences |
+  | `--leading-relaxed` | 1.6 | reading text and code blocks |
+  | `--weight-regular` | 400 | body, and undoing an inherited emphasis |
+  | `--weight-strong` | 600 | controls, keys, names in a list |
+  | `--weight-heading` | 650 | titles in the sans face |
+  | `--weight-bold` | 700 | emphasis, and labels too small for 600 |
+
+  A control on one line keeps a plain `line-height: 1`. Report prose and the
+  display face keep their own values.
 - **Type** — `--display` (dot-matrix face), `--mono`, `--sans`. Override
   to drop Doto or swap the body face; the token layer keeps working even
   if you self-host fonts (see the `fonts.css` note in the README). The

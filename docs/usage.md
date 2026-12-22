@@ -168,11 +168,11 @@ a `.ui-legend` key, and fallback data. Full LLM/static report cookbook:
 
 An application that draws on its own surface (a canvas, an editor, a
 workbench) renders none of the site and app chrome: the theme toggle, the
-content-site shell, data tables and the admin service shell. Import
+content-site shell and data tables. Import
 `@ponchia/ui/css/tool.css` **instead of** `@ponchia/ui`. It is the default
-bundle in the same cascade order without the `navigation`, `site`, `table` and
-`app` leaves. Everything else, including the dot-matrix glyphs, motion and the
-feedback, overlay and disclosure primitives, is unchanged. Add one of the four
+bundle in the same cascade order without the `navigation`, `site` and `table`
+leaves. Everything else, including the dot-matrix glyphs, motion and the
+feedback, overlay and disclosure primitives, is unchanged. Add one of the three
 back as its own leaf (`@ponchia/ui/css/table.css`) if a screen needs it.
 
 ## Buttons: variant and size
@@ -429,6 +429,9 @@ without it these widgets are unlabelled or unannounced:
   Drop `--icon` and the same markup renders glyph + word. The slot also
   ellipsis rather than wrapping, so a labelled button in a width-constrained
   bar shrinks instead of pushing its neighbours out.
+- **`ui-truncate`** keeps text on one line and cuts its end. It carries the
+  `min-inline-size: 0` a flex or grid item needs before it can shrink. Offer the
+  full text elsewhere, because a cut end is invisible to a sighted reader.
 - **`ui-button--dense`** is for bars whose height is the constraint — a pane
   title bar, a packed toolbar, a table row's actions. It lowers only the
   *visual* floor, to the WCAG 2.5.8 24px minimum. The coarse-pointer block
