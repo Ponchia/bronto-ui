@@ -98,14 +98,17 @@ switch, re-`initialize` with the other palette and re-render.
   Edges and the outlines of shapes are `--edge`, which holds 3:1 against the
   canvas; a cluster and a lifeline use the quieter `--line-strong`. Shapes have
   no shadow.
-- **Not themed: `gantt` and `timeline`.** Their colours come from
-  diagram-specific slots (`taskBkgColor`, `sectionBkgColor*`, `gridColor`,
-  `todayLineColor`, …) that the base `themeVariables` map does **not** set, so a
-  gantt/timeline renders with Mermaid's own off-brand defaults (red/grey bars),
-  not the bronto palette. For a **report timeline**, prefer the native,
-  fully-themed [`ui-timeline`](./reporting.md) primitive (it also prints and
-  needs no renderer); reach for a Mermaid gantt only when you specifically need
-  its scheduling layout, and accept its default colours.
+- **Gantt** has plain bars. The active task takes the first series colour, only a
+  critical one is red, and the today line is the accent.
+- **Timeline, mindmap, kanban and radar** use a tint of the charts palette that
+  carries the theme's text, edged in the full colour (`cScale0`…`cScale11`).
+- **XY chart, packet and radar** read a group of their own (`xyChart`, `packet`,
+  `radar`), so those values are objects.
+- **Sankey is not themed.** Mermaid fixes its colours and multiplies the flows
+  into the page, which hides them on a dark one. Draw it with the light theme.
+
+For a report's own timeline, prefer the native [`ui-timeline`](./reporting.md):
+it prints and needs no renderer.
 
 Pie wedge labels (`pieSectionTextColor`) sit on arbitrary palette colours; if a
 label is hard to read on a given wedge, prefer a legend or direct labels over

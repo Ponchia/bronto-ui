@@ -44,6 +44,9 @@
 - A long label in a Mermaid sequence or C4 diagram stays inside its box.
   `brontoMermaidTheme()` now also returns `fontFamily`, which those two measure
   with.
+- Mermaid Gantt, timeline, mindmap, kanban, radar, packet and XY charts follow the
+  theme. In the dark theme they had black boxes, or labels that could not be read.
+  Some values in the theme map are now objects, one per diagram kind.
 
 ## 0.20.0 — 2026-12-22
 
