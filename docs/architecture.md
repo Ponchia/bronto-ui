@@ -44,7 +44,7 @@ on top of the CSS, none of which require a framework commitment**:
 ├── behaviors/   vanilla, SSR-safe JS for stateful widgets           [optional]
 ├── renderer/    live CSS tokens for SVG/canvas/WebGL renderers       [optional]
 ├── connectors/  pure SVG leader-line geometry kernel (no DOM)        [optional]
-├── annotations/ deprecated SVG callout helpers (removal >=0.20)      [legacy]
+├── annotations/ deprecated SVG callout helpers (deprecated in 0.17)  [legacy]
 ├── glyphs/      dot-matrix glyph registry/renderers                 [optional]
 ├── schemas/     declarative JSON contracts for report/tooling data   [optional]
 ```
@@ -93,8 +93,8 @@ on top of the CSS, none of which require a framework commitment**:
   - lives in the sibling `@ponchia/annotations` package and must not be pulled
   in as a runtime or public type dependency of `@ponchia/ui`. The old
   `annotations/`, dedicated `css/annotations.css` and `.ui-annotation*` APIs
-  were deprecated in 0.17 and remain available in 0.19 for existing consumers.
-  Removal requires a separate breaking minor, 0.21 or later, after consumer
+  were deprecated in 0.17 and remain available for existing consumers.
+  Removal requires a separate breaking minor, after consumer
   acceptance. New annotation CSS and classes are owned by
   `@ponchia/annotations`; Bronto UI retains generic tokens, figure stages and
   independent leader-line geometry. See the

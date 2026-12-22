@@ -1,6 +1,6 @@
 {
   "name": "@ponchia/ui",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "type": "module",
   "description": "CSS-first UI building blocks for developer tools, dashboards and reports. Accessible, framework-agnostic, zero runtime dependencies.",
   "keywords": [
@@ -116,7 +116,8 @@
     "docs/migrations/0.10-to-0.11.md",
     "docs/migrations/0.11-to-0.12.md",
     "docs/migrations/0.16-to-0.17.md",
-    "docs/migrations/0.19-to-0.20.md"
+    "docs/migrations/0.19-to-0.20.md",
+    "docs/migrations/0.20-to-0.21.md"
   ],
   "style": "./dist/bronto.css",
   "scripts": {
@@ -499,6 +500,7 @@
     "./docs/discussion.md": "./docs/discussion.md",
     "./docs/migrations/0.16-to-0.17.md": "./docs/migrations/0.16-to-0.17.md",
     "./docs/migrations/0.19-to-0.20.md": "./docs/migrations/0.19-to-0.20.md",
+    "./docs/migrations/0.20-to-0.21.md": "./docs/migrations/0.20-to-0.21.md",
     "./behaviors/toolbar": {
       "types": "./behaviors/toolbar.d.ts",
       "default": "./behaviors/toolbar.js"
