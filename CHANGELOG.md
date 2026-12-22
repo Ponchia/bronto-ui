@@ -7,6 +7,18 @@
 
 ## Unreleased
 
+### Changed
+
+- **Inter and JetBrains Mono load less than half as much.** Each face is cut into
+  `latin`, `latin-ext` and `other`, and a browser fetches only what the text on
+  the page needs. A page in a Western European language takes 120 kB of Inter
+  instead of 352 kB, and 61 kB of JetBrains Mono instead of 92 kB. Outlines,
+  spacing, axes and OpenType features are the same.
+- **Font file names changed with that.** `fonts/inter-variable.woff2` is now
+  `fonts/inter-variable-latin.woff2`, `-latin-ext` and `-other`, and the same for
+  the other five faces. The stylesheets keep their names. If you preload or embed
+  a file by name, use the `latin` one.
+
 ### Added
 
 - `ui-button--wrap` (`ui.button({ wrap: true })`): a long label takes a second
