@@ -105,7 +105,8 @@ switch, re-`initialize` with the other palette and re-render.
 - **XY chart, packet and radar** read a group of their own (`xyChart`, `packet`,
   `radar`), so those values are objects.
 - **Sankey is not themed.** Mermaid fixes its colours and multiplies the flows
-  into the page, which hides them on a dark one. Draw it with the light theme.
+  into the page, which hides them in an inline SVG on a dark one. Show it as an
+  `<img>`, or draw it with the light theme.
 
 For a report's own timeline, prefer the native [`ui-timeline`](./reporting.md):
 it prints and needs no renderer.
