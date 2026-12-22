@@ -90,7 +90,7 @@ ${globalBlock()}
 }
 
 /* --------------------------------------------------------------------------
-   Light — paper white / ink. Color is rationed: red accent only.
+   Light — paper white / ink. The accent is ink; red means danger.
    -------------------------------------------------------------------------- */
 :root,
 :root[data-theme='light'] {

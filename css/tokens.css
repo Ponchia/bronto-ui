@@ -139,7 +139,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Light — paper white / ink. Color is rationed: red accent only.
+   Light — paper white / ink. The accent is ink; red means danger.
    -------------------------------------------------------------------------- */
 :root,
 :root[data-theme='light'] {
@@ -156,7 +156,7 @@
   --text: #0a0a0a;
   --text-soft: #353533;
   --text-dim: #686863;
-  --accent: #d71921;
+  --accent: #22272c;
   --accent-ramp-end: #ffffff;
   --accent-strong: color-mix(in srgb, var(--accent) 83%, #000);
   --accent-text: var(--accent-strong);
@@ -200,7 +200,7 @@
     --text: #e6e6e6;
     --text-soft: #c8c8c8;
     --text-dim: #a0a0a0;
-    --accent: #ff3b41;
+    --accent: #e5e8ec;
     --accent-ramp-end: #000000;
     --accent-strong: color-mix(in srgb, var(--accent) 80%, #fff);
     --accent-text: var(--accent-strong);
@@ -239,7 +239,7 @@
   --text: #e6e6e6;
   --text-soft: #c8c8c8;
   --text-dim: #a0a0a0;
-  --accent: #ff3b41;
+  --accent: #e5e8ec;
   --accent-ramp-end: #000000;
   --accent-strong: color-mix(in srgb, var(--accent) 80%, #fff);
   --accent-text: var(--accent-strong);
@@ -459,7 +459,7 @@
     --warning-soft: rgb(128, 100, 20, 0.13);
     --info: #1f63c4;
     --info-soft: rgb(31, 99, 196, 0.12);
-    --accent: #d71921;
+    --accent: #22272c;
     --bg-accent: color-mix(in srgb, var(--accent) 6%, transparent);
     --accent-ramp-end: #ffffff;
     --accent-strong: color-mix(in srgb, var(--accent) 83%, #000);

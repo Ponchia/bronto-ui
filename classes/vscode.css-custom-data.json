@@ -3,7 +3,7 @@
   "properties": [
     {
       "name": "--accent",
-      "description": "Theme token. Light: `#d71921` · Dark: `#ff3b41`"
+      "description": "Theme token. Light: `#22272c` · Dark: `#e5e8ec`"
     },
     {
       "name": "--accent-1",

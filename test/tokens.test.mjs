@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import tokens, { cssVars, themeColor } from '../tokens/index.js';
 
 test('themeColor resolves palettes', () => {
-  assert.equal(themeColor('dark').accent, '#ff3b41');
-  assert.equal(themeColor('light').accent, '#d71921');
+  assert.equal(themeColor('dark').accent, '#e5e8ec');
+  assert.equal(themeColor('light').accent, '#22272c');
 });
 
 test('themeColor falls back to light for unknown/empty', () => {
@@ -20,7 +20,7 @@ test('cssVars mirror is keyed by real custom-property names', () => {
 
 test('tokens is the -- stripped ergonomic view; default export === tokens', async () => {
   assert.equal(tokens.scale['radius-xl'], '8px');
-  assert.equal(tokens.color.dark.accent, '#ff3b41');
+  assert.equal(tokens.color.dark.accent, '#e5e8ec');
   const mod = await import('../tokens/index.js');
   assert.equal(mod.default, mod.tokens);
 });
