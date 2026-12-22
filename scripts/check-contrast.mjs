@@ -57,7 +57,7 @@ for (const [theme, rows] of [
 // Promoting this to a hard gate is an ADR-0001 decision (APCA stays advisory
 // while WCAG 3 is a Working Draft) — see docs/contrast.md. `--accent-text` is
 // accent-constrained and stays WCAG-gated, but we cross-check it perceptually
-// here at the large/emphasis-text bar (Lc 45): the core red accent-as-text is
+// here at the large/emphasis-text bar (Lc 45): a mid-tone accent-as-text is
 // calibrated to clear it, and the brighter colorways clear it comfortably.
 const APCA_TARGET = { '--text': 60, '--text-soft': 60, '--text-dim': 45, '--accent-text': 45 };
 const apcaScopes = [

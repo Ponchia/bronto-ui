@@ -302,6 +302,30 @@ The scope is an attribute rather than an inherited value on purpose. A custom
 property that reads `--ui-zoom` resolves where it is declared, so a value set on
 `:root` could not follow a zoomed subtree.
 
+## Keep the red accent
+
+Before 0.20 the default accent was red. Set the old values in host CSS to keep
+it. The derived colours follow:
+
+```css
+:root {
+  --accent: #d71921;
+}
+
+:root[data-theme='dark'] {
+  --accent: #ff3b41;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: #ff3b41;
+  }
+}
+```
+
+`--danger` is almost the same red, so give a destructive action a clear label
+and its own place.
+
 ## Beyond accent: full re-skins
 
 The "Nothing" look is the **default skin, not the architecture**. It is
@@ -312,8 +336,8 @@ and the colour scale are *all* token-driven; the only hardcoded geometry
 is the deliberate `border-radius: 0` on a few sharp elements and `50%` on
 dots/avatars (correct to hardcode — they are circles, not skin).
 
-The framework derives its accent **per theme** (the shipped red is
-`#d71921` light / `#ff3b41` dark) precisely so each side stays
+The framework derives its accent **per theme** (the shipped ink is
+`#22272c` light / `#e5e8ec` dark) precisely so each side stays
 contrast-safe. A serious re-skin does the same — one override block,
 no fork:
 

@@ -168,7 +168,7 @@ export const vega = {
   },
 };
 
-const ACCENT = { light: '#d71921', dark: '#ff3b41' };
+const ACCENT = { light: '#22272c', dark: '#e5e8ec' };
 const NEUTRAL = { light: '#686863', dark: '#a0a0a0' };
 
 /** The on-brand Vega-Lite `config` for a bronto theme (default `light`).

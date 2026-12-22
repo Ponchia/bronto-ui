@@ -32,8 +32,8 @@
  * (Chrome 125+ / Safari 18+ / Firefox 129+ per ADR-0002 — `oklch()` and
  * `color-mix()` in fact landed even earlier, Chrome 111 / Safari 16.4 / FF 121).
  *
- * Each skin gives a per-theme accent because — exactly like the core red
- * (#d71921 light / #ff3b41 dark) — one hue cannot stay AA against both a white
+ * Each skin gives a per-theme accent because — exactly like the core ink
+ * (#22272c light / #e5e8ec dark) — one hue cannot stay AA against both a white
  * and a black button label; the light accent is darker, the dark one brighter.
  * The derived family (`--accent-strong`/`-text`/`-soft`, `--focus-ring`,
  * `--bg-accent`, `--field-dot-accent`) recomputes in the browser from the live

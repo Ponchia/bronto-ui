@@ -108,7 +108,7 @@ test('observeTokens calls back once per token change, not per root style write',
     await frames();
     return calls;
   });
-  expect(seen).toEqual(['dark #ff3b41', 'dark #00ff00']);
+  expect(seen).toEqual(['dark #e5e8ec', 'dark #00ff00']);
 });
 
 test('observeTokens honors AbortSignal both before initialization and after observation', async ({
@@ -153,7 +153,7 @@ test('resolveColor computes var() and color-mix() through the page', async ({ pa
       invalid: resolveColor('not-a-colour'),
     };
   });
-  expect(out.accent).toBe('#d71921');
+  expect(out.accent).toBe('#22272c');
   expect(out.mixed).toMatch(/^#[0-9a-f]{6}$/);
   expect(out.named).toBe('#663399');
   expect(out.invalid).toBeNull();

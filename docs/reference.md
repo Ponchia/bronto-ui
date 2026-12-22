@@ -1678,7 +1678,7 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--text` | `#0a0a0a` |
 | `--text-soft` | `#353533` |
 | `--text-dim` | `#686863` |
-| `--accent` | `#d71921` |
+| `--accent` | `#22272c` |
 | `--accent-ramp-end` | `#ffffff` |
 | `--accent-strong` | `color-mix(in srgb, var(--accent) 83%, #000)` |
 | `--accent-text` | `var(--accent-strong)` |
@@ -1716,7 +1716,7 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--text` | `#e6e6e6` |
 | `--text-soft` | `#c8c8c8` |
 | `--text-dim` | `#a0a0a0` |
-| `--accent` | `#ff3b41` |
+| `--accent` | `#e5e8ec` |
 | `--accent-ramp-end` | `#000000` |
 | `--accent-strong` | `color-mix(in srgb, var(--accent) 80%, #fff)` |
 | `--accent-text` | `var(--accent-strong)` |

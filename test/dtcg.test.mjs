@@ -15,9 +15,9 @@ test('DTCG: colours and dimensions use structured 2025.10 values', () => {
   assert.equal(dt.color.light.accent.DEFAULT.$type, 'color');
   assert.deepEqual(dt.color.light.accent.DEFAULT.$value, {
     colorSpace: 'srgb',
-    components: [0.843137, 0.098039, 0.129412],
+    components: [0.133333, 0.152941, 0.172549],
     alpha: 1,
-    hex: '#d71921',
+    hex: '#22272c',
   });
   assert.equal(dt.scale.space.md.$type, 'dimension');
   assert.deepEqual(dt.scale.space.md.$value, { value: 1, unit: 'rem' });
