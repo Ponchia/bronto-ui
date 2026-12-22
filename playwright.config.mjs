@@ -40,8 +40,9 @@ export default defineConfig({
     : 'list',
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
   expect: {
-    // Flat monochrome UI: tiny tolerance absorbs sub-pixel AA only.
-    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' },
+    // The pinned container renders the same pixels every time. A share of the
+    // image let a thin-bordered control move 40px unseen, so this is a count.
+    toHaveScreenshot: { maxDiffPixels: 40, animations: 'disabled' },
   },
   use: {
     baseURL,

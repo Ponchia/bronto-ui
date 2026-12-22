@@ -5,6 +5,17 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Fixed
+
+- A `ui-field` beside a taller one keeps its label and control together, and the
+  icon of a `ui-input-icon` stays in line with its input.
+- A dot glyph inside a `ui-button` takes the label's colour. It was nearly
+  invisible on the main button.
+- `ui-tags` and `ui-meta` inside `ui-prose` line up: the first item no longer sits
+  higher than the rest, and the row starts at the text's edge.
+
 ## 0.20.0 — 2026-12-22
 
 ### Added

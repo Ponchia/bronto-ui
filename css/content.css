@@ -175,6 +175,15 @@
   margin-block-start: 0.4rem;
 }
 
+/* A byline or a row of tags sets its own spacing. */
+.ui-prose :is(.ui-meta, .ui-tags) {
+  padding-inline-start: 0;
+}
+
+.ui-prose :is(.ui-meta, .ui-tags) > li {
+  margin-block-start: 0;
+}
+
 .ui-prose li::marker {
   color: var(--accent-text);
 }
