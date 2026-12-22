@@ -7,6 +7,7 @@ const CONTROLS = `
   <button class="ui-button ui-button--sm" data-c>Save</button>
   <button class="ui-button ui-button--lg" data-c>Save</button>
   <button class="ui-button ui-button--dense" data-c>Save</button>
+  <button class="ui-button ui-button--wrap" data-c>Save</button>
   <button class="ui-button ui-button--icon" data-c>+</button>
   <input class="ui-input" data-c />
   <select class="ui-select" data-c><option>One</option></select>
@@ -121,4 +122,37 @@ test('a disabled row or menu item does not light up, and a live one does', async
     await row.hover({ force: true });
     expect(await background(selector), `${selector} disabled`).toBe(rest);
   }
+});
+
+test('ui-button--wrap grows by whole lines and keeps the one-line height', async ({
+  page,
+  baseURL,
+}) => {
+  await page.goto(new URL('/demo/first-steps.html', baseURL).href, {
+    waitUntil: 'domcontentloaded',
+  });
+  const long = 'Keep both versions and ask me again tomorrow';
+  await page.setContent(
+    `<!doctype html><html data-theme="light">
+     <link rel="stylesheet" href="/dist/bronto.css" />
+     <div style="display: grid; justify-items: start; inline-size: 180px">
+       <button class="ui-button">Save</button>
+       <button class="ui-button ui-button--wrap">Save</button>
+       <button class="ui-button ui-button--wrap">${long}</button>
+       <button class="ui-button ui-button--wrap"><span class="ui-button__label">${long}</span></button>
+     </div>`,
+    { waitUntil: 'load' },
+  );
+  const [plain, short, wrapped, slotted] = await page.locator('.ui-button').evaluateAll((all) =>
+    all.map((el) => ({
+      h: el.offsetHeight,
+      w: el.offsetWidth,
+      over: el.scrollWidth - el.clientWidth,
+    })),
+  );
+  expect(short.h).toBe(plain.h);
+  expect(wrapped.h).toBeGreaterThan(plain.h);
+  expect(wrapped.w).toBeLessThanOrEqual(180);
+  expect(wrapped.over).toBe(0);
+  expect(slotted).toEqual(wrapped);
 });

@@ -91,6 +91,7 @@ test('recipes emit only registry classes', () => {
     ui.button({ icon: true, size: 'dense' }),
     'ui-button ui-button--icon ui-button--dense',
   );
+  assert.equal(ui.button({ wrap: true }), 'ui-button ui-button--wrap');
 });
 
 // `--dense` works by NOT out-specifying the coarse-pointer floor: both are

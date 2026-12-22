@@ -55,6 +55,8 @@ export interface ButtonOpts {
   variant?: 'ghost' | 'subtle' | 'danger';
   icon?: boolean;
   size?: 'sm' | 'lg' | 'dense';
+  /** Let a long label take a second line. */
+  wrap?: boolean;
 }
 export interface EmptyStateOpts {
   invite?: boolean;

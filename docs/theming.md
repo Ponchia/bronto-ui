@@ -244,8 +244,11 @@ on `.ui-button` unless every intermediate readable state is verified.
   Import `@ponchia/ui/css/fonts-inter.css` and
   `@ponchia/ui/css/fonts-jetbrains-mono.css` to ship both (Inter 4.1 as
   one variable face per style; JetBrains Mono 2.304 in regular, bold and
-  their italics; SIL OFL 1.1, licenses in `fonts/`). A browser downloads a
-  face only when text needs it.
+  their italics; SIL OFL 1.1, licenses in `fonts/`). Each face is cut into
+  three files with a `unicode-range`: `latin`, `latin-ext` and `other`. A
+  browser downloads a file only when text needs it, so an English or Italian
+  page takes 120 kB of Inter and 61 kB of JetBrains Mono. To preload a face,
+  preload its `latin` file. `tooling/fonts/subset.py` makes the cuts.
 - **Surfaces / lines / text** — the `--bg*`, `--panel*`, `--line*`,
   `--text*` tokens are overridable for a bespoke palette, but you then
   own their contrast. Prefer just `--accent` unless you need a full

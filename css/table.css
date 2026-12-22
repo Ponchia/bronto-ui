@@ -132,6 +132,11 @@
   inline-size: 100%;
 }
 
+/* The arrow goes first, so the label ends where the numbers below it end. */
+.ui-table .is-num .ui-table__sort {
+  flex-direction: row-reverse;
+}
+
 @media (pointer: coarse) {
   .ui-table__sort {
     box-sizing: border-box;

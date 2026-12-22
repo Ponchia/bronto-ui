@@ -9,7 +9,7 @@
    That file carries the tokens and the base with these rules, so use it
    INSTEAD of the default bundle. Every selector here is an element, which is
    why the leaf is opt-in: beside an application it would restyle the
-   application. Everything sits in `@layer bronto`, so a page's own <style>
+   application. Everything sits in `@layer bronto`, so a page's own \3c style>
    wins without extra specificity.
    ========================================================================== */
 

@@ -28,6 +28,7 @@ export const cls = Object.freeze({
   buttonSm: 'ui-button--sm',
   buttonLg: 'ui-button--lg',
   buttonDense: 'ui-button--dense',
+  buttonWrap: 'ui-button--wrap',
   buttonLabel: 'ui-button__label',
   card: 'ui-card',
   cardHead: 'ui-card__head',
@@ -263,6 +264,8 @@ export const cls = Object.freeze({
   eyebrowSm: 'ui-eyebrow--sm',
   eyebrowCaps: 'ui-eyebrow--caps',
   eyebrowMono: 'ui-eyebrow--mono',
+  lede: 'ui-lede',
+  ledeSm: 'ui-lede--sm',
   prose: 'ui-prose',
   proseCompact: 'ui-prose--compact',
   proseBlocks: 'ui-prose--blocks',
@@ -886,7 +889,7 @@ const annotationMotions = Object.freeze({
  */
 
 export const ui = {
-  button: ({ variant, icon, size } = {}) =>
+  button: ({ variant, icon, size, wrap } = {}) =>
     j(
       cls.button,
       variant === 'ghost' && cls.buttonGhost,
@@ -896,6 +899,7 @@ export const ui = {
       size === 'sm' && cls.buttonSm,
       size === 'lg' && cls.buttonLg,
       size === 'dense' && cls.buttonDense,
+      wrap && cls.buttonWrap,
     ),
   card: ({ accent, interactive } = {}) =>
     j(cls.card, accent && cls.cardAccent, interactive && cls.cardInteractive),

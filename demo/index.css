@@ -87,12 +87,6 @@ section {
 }
 
 /* Hero / thesis */
-.lede {
-  color: var(--text-soft);
-  font-size: 1.15rem;
-  line-height: 1.5;
-  max-width: 62ch;
-}
 .boundary {
   display: grid;
   gap: 1rem;
