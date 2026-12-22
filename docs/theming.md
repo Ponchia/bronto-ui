@@ -52,7 +52,7 @@ theme-owned neutral ramp endpoint:
 | Token                 | Derivation (light / dark)                    | Role |
 | --------------------- | -------------------------------------------- | ---- |
 | `--accent-strong`     | `--accent` mixed 83% with black / 80% white  | darker/lighter accent for hover, emphasis |
-| `--accent-ramp-end`   | white / black                                | neutral endpoint for the low-chroma OKLCH ramp |
+| `--accent-ramp-end`   | white / black                                | neutral endpoint for the OKLab accent ramp |
 | `--accent-text`       | `var(--accent-strong)` (alias)               | **accent used as foreground text** — the on-surface, AA-safe one |
 | `--accent-soft`       | `--accent` at 10% / 14% over transparent     | tinted fills |
 | `--bg-accent`         | `--accent` at 6% / 8%                         | faint accent backgrounds |
@@ -392,7 +392,7 @@ coarser-grained handles.
   primitives, so light/dark still Just Works.
 - **Accent ramp — `--accent-1 … --accent-6`.** A stepped family
   (subtle → bold) derived from the single `--accent` knob via
-  `color-mix(in oklch, …)` against a per-theme white/black endpoint
+  `color-mix(in oklab, …)` against a per-theme white/black endpoint
   (`--accent-ramp-end`). Re-brands and theme-adapts automatically. Steps
   1–4 are subtle surfaces; steps 5–6 are the accent and strong accent.
   Exact hex outputs are visual tuning, but the token names and roles are

@@ -29,14 +29,14 @@ test('resolved: color-mix is evaluated correctly (sRGB)', () => {
   assert.equal(r.dark['--focus-ring'], r.dark['--accent']);
 });
 
-test('resolved: OKLCH accent ramp is generated and kept in the static palette', () => {
+test('resolved: OKLab accent ramp is generated and kept in the static palette', () => {
   assert.deepEqual(
     [r.light['--accent-1'], r.light['--accent-2'], r.light['--accent-3'], r.light['--accent-4']],
-    ['#ecebeb', '#d9d8d8', '#b5b2b3', '#797375'],
+    ['#ebecec', '#d7d8da', '#b1b3b5', '#727579'],
   );
   assert.deepEqual(
     [r.dark['--accent-1'], r.dark['--accent-2'], r.dark['--accent-3'], r.dark['--accent-4']],
-    ['#010101', '#0b0b0b', '#2e2d2d', '#767374'],
+    ['#010101', '#0b0b0b', '#2c2d2e', '#727476'],
   );
 });
 

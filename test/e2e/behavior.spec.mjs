@@ -1116,7 +1116,7 @@ test('one-node glyph mask renders as a currentColor icon', async ({ page }) => {
 });
 
 for (const theme of ['light', 'dark']) {
-  test(`OKLCH accent ramp resolves to the generated ${theme} palette`, async ({ page }) => {
+  test(`accent ramp resolves to the generated ${theme} palette`, async ({ page }) => {
     await open(page, theme);
     const actual = await page.evaluate(() => {
       const canvas = document.createElement('canvas');

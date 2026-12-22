@@ -829,7 +829,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-1",
-              "authoredValue": "color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))"
             }
           }
         },
@@ -848,7 +848,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-2",
-              "authoredValue": "color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))"
             }
           }
         },
@@ -867,7 +867,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-3",
-              "authoredValue": "color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))"
             }
           }
         },
@@ -886,7 +886,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-4",
-              "authoredValue": "color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2073,7 +2073,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-1",
-              "authoredValue": "color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2092,7 +2092,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-2",
-              "authoredValue": "color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2111,7 +2111,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-3",
-              "authoredValue": "color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2130,7 +2130,7 @@
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-4",
-              "authoredValue": "color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))"
             }
           }
         },

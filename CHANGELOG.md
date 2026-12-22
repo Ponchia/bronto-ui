@@ -30,6 +30,8 @@
   button looked like a failure. Red now means only danger. The skins keep their
   own accents. To keep the red, see [theming](docs/theming.md#keep-the-red-accent).
 - The main button draws a thin ring on hover, which shows on any accent.
+- `--accent-1` to `--accent-4` mix in OKLab. Coloured accents keep the same steps.
+  Chrome no longer tints the steps of a near-grey accent pink.
 - `--tap-target` is 44px at the default font size, down from 46.4px. The extra
   made up for a 15px root the package no longer sets. It still grows with a
   larger root font and never falls below 44px.

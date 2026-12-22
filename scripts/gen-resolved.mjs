@@ -20,7 +20,7 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cssVars } from '../tokens/index.js';
-import { mixOklch, parseCssColor } from './lib/oklch.mjs';
+import { mixOklab, parseCssColor } from './lib/oklch.mjs';
 
 import { repoRoot as root, isMain } from './lib/emit.mjs';
 import { log } from './lib/stdio.mjs';
@@ -46,15 +46,15 @@ function splitTop(s) {
 }
 
 /**
- * color-mix(in <srgb|oklch>, C1 p1?, C2 p2?) per CSS Color 4/5. `srgb` is
- * gamma-encoded + alpha-premultiplied; `oklch` interpolates L/C/H (shorter-arc
- * hue, powerless-achromatic) via the shared lib. Percentages default so the
+ * color-mix(in <srgb|oklab>, C1 p1?, C2 p2?) per CSS Color 4/5. `srgb` is
+ * gamma-encoded + alpha-premultiplied; `oklab` interpolates L/a/b via the
+ * shared lib. Percentages default so the
  * pair sums to 100%; a sum < 100% scales the result alpha.
  */
 function mix(args, scope, seen) {
   const parts = splitTop(args);
-  const space = /^in\s+(srgb|oklch)$/i.exec(parts[0])?.[1]?.toLowerCase();
-  if (!space) return null; // only srgb / oklch are understood
+  const space = /^in\s+(srgb|oklab)$/i.exec(parts[0])?.[1]?.toLowerCase();
+  if (!space) return null; // only srgb / oklab are understood
   const stop = (raw) => {
     const pm = raw.match(/\s([0-9.]+)%\s*$/);
     const pct = pm ? parseFloat(pm[1]) : null;
@@ -76,9 +76,9 @@ function mix(args, scope, seen) {
   const [r1, g1, b1, al1] = a.rgba;
   const [r2, g2, b2, al2] = b.rgba;
   const alphaMul = sum < 100 ? sum / 100 : 1;
-  if (space === 'oklch') {
-    // The accent ramp mixes opaque colours; interpolate in OKLCH.
-    const [r, g, bl] = mixOklch([r1, g1, b1], [r2, g2, b2], w1, w2);
+  if (space === 'oklab') {
+    // The accent ramp mixes opaque colours; interpolate in OKLab.
+    const [r, g, bl] = mixOklab([r1, g1, b1], [r2, g2, b2], w1, w2);
     return [r, g, bl, (al1 * w1 + al2 * w2) * alphaMul];
   }
   const oa = al1 * w1 + al2 * w2;
