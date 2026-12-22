@@ -216,7 +216,7 @@ lifecycle. No React, Vue, Svelte, Solid, or Qwik adapter is required or shipped.
 | --- | --- | --- |
 | Vanilla / Vite / plain HTML | [Vanilla](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/vanilla.md) | [vanilla-vite](https://github.com/Ponchia/bronto-ui/tree/main/examples/vanilla-vite) |
 | Astro | [Astro](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/astro.md) | [astro](https://github.com/Ponchia/bronto-ui/tree/main/examples/astro) |
-| SvelteKit | [SvelteKit](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/sveltekit.md) | [sveltekit](https://github.com/Ponchia/bronto-ui/tree/main/examples/sveltekit) |
+| SvelteKit | [SvelteKit](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/sveltekit.md) | Lifecycle recipe only |
 | React | [React lifecycle](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/react-solid.md) | [react-vite](https://github.com/Ponchia/bronto-ui/tree/main/examples/react-vite) |
 | Tailwind v4 | [Cascade-layer bridge](docs/interop/tailwind.md) | [tailwind-vite](https://github.com/Ponchia/bronto-ui/tree/main/examples/tailwind-vite) |
 | Static reports | [Report cookbook](docs/reporting.md) | [report-static](https://github.com/Ponchia/bronto-ui/tree/main/examples/report-static) |

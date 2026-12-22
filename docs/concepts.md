@@ -114,9 +114,8 @@ Read more: [reporting](./reporting.md),
 
 Token values are authored once in `tokens/index.js` as `cssVars`. Generated
 projections carry the same model to the places that need it: `css/tokens.css`,
-`tokens.json`, `tokens.dtcg.json`, `tokens/resolved.json`,
-`tokens/figma.variables.json`, the TypeScript declarations, and renderer theme
-data.
+`tokens.json`, `tokens.dtcg.json`, `tokens/resolved.json`, the TypeScript
+declarations, and renderer theme data.
 
 CSS consumers should think in live custom properties. Non-CSS renderers need
 resolved data. Mermaid, D2, and Vega exports therefore ship concrete theme maps

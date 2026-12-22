@@ -64,7 +64,7 @@ on top of the CSS, none of which require a framework commitment**:
 - **tokens/** — `index.js` (`cssVars`) is the single source of truth for token
   values. The four `:root` palette blocks of `css/tokens.css` are **generated**
   from it (`scripts/gen-tokens-css.mjs`), as are the JSON artifacts (`index.json`,
-  `tokens.dtcg.json`, `resolved.json`, `figma.variables.json`). So the dark
+  `tokens.dtcg.json`, `resolved.json`). So the dark
   palette is authored once, not in three places (the two CSS dark blocks are now
   identical by construction), resolving the duplication ADR-0003 flagged. The
   CSS-only presets (density / contrast / OLED) stay hand-authored below a marker
@@ -158,7 +158,7 @@ generator overwrites them and a drift gate fails CI).
 | `classes/index.js`, `behaviors/`, `annotations/`, `connectors/`, `renderer/`, `glyphs/`, `shiki/` | source · published-subpath (path-frozen) | yes — but **do not move** | Authored ESM shipped as-is; the dir name is the public import path. The `.d.ts` beside them are generated/drift-checked: `connectors`/`annotations`/`renderer`/`behaviors` are emitted from JSDoc by `tsc` (`npm run dts:emit`), `classes`/`tokens`/`glyphs` from the runtime. No leaf `.d.ts` is hand-maintained. |
 | `schemas/*.schema.json` | source · published schema files (path-frozen) | yes — but **do not move exported files** | Declarative JSON Schema contracts for sidecars/tooling data. Each exported schema file path is public; the directory itself is not a wildcard import. No validator runtime ships. |
 | `dist/` | generated | no | Build of `css/` (`npm run dist:build`); byte-checked by `check:dist`. |
-| `tokens/index.json`, `tokens/resolved.json`, `tokens/tokens.dtcg.json`, `tokens/figma.variables.json`, `tokens/charts.json`, `classes/index.d.ts`, `tokens/index.d.ts`, `tokens/{skins,charts}.d.ts`, `glyphs/glyphs.d.ts`, `classes/vscode.css-custom-data.json`, `docs/reference.md` | generated | no | Committed build artifacts; regenerate with `npm run prepack`, never hand-edit. Drift-checked in `npm run check`. |
+| `tokens/index.json`, `tokens/resolved.json`, `tokens/tokens.dtcg.json`, `tokens/charts.json`, `classes/index.d.ts`, `tokens/index.d.ts`, `tokens/{skins,charts}.d.ts`, `glyphs/glyphs.d.ts`, `classes/vscode.css-custom-data.json`, `docs/reference.md` | generated | no | Committed build artifacts; regenerate with `npm run prepack`, never hand-edit. Drift-checked in `npm run check`. |
 | `fonts/` | vendored | — | Doto, Inter, and JetBrains Mono webfonts with separate OFL notices. Inter and JetBrains Mono CSS declarations are opt-in. |
 | `scripts/` | tooling | yes | `gen-*` regenerate artifacts, `check-*` are the drift/contract gates wired into `npm run check`, plus `build-dist`, `serve`, `size-report`. |
 | `docs/` | source (mostly) | yes | Hand-authored docs + ADRs; the curated subset in `package.json` `files` ships in the tarball. `docs/reference.md`, `docs/package-contract.md`, and `docs/contrast.md` are generated. |
@@ -190,7 +190,7 @@ are copied into consumer reports.
 | Invariant                                       | Enforced by         |
 | ----------------------------------------------- | ------------------- |
 | exports / import graph / source CSS `layer(bronto)` imports / layered-vs-unlayered CSS target map / `files` consistent | `check-exports.mjs` |
-| pure generated mirrors fresh — `tokens.css`/`index.json`, `dtcg.json`, `resolved.json`, `figma.variables.json`, `classes`/`tokens` `.d.ts`, `reference.md`, vscode data — each byte-equal to its generator (registry: `scripts/lib/artifacts.mjs`) | `check-fresh.mjs` |
+| pure generated mirrors fresh — `tokens.css`/`index.json`, `dtcg.json`, `resolved.json`, `classes`/`tokens` `.d.ts`, `reference.md`, vscode data — each byte-equal to its generator (registry: `scripts/lib/artifacts.mjs`) | `check-fresh.mjs` |
 | `classes` `cls` ⇄ `.ui-*` selectors             | `check-classes.mjs` |
 | `connectors`/`annotations`/`behaviors` `.d.ts` (+ maps) == fresh `tsc` emit of their JSDoc | `check-dts-emit.mjs` |
 | legend swatch colours ⊆ `charts.js` · opt-in   | `check-legend.mjs`  |
@@ -355,8 +355,8 @@ explained, not surprising.
   `npm pack --dry-run --ignore-scripts --json`. The second command skips
   lifecycle hooks so stdout contains the JSON inventory.
 - Build the packed examples matrix from the tarball, not a workspace link:
-  `npm run test:examples` covers vanilla, Astro, SvelteKit, React, Tailwind, and report-static, with Chromium browser smokes for runtime
-  examples. For a deeper consumer pass, `npm run test:examples:cross-browser`
+  `npm run test:examples` covers vanilla, Astro, React, Tailwind and
+  report-static, with Chromium browser smokes for runtime examples. For a deeper consumer pass, `npm run test:examples:cross-browser`
   runs the same packed smokes in Chromium, Firefox, and WebKit; manual CI
   dispatches pass the same cross-browser flag to the reusable examples workflow.
   `npm run test:examples:visual` adds local-safe desktop + mobile

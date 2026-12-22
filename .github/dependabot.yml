@@ -51,10 +51,6 @@ updates:
       # genuinely needs it.
       - dependency-name: 'vite'
       - dependency-name: 'astro'
-      - dependency-name: 'svelte'
-      - dependency-name: '@sveltejs/kit'
-      - dependency-name: '@sveltejs/adapter-static'
-      - dependency-name: '@sveltejs/vite-plugin-svelte'
 
   # The protected publisher's CLI is isolated from the UI dev toolchain.
   # Review these updates with the release authority checks before merging.
