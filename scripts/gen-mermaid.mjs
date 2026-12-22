@@ -23,6 +23,7 @@ import { resolve } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { cssVars } from '../tokens/index.js';
 import { charts } from '../tokens/charts.js';
+import { mixOklab, parseCssColor, rgbToHex } from './lib/oklch.mjs';
 import { makeResolveRef } from './lib/resolve-ref.mjs';
 import { repoRoot as root, isMain, writeGenerated, genBanner } from './lib/emit.mjs';
 
@@ -98,6 +99,27 @@ export const MAP = {
   activationBkgColor: 'var(--panel-strong)',
   sequenceNumberColor: 'var(--button-text)',
 
+  // Gantt. Only a critical task is red; an active one takes the first series
+  // colour below.
+  sectionBkgColor: 'var(--panel-soft)',
+  sectionBkgColor2: 'var(--panel-soft)',
+  altSectionBkgColor: 'var(--bg)',
+  excludeBkgColor: 'var(--line)',
+  taskBkgColor: 'var(--panel)',
+  taskBorderColor: 'var(--edge)',
+  taskTextColor: 'var(--text)',
+  taskTextDarkColor: 'var(--text)',
+  taskTextLightColor: 'var(--text)',
+  taskTextOutsideColor: 'var(--text)',
+  taskTextClickableColor: 'var(--text)',
+  doneTaskBkgColor: 'var(--line)',
+  doneTaskBorderColor: 'var(--line-strong)',
+  critBkgColor: 'var(--danger-soft)',
+  critBorderColor: 'var(--danger)',
+  gridColor: 'var(--line)',
+  todayLineColor: 'var(--accent)',
+  vertLineColor: 'var(--edge)',
+
   // Pie — non-palette chrome (the wedge palette is pie1..12 below).
   pieTitleTextColor: 'var(--text)',
   pieSectionTextColor: 'var(--text)',
@@ -113,8 +135,41 @@ export const MAP = {
   tagLabelBorder: 'var(--line)',
 };
 
+/** Diagrams whose colours Mermaid reads from a group of their own. */
+const GROUPS = {
+  packet: {
+    startByteColor: 'var(--text)',
+    endByteColor: 'var(--text)',
+    labelColor: 'var(--text)',
+    titleColor: 'var(--text)',
+    blockStrokeColor: 'var(--edge)',
+    blockFillColor: 'var(--panel)',
+  },
+  radar: { axisColor: 'var(--edge)', graticuleColor: 'var(--line-strong)' },
+  // Every key: Mermaid replaces the group whole.
+  xyChart: {
+    backgroundColor: 'var(--bg)',
+    ...Object.fromEntries(
+      [
+        'title',
+        'dataLabel',
+        'legendText',
+        ...['x', 'y'].flatMap((axis) =>
+          ['Title', 'Label', 'Tick', 'Line'].map((part) => `${axis}Axis${part}`),
+        ),
+      ].map((part) => [`${part}Color`, 'var(--text)']),
+    ),
+  },
+};
+
 /** Keys whose value is NOT a colour (skipped by the colour gate). */
-export const NON_COLOR_KEYS = new Set(['fontFamily', 'darkMode', 'dropShadow']);
+export const NON_COLOR_KEYS = new Set(['fontFamily', 'darkMode', 'dropShadow', 'plotColorPalette']);
+
+/** A series colour quiet enough to carry the theme's text. */
+function tint(color, theme) {
+  const [a, b] = [color, resolveRef('var(--panel)', theme)].map(parseCssColor);
+  return rgbToHex(mixOklab(a, b, 0.4, 0.6));
+}
 
 /** Build the resolved `base` themeVariables for one theme. */
 export function themeVars(theme) {
@@ -127,6 +182,22 @@ export function themeVars(theme) {
   for (let i = 1; i <= 12; i++) out[`pie${i}`] = cat[(i - 1) % cat.length];
   for (let i = 0; i <= 7; i++) out[`git${i}`] = cat[i % cat.length];
   for (let i = 0; i <= 7; i++) out[`fillType${i}`] = cat[i % cat.length];
+  // Timeline, mindmap, kanban and radar: a tint, edged in the full colour. All
+  // three are set, because Mermaid derives black ones in the dark theme.
+  for (let i = 0; i <= 11; i++) {
+    const color = cat[i % cat.length];
+    out[`cScale${i}`] = tint(color, theme);
+    out[`cScaleInv${i}`] = out[`cScalePeer${i}`] = color;
+    out[`cScaleLabel${i}`] = out.textColor;
+  }
+  for (let i = 0; i <= 5; i++) out[`actor${i}`] = cat[(i + 2) % cat.length];
+  out.activeTaskBkgColor = tint(cat[0], theme);
+  out.activeTaskBorderColor = cat[0];
+  for (const [group, refs] of Object.entries(GROUPS))
+    out[group] = Object.fromEntries(
+      Object.entries(refs).map(([k, ref]) => [k, resolveRef(ref, theme)]),
+    );
+  out.xyChart.plotColorPalette = cat.join(',');
   return out;
 }
 
@@ -138,7 +209,7 @@ const themes = { light: themeVars('light'), dark: themeVars('dark') };
 export function buildMermaidJson() {
   const out = {
     $comment:
-      "@ponchia/ui Mermaid `base` themeVariables resolved to static colours per theme. Pass as mermaid.initialize({ theme: 'base', themeVariables }). Monochrome surfaces + one rationed accent; the categorical palette (pie/git/journey) is the CVD-safe charts set. Generated from the token source — do not edit by hand; run `npm run mermaid:build`. Drift-checked in CI.",
+      "@ponchia/ui Mermaid `base` themeVariables resolved to static colours per theme. Pass as mermaid.initialize({ theme: 'base', fontFamily: themeVariables.fontFamily, themeVariables }). Monochrome surfaces + one rationed accent; the categorical palette (pie/git/journey) is the CVD-safe charts set. Generated from the token source — do not edit by hand; run `npm run mermaid:build`. Drift-checked in CI.",
     light: themes.light,
     dark: themes.dark,
   };
@@ -159,7 +230,9 @@ export async function buildMermaidJs() {
     `/** Ready-to-spread Mermaid config for a bronto theme (default \`light\`):\n` +
     ` *  \`mermaid.initialize(brontoMermaidTheme(document.documentElement.dataset.theme))\`. */\n` +
     `export function brontoMermaidTheme(theme = 'light') {\n` +
-    `  return { theme: 'base', themeVariables: mermaid[theme === 'dark' ? 'dark' : 'light'] };\n` +
+    `  const themeVariables = mermaid[theme === 'dark' ? 'dark' : 'light'];\n` +
+    `  // Sequence and C4 diagrams size their boxes with this font, not the theme's.\n` +
+    `  return { theme: 'base', fontFamily: themeVariables.fontFamily, themeVariables };\n` +
     `}\n\n` +
     `export default brontoMermaidTheme;\n`;
   // Format through Prettier so the committed file is byte-stable AND passes
@@ -171,20 +244,21 @@ export function buildMermaidDts() {
   const banner = genBanner('gen-mermaid.mjs', 'mermaid:build');
   return `${banner}
 /** A resolved Mermaid \`base\` theme: \`darkMode\` plus colour-valued
- *  themeVariables (hex/rgba). For the per-key contract see docs/mermaid.md. */
+ *  themeVariables (hex/rgba), some of them in a group per diagram. For the per-key contract see docs/mermaid.md. */
 export interface MermaidThemeVariables {
   darkMode: boolean;
   fontFamily: string;
-  [key: string]: string | boolean;
+  [key: string]: string | boolean | Record<string, string>;
 }
 
 /** Resolved Mermaid \`base\` themeVariables for each bronto theme. */
 export declare const mermaid: { light: MermaidThemeVariables; dark: MermaidThemeVariables };
 
-/** Ready-to-spread Mermaid config (\`{ theme: 'base', themeVariables }\`) for a
- *  bronto theme. Unknown/omitted falls back to light. */
+/** Ready-to-spread Mermaid config (\`{ theme: 'base', fontFamily, themeVariables }\`)
+ *  for a bronto theme. Unknown/omitted falls back to light. */
 export declare function brontoMermaidTheme(theme?: 'light' | 'dark'): {
   theme: 'base';
+  fontFamily: string;
   themeVariables: MermaidThemeVariables;
 };
 
