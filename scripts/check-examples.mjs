@@ -73,7 +73,7 @@ if (!workflow.includes('visual_smoke:')) {
 // Cross-browser example smokes must have all three engines available. The
 // pinned container includes their binaries and OS dependencies without the
 // per-run download step that previously timed out during a tagged release.
-const browserImage = `mcr.microsoft.com/playwright:v${pkg.devDependencies?.['@playwright/test']}-jammy`;
+const browserImage = `mcr.microsoft.com/playwright:v${pkg.devDependencies?.['@playwright/test']}-noble`;
 if (
   !workflow.includes(`image: ${browserImage}`) ||
   !workflow.includes("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'")

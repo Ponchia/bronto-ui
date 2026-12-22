@@ -249,12 +249,10 @@ pointer:
   section need only exist (`## Unreleased — x.y.z` is fine) — only a stable
   release must carry a dated heading.
 - `e2e` — `needs: validate`: Playwright (visual + axe a11y, both themes,
-  demo structural integrity, cross-engine) in pinned
-  `mcr.microsoft.com/playwright` containers. Chromium pixel baselines and
-  Firefox stay on Jammy, while the complete non-pixel WebKit project is a
-  separately required nested reusable workflow on pinned Noble. The cross-engine
-  caller fails if either browser job fails; Chromium-only PRs intentionally
-  skip the Noble job. Jammy screenshots never run on Noble. Local cross-engine
+  demo structural integrity, cross-engine) in one pinned
+  `mcr.microsoft.com/playwright` container. Chromium runs everything, pixel
+  baselines included; Firefox and WebKit run the non-pixel specs, on every
+  release and on changes that can differ between engines. Local cross-engine
   reproduction without screenshot rasterisation is
   `npm run test:e2e:nonpixel`; use `npm run test:e2e` or
   `npm run test:e2e:chromium` only in the pinned container when the pixel
