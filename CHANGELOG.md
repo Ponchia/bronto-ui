@@ -37,6 +37,9 @@
 - `ui-tags` and `ui-meta` inside `ui-prose` line up: the first item no longer sits
   higher than the rest, and the row starts at the text's edge.
 - A sortable heading over a numeric column lines up with its numbers.
+- The Mermaid theme draws shapes with an outline as strong as the edges between
+  them, without the shadow that Mermaid 12 adds. That shadow glowed in the dark
+  theme. Rows of an entity table are no longer black there.
 
 ## 0.20.0 — 2026-12-22
 
