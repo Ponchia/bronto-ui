@@ -76,7 +76,7 @@ const FOUNDATIONS = [
       { file: 'scripts/check-charts.mjs', includes: ['Distinguishability'] },
       { file: 'test/charts.test.mjs', includes: ['generated charts.json carries'] },
     ],
-    specs: [{ file: 'test/e2e/behavior.spec.mjs', includes: ['OKLCH accent ramp resolves'] }],
+    specs: [{ file: 'test/e2e/behavior.spec.mjs', includes: ['accent ramp resolves'] }],
   }),
   foundation('identity', {
     docs: [doc('docs/theming.md', ['@ponchia/ui/css/identity.css'])],
