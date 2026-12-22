@@ -18,7 +18,7 @@ semantic versioning contract for the surfaces listed here.
 | JS subpaths | Stable | ESM-only public subpaths. Runtime behavior is SSR-safe and dependency-free; framework lifecycles belong to consumers. |
 | Machine-readable data | Stable additive | JSON/data exports are for non-JS hosts, validators, renderers, and offline agents. Additive fields are allowed within a compatible minor. |
 | Shipped docs | Stable paths | Curated Markdown/text docs ship inside the npm tarball for offline readers. Generated docs are regenerated and drift-checked. |
-| Fonts | Stable path pattern | Doto assets ship under `fonts/*` with their OFL license. |
+| Fonts | Stable path pattern | Doto, Inter and JetBrains Mono ship under `fonts/*` with their OFL licenses. |
 | Repo tooling, demos, tests, examples, workflows | Internal | Useful for development and learning, but not shipped runtime API unless a path is explicitly exported below. |
 
 ## Export Matrix
@@ -186,7 +186,7 @@ semantic versioning contract for the surfaces listed here.
 | `./d2.json` | `./tokens/d2.json` | Machine-readable data | Stable additive | JSON package data for non-JS/tooling consumers. Shape is public unless the paired doc marks a field internal. |
 | `./vega` | types: `./tokens/vega.d.ts`<br>default: `./tokens/vega.js` | Renderer/theme helper JS | Stable additive | ESM theme data/helpers for opt-in skins, chart palettes, and external renderers. |
 | `./vega.json` | `./tokens/vega.json` | Machine-readable data | Stable additive | JSON package data for non-JS/tooling consumers. Shape is public unless the paired doc marks a field internal. |
-| `./fonts/*` | `./fonts/*` | Vendored font asset glob | Stable path pattern | Doto font files and license. Font file names are shipped assets, not JS APIs. |
+| `./fonts/*` | `./fonts/*` | Vendored font asset glob | Stable path pattern | Doto, Inter and JetBrains Mono font files and licenses. Import the font leaves, not the files: file names can change in a minor. |
 | `./docs/compositions.md` | `./docs/compositions.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/adr/0005-productive-tools-and-editorial-reports.md` | `./docs/adr/0005-productive-tools-and-editorial-reports.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/migrations/0.9-to-0.10.md` | `./docs/migrations/0.9-to-0.10.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
@@ -198,6 +198,7 @@ semantic versioning contract for the surfaces listed here.
 | `./docs/discussion.md` | `./docs/discussion.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/migrations/0.16-to-0.17.md` | `./docs/migrations/0.16-to-0.17.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/migrations/0.19-to-0.20.md` | `./docs/migrations/0.19-to-0.20.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
+| `./docs/migrations/0.20-to-0.21.md` | `./docs/migrations/0.20-to-0.21.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./behaviors/toolbar` | types: `./behaviors/toolbar.d.ts`<br>default: `./behaviors/toolbar.js` | Package subpath | Public | Exported package subpath. See docs/stability.md for semantic stability. |
 | `./behaviors/action-menu` | types: `./behaviors/action-menu.d.ts`<br>default: `./behaviors/action-menu.js` | Package subpath | Public | Exported package subpath. See docs/stability.md for semantic stability. |
 
@@ -213,7 +214,7 @@ always includes `package.json`, `README.md`, `LICENSE`, and
 | `dist` | Generated CSS directory | Prebuilt layered bundle and leaves. Never hand-edit. |
 | `tailwind.css` | Tailwind CSS bridge | CSS-only Tailwind v4 theme/variant bridge; hand-authored and not part of the default Bronto bundle. |
 | `index.d.ts` | Package file | Included in the npm files allowlist. |
-| `fonts` | Vendored assets | Doto woff2 files plus OFL license. |
+| `fonts` | Vendored assets | Doto, Inter and JetBrains Mono woff2 files plus their OFL licenses. |
 | `tokens` | Mixed source/generated data | Token source plus generated JSON, declarations, and renderer theme data. |
 | `classes` | Mixed source/generated data | Class recipe source plus generated JSON/declarations/custom-data. |
 | `bin` | Package file | Included in the npm files allowlist. |
@@ -278,6 +279,7 @@ always includes `package.json`, `README.md`, `LICENSE`, and
 | `docs/migrations/0.11-to-0.12.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/migrations/0.16-to-0.17.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/migrations/0.19-to-0.20.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
+| `docs/migrations/0.20-to-0.21.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 
 ## Artifact Provenance
 

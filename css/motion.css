@@ -129,14 +129,17 @@
   }
 }
 
-/* Indeterminate progress: a short segment sweeps the track. */
+/* Indeterminate progress: a short segment sweeps the track, from the start edge
+   in either writing direction. The segment is 45% of the track, so 222.3% of its
+   own width is the far edge. A transform, because moving an inset makes the
+   browser lay out every frame. */
 @keyframes uiTrack {
   0% {
-    inset-inline-start: -45%;
+    transform: translateX(calc(-100% * var(--ui-track-dir, 1)));
   }
 
   100% {
-    inset-inline-start: 100%;
+    transform: translateX(calc(222.3% * var(--ui-track-dir, 1)));
   }
 }
 

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { contrastRatio, hexToRgb } from '../scripts/lib/oklch.mjs';
 import mermaidTheme, { brontoMermaidTheme, mermaid } from '../tokens/mermaid.js';
 import d2Vars, { brontoD2Overrides, brontoD2Vars, d2 } from '../tokens/d2.js';
 import vegaConfig, {
@@ -33,6 +34,7 @@ test('Mermaid helper selects base theme variables and falls back to light', () =
 
   assert.equal(light.theme, 'base');
   assert.equal(light.themeVariables, mermaid.light);
+  assert.equal(light.fontFamily, mermaid.light.fontFamily);
   assert.equal(dark.theme, 'base');
   assert.equal(dark.themeVariables, mermaid.dark);
   assert.equal(unknown.themeVariables, mermaid.light);
@@ -40,6 +42,18 @@ test('Mermaid helper selects base theme variables and falls back to light', () =
   assert.equal(dark.themeVariables.darkMode, true);
   assertNoVarReferences(light.themeVariables, 'mermaid.light');
   assertNoVarReferences(dark.themeVariables, 'mermaid.dark');
+});
+
+test('Mermaid labels stay readable on every tinted section and Gantt bar', () => {
+  for (const [name, vars] of Object.entries(mermaid)) {
+    const pairs = [...Array(12).keys()].map((i) => [`cScaleLabel${i}`, `cScale${i}`]);
+    for (const bar of ['taskBkgColor', 'activeTaskBkgColor', 'doneTaskBkgColor'])
+      pairs.push(['taskTextDarkColor', bar]);
+    for (const [text, fill] of pairs) {
+      const ratio = contrastRatio(hexToRgb(vars[text]), hexToRgb(vars[fill]));
+      assert.ok(ratio >= 4.5, `${name}: ${text} on ${fill} is ${ratio.toFixed(2)}:1`);
+    }
+  }
 });
 
 test('D2 helpers expose both override maps and a resolved source vars block', () => {

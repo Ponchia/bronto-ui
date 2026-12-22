@@ -203,11 +203,10 @@ test('Semgrep gates findings and preserves scanner execution failures', () => {
 
 test('browser report retention preserves successful retries and rejects malformed reports', () => {
   const script = fileURLToPath(new URL('../scripts/report-flaky.mjs', import.meta.url));
-  for (const file of ['e2e.yml', 'e2e-webkit-noble.yml'])
-    assert.match(
-      readFileSync(new URL(`../.github/workflows/${file}`, import.meta.url), 'utf8'),
-      /id: reports\n.*\n        run: node scripts\/report-flaky\.mjs test-results\/results\.json\n/,
-    );
+  assert.match(
+    readFileSync(new URL('../.github/workflows/e2e.yml', import.meta.url), 'utf8'),
+    /id: reports\n.*\n        run: node scripts\/report-flaky\.mjs test-results\/results\.json\n/,
+  );
   const dir = mkdtempSync(join(tmpdir(), 'bronto-browser-report-'));
   const output = join(dir, 'outputs');
   const page = join(dir, 'summary');
@@ -248,49 +247,31 @@ test('browser report retention preserves successful retries and rejects malforme
   }
 });
 
-test('WebKit Noble is an independent required non-pixel workflow and Jammy retains Chromium snapshots', () => {
-  const caller = readFileSync(new URL('../.github/workflows/e2e.yml', import.meta.url), 'utf8');
-  const webkit = readFileSync(
-    new URL('../.github/workflows/e2e-webkit-noble.yml', import.meta.url),
-    'utf8',
-  );
+test('every browser runs in one pinned image, and only the release path pays for three', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/e2e.yml', import.meta.url), 'utf8');
   const config = readFileSync(new URL('../playwright.config.mjs', import.meta.url), 'utf8');
 
+  assert.match(workflow, /mcr\.microsoft\.com\/playwright:v[\d.]+-noble@sha256:[a-f0-9]{64}/);
   assert.match(
-    caller,
-    /  webkit:\n    if: inputs\.cross_engine\n    uses: \.\/\.github\/workflows\/e2e-webkit-noble\.yml/,
+    workflow,
+    /shard: \$\{\{ fromJSON\(inputs\.cross_engine && '\[1, 2, 3, 4, 5, 6\]' \|\| '\[1, 2, 3\]'\) \}\}/,
   );
-  assert.match(caller, /mcr\.microsoft\.com\/playwright:v1\.60\.0-jammy@sha256:[a-f0-9]{64}/);
-  assert.match(webkit, /mcr\.microsoft\.com\/playwright:v1\.60\.0-noble@sha256:[a-f0-9]{64}/);
-  assert.match(webkit, /shard: \[1, 2, 3\]/);
-  assert.match(webkit, /name: playwright-report-webkit-/);
-  assert.match(webkit, /steps\.reports\.outputs\.flaky == 'true'/);
+  assert.match(workflow, /steps\.reports\.outputs\.flaky == 'true'/);
+  assert.doesNotMatch(workflow, /--update-snapshots/);
   assert.match(config, /testMatch: NON_PIXEL_E2E_TEST_MATCH/);
   assert.match(config, /retries: process\.env\.CI \? 2 : 0/);
   assert.match(config, /trace: 'retain-on-failure'/);
-  assert.doesNotMatch(webkit, /--project=chromium|--project=firefox|--update-snapshots/);
 
-  const jammyShell = workflowScript(
-    'e2e.yml',
-    '      - name: Run e2e (Chromium and optional Firefox)',
-  );
-  const nobleShell = workflowScript(
-    'e2e-webkit-noble.yml',
-    '      - name: Run WebKit non-pixel e2e',
-  );
+  const shell = workflowScript('e2e.yml', '      - name: Run e2e\n');
   const mock = String.raw`npx() { printf '%s\n' "$*"; }` + '\n';
   for (const [crossEngine, expected] of [
-    ['true', 'playwright test --project=chromium --project=firefox --shard=2/3'],
+    ['true', 'playwright test --shard=2/6'],
     ['false', 'playwright test --project=chromium --shard=2/3'],
   ]) {
-    const result = runShell(mock + jammyShell, { CROSS_ENGINE: crossEngine, SHARD: '2' });
+    const result = runShell(mock + shell, { CROSS_ENGINE: crossEngine, SHARD: '2' });
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stdout.trim(), expected);
-    assert.doesNotMatch(result.stdout, /webkit/, 'Jammy must never include WebKit');
   }
-  const webkitRun = runShell(mock + nobleShell, { SHARD: '2' });
-  assert.equal(webkitRun.status, 0, webkitRun.stderr);
-  assert.equal(webkitRun.stdout.trim(), 'playwright test --project=webkit --shard=2/3');
 });
 
 test("main accepts pull requests only from this repository's dev branch", () => {

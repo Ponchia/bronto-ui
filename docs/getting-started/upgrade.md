@@ -9,7 +9,7 @@ Record the current Bronto UI version and its CSS/behavior imports.
 Install the target release (the example below uses the current published version):
 
 ```bash
-npm install @ponchia/ui@0.20.0
+npm install @ponchia/ui@0.21.0
 ```
 
 For projects coming from 0.9 or 0.11, review the migration steps in order:
@@ -19,6 +19,7 @@ For projects coming from 0.9 or 0.11, review the migration steps in order:
 - [0.11 → 0.12](../migrations/0.11-to-0.12.md): data/renderer color contracts
 - [0.16 → 0.17](../migrations/0.16-to-0.17.md): annotations move to their own package
 - [0.19 → 0.20](../migrations/0.19-to-0.20.md): fourteen unused stylesheets go; new control and type scales
+- [0.20 → 0.21](../migrations/0.20-to-0.21.md): font files split by script
 
 Review the [changelog](../../CHANGELOG.md) for releases after 0.12 up to your target.
 A release without a separate migration page may still affect appearance.

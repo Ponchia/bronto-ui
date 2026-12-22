@@ -1,11 +1,11 @@
 /**
  * Freeze the deprecated Bronto UI annotation surface.
  *
- * Deprecated in 0.17 and retained in 0.20, none of the existing exports disappear,
+ * Deprecated in 0.17: none of the existing exports disappear,
  * no new annotation engine functionality should be added to UI, and the
  * independent package must never become a UI runtime/peer dependency.
  * Remove this gate alongside the API only in a separate breaking minor,
- * 0.21 or later, after consumer acceptance. A 0.20 patch keeps compatibility.
+ * after consumer acceptance. A patch keeps compatibility.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -57,9 +57,9 @@ test('old public annotation functions are frozen and individually deprecated', (
 test('CSS remains compatible but marked for removal', () => {
   const css = read('css/annotations.css');
   const migration = read('docs/migrations/0.16-to-0.17.md');
-  assert.match(css, /Deprecated in 0\.17 and retained in 0\.20/);
-  assert.match(css, /0\.21 or later, after consumer acceptance/);
-  assert.match(migration, /0\.21 or later/);
+  assert.match(css, /Deprecated in 0\.17/);
+  assert.match(css, /breaking minor, after consumer acceptance/);
+  assert.match(migration, /separate breaking minor/);
   assert.match(migration, /after consumer\s+acceptance/);
   assert.match(migration, /A patch release cannot remove this surface/);
   assert.match(migration, /@ponchia\/annotations\/bronto\.css/);

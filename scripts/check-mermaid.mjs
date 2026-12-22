@@ -45,7 +45,10 @@ for (const theme of ['light', 'dark']) {
   if (typeof vars.darkMode !== 'boolean' || vars.darkMode !== (theme === 'dark'))
     errors.push(`${theme}: darkMode must be ${theme === 'dark'}`);
 
-  for (const [key, val] of Object.entries(vars)) {
+  const flat = Object.entries(vars).flatMap(([key, val]) =>
+    val && typeof val === 'object' ? Object.entries(val) : [[key, val]],
+  );
+  for (const [key, val] of flat) {
     if (key === 'darkMode') continue;
     if (typeof val === 'string' && val.includes('var('))
       errors.push(`${theme}.${key}: unresolved "${val}" — Mermaid cannot read var()`);

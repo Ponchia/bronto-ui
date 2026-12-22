@@ -5,6 +5,49 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## 0.21.0 — 2026-12-22
+
+### Changed
+
+- **Inter and JetBrains Mono load less than half as much.** Each face is cut into
+  `latin`, `latin-ext` and `other`, and a browser fetches only what the text on
+  the page needs. A page in a Western European language takes 120 kB of Inter
+  instead of 352 kB, and 61 kB of JetBrains Mono instead of 92 kB. Outlines,
+  spacing, axes and OpenType features are the same.
+- **Font file names changed with that.** `fonts/inter-variable.woff2` is now
+  `fonts/inter-variable-latin.woff2`, `-latin-ext` and `-other`, and the same for
+  the other five faces. The stylesheets keep their names. If you preload or embed
+  a file by name, use the `latin` one. See the
+  [0.20 to 0.21 migration](docs/migrations/0.20-to-0.21.md).
+- The indeterminate `ui-progress` moves with a transform, so it no longer makes
+  the browser lay out the page on every frame.
+
+### Added
+
+- `ui-button--wrap` (`ui.button({ wrap: true })`): a long label takes a second
+  line, with room between the lines, instead of widening the button.
+- `ui-lede` and `ui-lede--sm`: the paragraph under a heading, softer, at a
+  readable width. Our sites wrote it by hand in more than 70 rules.
+
+### Fixed
+
+- A `ui-field` beside a taller one keeps its label and control together, and the
+  icon of a `ui-input-icon` stays in line with its input.
+- A dot glyph inside a `ui-button` takes the label's colour. It was nearly
+  invisible on the main button.
+- `ui-tags` and `ui-meta` inside `ui-prose` line up: the first item no longer sits
+  higher than the rest, and the row starts at the text's edge.
+- A sortable heading over a numeric column lines up with its numbers.
+- The Mermaid theme draws shapes with an outline as strong as the edges between
+  them, without the shadow that Mermaid 12 adds. That shadow glowed in the dark
+  theme. Rows of an entity table are no longer black there.
+- A long label in a Mermaid sequence or C4 diagram stays inside its box.
+  `brontoMermaidTheme()` now also returns `fontFamily`, which those two measure
+  with.
+- Mermaid Gantt, timeline, mindmap, kanban, radar, packet and XY charts follow the
+  theme. In the dark theme they had black boxes, or labels that could not be read.
+  Some values in the theme map are now objects, one per diagram kind.
+
 ## 0.20.0 — 2026-12-22
 
 ### Added

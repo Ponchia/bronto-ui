@@ -118,7 +118,7 @@ const EXACT_EXPORT_CLASSES = new Map([
     [
       'Vendored font asset glob',
       'Stable path pattern',
-      'Doto font files and license. Font file names are shipped assets, not JS APIs.',
+      'Doto, Inter and JetBrains Mono font files and licenses. Import the font leaves, not the files: file names can change in a minor.',
     ],
   ],
 ]);
@@ -143,7 +143,10 @@ const EXACT_FILE_CLASSES = new Map([
     ],
   ],
   ['dist', ['Generated CSS directory', 'Prebuilt layered bundle and leaves. Never hand-edit.']],
-  ['fonts', ['Vendored assets', 'Doto woff2 files plus OFL license.']],
+  [
+    'fonts',
+    ['Vendored assets', 'Doto, Inter and JetBrains Mono woff2 files plus their OFL licenses.'],
+  ],
   [
     'tokens',
     [
@@ -443,7 +446,7 @@ semantic versioning contract for the surfaces listed here.
 | JS subpaths | Stable | ESM-only public subpaths. Runtime behavior is SSR-safe and dependency-free; framework lifecycles belong to consumers. |
 | Machine-readable data | Stable additive | JSON/data exports are for non-JS hosts, validators, renderers, and offline agents. Additive fields are allowed within a compatible minor. |
 | Shipped docs | Stable paths | Curated Markdown/text docs ship inside the npm tarball for offline readers. Generated docs are regenerated and drift-checked. |
-| Fonts | Stable path pattern | Doto assets ship under \`fonts/*\` with their OFL license. |
+| Fonts | Stable path pattern | Doto, Inter and JetBrains Mono ship under \`fonts/*\` with their OFL licenses. |
 | Repo tooling, demos, tests, examples, workflows | Internal | Useful for development and learning, but not shipped runtime API unless a path is explicitly exported below. |
 
 ## Export Matrix

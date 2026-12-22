@@ -9,11 +9,15 @@
      @import '@ponchia/ui/css/fonts-jetbrains-mono.css';
 
    Four faces: regular and bold, upright and italic, the ones terminal output
-   uses. A browser downloads a face only when text on the page needs it.
+   uses. Each is cut by script into three files, and a browser downloads one
+   only when text on the page needs it. `latin` (about 60 kB) also carries every
+   box, block and prompt symbol, because a terminal paints on a canvas and
+   would not repaint them if they arrived late.
 
-   JetBrains Mono 2.304 (JetBrains/JetBrainsMono, fonts/webfonts), unmodified.
-   License: SIL OFL 1.1, fonts/OFL-JetBrainsMono.txt. URLs are relative to
-   this file; a bundler rewrites them and emits the files.
+   JetBrains Mono 2.304 (JetBrains/JetBrainsMono, fonts/webfonts), cut by
+   tooling/fonts/subset.py, which also writes the rules below. License: SIL
+   OFL 1.1, fonts/OFL-JetBrainsMono.txt. URLs are relative to this file; a
+   bundler rewrites them and emits the files.
    ========================================================================== */
 
 @font-face {
@@ -21,7 +25,26 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/jetbrains-mono-400.woff2') format('woff2');
+  src: url('../fonts/jetbrains-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+d-7e, U+a0-ff, U+131, U+152-153, U+2bc-2c6, U+2da, U+2dc, U+300-304, U+308, U+394, U+3c0, U+2001-2046, U+2070-2089, U+20ab-20bf, U+2102-2140, U+218a-23ce, U+23fb-2424, U+2500-25f6, U+266d-26a1, U+2713-2736, U+276e-2771, U+2794-279e, U+27c5-27f7, U+2916, U+294a, U+2987-2988, U+2a00-2a06, U+2b58, U+e0a0-e0b3, U+feff, U+fffd;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+100-130, U+134-151, U+154-237, U+259, U+2b9-2ba, U+2c7-2d9, U+2db, U+2dd-2f7, U+306-307, U+309-338, U+1e80-1ef9;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-400-other.woff2') format('woff2');
+  unicode-range: U+374-393, U+395-3bf, U+3c1-3d7, U+401-45f, U+490-4f5, U+aea, U+fe62, U+ff5b-ff5d, U+16910, U+1d538-1d56b;
 }
 
 @font-face {
@@ -29,7 +52,26 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/jetbrains-mono-700.woff2') format('woff2');
+  src: url('../fonts/jetbrains-mono-700-latin.woff2') format('woff2');
+  unicode-range: U+d-7e, U+a0-ff, U+131, U+152-153, U+2bc-2c6, U+2da, U+2dc, U+300-304, U+308, U+394, U+3c0, U+2001-2046, U+2070-2089, U+20ab-20bf, U+2102-2140, U+218a-23ce, U+23fb-2424, U+2500-25f6, U+266d-26a1, U+2713-2736, U+276e-2771, U+2794-279e, U+27c5-27f7, U+2916, U+294a, U+2987-2988, U+2a00-2a06, U+2b58, U+e0a0-e0b3, U+feff, U+fffd;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+100-130, U+134-151, U+154-237, U+259, U+2b9-2ba, U+2c7-2d9, U+2db, U+2dd-2f7, U+306-307, U+309-338, U+1e80-1ef9;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-700-other.woff2') format('woff2');
+  unicode-range: U+374-393, U+395-3bf, U+3c1-3d7, U+401-45f, U+490-4f5, U+aea, U+fe62, U+ff5b-ff5d, U+16910, U+1d538-1d56b;
 }
 
 @font-face {
@@ -37,7 +79,26 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/jetbrains-mono-400-italic.woff2') format('woff2');
+  src: url('../fonts/jetbrains-mono-400-italic-latin.woff2') format('woff2');
+  unicode-range: U+d-7e, U+a0-ff, U+131, U+152-153, U+2bc-2c6, U+2da, U+2dc, U+300-304, U+308, U+394, U+3c0, U+2001-2046, U+2070-2089, U+20ab-20bf, U+2102-2140, U+218a-23ce, U+23fb-2424, U+2500-25f6, U+266d-26a1, U+2713-2736, U+276e-2771, U+2794-279e, U+27c5-27f7, U+2916, U+294a, U+2987-2988, U+2a00-2a06, U+2b58, U+e0a0-e0b3, U+feff, U+fffd;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-400-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+100-130, U+134-151, U+154-237, U+259, U+2b9-2ba, U+2c7-2d9, U+2db, U+2dd-2f7, U+306-307, U+309-338, U+1e80-1ef9;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-400-italic-other.woff2') format('woff2');
+  unicode-range: U+374-393, U+395-3bf, U+3c1-3d7, U+401-45f, U+490-4f5, U+aea, U+fe62, U+ff5b-ff5d, U+16910, U+1d538-1d56b;
 }
 
 @font-face {
@@ -45,5 +106,24 @@
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/jetbrains-mono-700-italic.woff2') format('woff2');
+  src: url('../fonts/jetbrains-mono-700-italic-latin.woff2') format('woff2');
+  unicode-range: U+d-7e, U+a0-ff, U+131, U+152-153, U+2bc-2c6, U+2da, U+2dc, U+300-304, U+308, U+394, U+3c0, U+2001-2046, U+2070-2089, U+20ab-20bf, U+2102-2140, U+218a-23ce, U+23fb-2424, U+2500-25f6, U+266d-26a1, U+2713-2736, U+276e-2771, U+2794-279e, U+27c5-27f7, U+2916, U+294a, U+2987-2988, U+2a00-2a06, U+2b58, U+e0a0-e0b3, U+feff, U+fffd;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-700-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+100-130, U+134-151, U+154-237, U+259, U+2b9-2ba, U+2c7-2d9, U+2db, U+2dd-2f7, U+306-307, U+309-338, U+1e80-1ef9;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-700-italic-other.woff2') format('woff2');
+  unicode-range: U+374-393, U+395-3bf, U+3c1-3d7, U+401-45f, U+490-4f5, U+aea, U+fe62, U+ff5b-ff5d, U+16910, U+1d538-1d56b;
 }

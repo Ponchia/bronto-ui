@@ -1,6 +1,6 @@
 {
   "name": "@ponchia/ui",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "type": "module",
   "description": "CSS-first UI building blocks for developer tools, dashboards and reports. Accessible, framework-agnostic, zero runtime dependencies.",
   "keywords": [
@@ -116,7 +116,8 @@
     "docs/migrations/0.10-to-0.11.md",
     "docs/migrations/0.11-to-0.12.md",
     "docs/migrations/0.16-to-0.17.md",
-    "docs/migrations/0.19-to-0.20.md"
+    "docs/migrations/0.19-to-0.20.md",
+    "docs/migrations/0.20-to-0.21.md"
   ],
   "style": "./dist/bronto.css",
   "scripts": {
@@ -216,11 +217,11 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@axe-core/playwright": "^4.11.3",
-    "@playwright/test": "1.60.0",
+    "@playwright/test": "1.66.1",
     "github-actionlint": "^1.7.12",
     "jsdom": "^31.0.0",
     "knip": "^6.39.0",
-    "marked": "18.4.1",
+    "marked": "18.4.2",
     "pdfjs-dist": "^6.3.289",
     "postcss": "8.5.35",
     "prettier": "^3.9.9",
@@ -499,6 +500,7 @@
     "./docs/discussion.md": "./docs/discussion.md",
     "./docs/migrations/0.16-to-0.17.md": "./docs/migrations/0.16-to-0.17.md",
     "./docs/migrations/0.19-to-0.20.md": "./docs/migrations/0.19-to-0.20.md",
+    "./docs/migrations/0.20-to-0.21.md": "./docs/migrations/0.20-to-0.21.md",
     "./behaviors/toolbar": {
       "types": "./behaviors/toolbar.d.ts",
       "default": "./behaviors/toolbar.js"

@@ -24,8 +24,10 @@ mermaid.initialize(brontoMermaidTheme()); // light
 await mermaid.run();
 ```
 
-`brontoMermaidTheme(theme)` returns `{ theme: 'base', themeVariables }` ready to
-spread into `initialize`. Pass `'dark'` for the dark palette, or read the active
+`brontoMermaidTheme(theme)` returns `{ theme: 'base', fontFamily, themeVariables }`
+ready to spread into `initialize`. Keep `fontFamily` if you build the config
+yourself: sequence and C4 diagrams measure their labels with it, and without it a
+long label runs out of its box. Pass `'dark'` for the dark palette, or read the active
 bronto theme:
 
 ```js
@@ -47,18 +49,16 @@ below):
 
 ```html
 <script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
   import { brontoMermaidTheme } from 'https://cdn.jsdelivr.net/npm/@ponchia/ui@VERSION/tokens/mermaid.js';
   mermaid.initialize(brontoMermaidTheme('light'));
   await mermaid.run();
 </script>
 ```
 
-> **There is no classic-script path.** Mermaid v11 ships **no UMD bundle** —
-> its `dist/` is ESM-chunked, so vendoring a `mermaid.min.js` for a plain
-> `<script src>` is a dead end. In the browser it is the ES-module import
-> above (over a real `http(s)` origin); for everything else, pre-render to a
-> frozen SVG with `mmdc` (below) so there is no runtime at all.
+> **Classic script.** Mermaid also ships `dist/mermaid.min.js`, one file that sets
+> `window.mermaid`. It works from disk, but it is several megabytes, so for a
+> finished report pre-render to a frozen SVG with `mmdc` (below) instead.
 
 > **file:// portability.** A report opened straight from disk (`file://`) cannot
 > `import` the `@ponchia/ui/mermaid` module **nor** `fetch('…/mermaid.json')` —
@@ -95,16 +95,21 @@ switch, re-`initialize` with the other palette and re-render.
   [charts palette](./legends.md) (blue first; no slot is the accent).
 - **Structural** diagrams — flowchart, sequence, class, ER, state — use the
   monochrome node/edge/cluster grammar and spend the accent only on notes.
-  Edges (`lineColor`) are `--edge`, which holds 3:1 against the canvas; node
-  borders stay on the `--line-strong` hairline.
-- **Not themed: `gantt` and `timeline`.** Their colours come from
-  diagram-specific slots (`taskBkgColor`, `sectionBkgColor*`, `gridColor`,
-  `todayLineColor`, …) that the base `themeVariables` map does **not** set, so a
-  gantt/timeline renders with Mermaid's own off-brand defaults (red/grey bars),
-  not the bronto palette. For a **report timeline**, prefer the native,
-  fully-themed [`ui-timeline`](./reporting.md) primitive (it also prints and
-  needs no renderer); reach for a Mermaid gantt only when you specifically need
-  its scheduling layout, and accept its default colours.
+  Edges and the outlines of shapes are `--edge`, which holds 3:1 against the
+  canvas; a cluster and a lifeline use the quieter `--line-strong`. Shapes have
+  no shadow.
+- **Gantt** has plain bars. The active task takes the first series colour, only a
+  critical one is red, and the today line is the accent.
+- **Timeline, mindmap, kanban and radar** use a tint of the charts palette that
+  carries the theme's text, edged in the full colour (`cScale0`…`cScale11`).
+- **XY chart, packet and radar** read a group of their own (`xyChart`, `packet`,
+  `radar`), so those values are objects.
+- **Sankey is not themed.** Mermaid fixes its colours and multiplies the flows
+  into the page, which hides them in an inline SVG on a dark one. Show it as an
+  `<img>`, or draw it with the light theme.
+
+For a report's own timeline, prefer the native [`ui-timeline`](./reporting.md):
+it prints and needs no renderer.
 
 Pie wedge labels (`pieSectionTextColor`) sit on arbitrary palette colours; if a
 label is hard to read on a given wedge, prefer a legend or direct labels over

@@ -535,12 +535,17 @@
 .ui-progress--indeterminate .ui-progress__bar {
   animation: uiTrack 1.1s var(--ease-standard) infinite;
   position: absolute;
+  inset-inline-start: 0;
   inline-size: 45%;
+}
+
+.ui-progress--indeterminate .ui-progress__bar:dir(rtl) {
+  --ui-track-dir: -1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ui-progress--indeterminate .ui-progress__bar {
-    animation-duration: 0.01ms;
+    animation: none;
 
     /* A still, solid, full-width bar reads as "100% complete" — the opposite of
        indeterminate. Fall back to a static diagonal hatch that fills the track

@@ -80,6 +80,11 @@
   box-shadow: 0 0 var(--dotmatrix-glow, 0) var(--field-dot-hot);
 }
 
+/* On a button, a glyph takes the label's colour, so it shows on any fill. */
+.ui-button .ui-dotmatrix {
+  --field-dot-hot: currentcolor;
+}
+
 .ui-dotmatrix__cell--accent {
   background: var(--field-dot-accent);
   box-shadow: 0 0 var(--dotmatrix-glow, 0) var(--field-dot-accent);
