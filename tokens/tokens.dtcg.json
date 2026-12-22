@@ -819,12 +819,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.92549,
               0.921569,
-              0.921569
+              0.92549,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ecebeb"
+            "hex": "#ebecec"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -838,12 +838,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.85098,
+              0.843137,
               0.847059,
-              0.847059
+              0.854902
             ],
             "alpha": 1,
-            "hex": "#d9d8d8"
+            "hex": "#d7d8da"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -857,12 +857,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.709804,
-              0.698039,
-              0.701961
+              0.694118,
+              0.701961,
+              0.709804
             ],
             "alpha": 1,
-            "hex": "#b5b2b3"
+            "hex": "#b1b3b5"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -876,12 +876,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.47451,
-              0.45098,
-              0.458824
+              0.447059,
+              0.458824,
+              0.47451
             ],
             "alpha": 1,
-            "hex": "#797375"
+            "hex": "#727579"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2101,12 +2101,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.180392,
+              0.172549,
               0.176471,
-              0.176471
+              0.180392
             ],
             "alpha": 1,
-            "hex": "#2e2d2d"
+            "hex": "#2c2d2e"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2120,12 +2120,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.462745,
-              0.45098,
-              0.454902
+              0.447059,
+              0.454902,
+              0.462745
             ],
             "alpha": 1,
-            "hex": "#767374"
+            "hex": "#727476"
           },
           "$extensions": {
             "com.ponchia.css": {

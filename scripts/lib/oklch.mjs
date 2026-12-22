@@ -135,10 +135,9 @@ export function deltaOklab(rgb1, rgb2) {
 export function rgbToOklch(rgb) {
   const [L, a, b] = rgbToOklab(rgb);
   const C = Math.hypot(a, b);
-  // A near-neutral's hue is "powerless" in CSS color-mix (the chromatic
-  // endpoint's hue is kept), matching browser color-mix(in oklch, …). 0.02
-  // separates near-neutral surfaces (C ≲ 0.003) from real colours (C ≳ 0.05).
-  return { L, C, H: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360, achromatic: C < 0.02 };
+  // CSS drops only the hue of a true grey (r = g = b). A tinted near-neutral,
+  // such as the ink accent (C ≈ 0.01), keeps its hue in color-mix(in oklch, …).
+  return { L, C, H: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360, achromatic: C < 1e-4 };
 }
 
 /** OKLCH (L, C, H deg) → sRGB [r,g,b] (0-255), clamped to gamut (no throw). */

@@ -1,10 +1,10 @@
 {
   "$comment": "@ponchia/ui tokens resolved to static values for non-CSS render targets (MapLibre/canvas/WebGL/SVG/server image gen). `light`/`dark` hold every colour token with var() + sRGB/OKLCH color-mix() evaluated to #rrggbb/rgba(). `scale` holds the theme-independent non-colour scales (spacing/radius/type/z/motion), var() chains flattened. Generated from tokens/index.js — do not edit by hand; run `npm run resolved:build`. Drift-checked in CI.",
   "light": {
-    "--accent-1": "#ecebeb",
-    "--accent-2": "#d9d8d8",
-    "--accent-3": "#b5b2b3",
-    "--accent-4": "#797375",
+    "--accent-1": "#ebecec",
+    "--accent-2": "#d7d8da",
+    "--accent-3": "#b1b3b5",
+    "--accent-4": "#727579",
     "--accent-5": "#22272c",
     "--accent-6": "#1c2025",
     "--surface-1": "#f4f4f2",
@@ -69,8 +69,8 @@
   "dark": {
     "--accent-1": "#010101",
     "--accent-2": "#0b0b0b",
-    "--accent-3": "#2e2d2d",
-    "--accent-4": "#767374",
+    "--accent-3": "#2c2d2e",
+    "--accent-4": "#727476",
     "--accent-5": "#e5e8ec",
     "--accent-6": "#eaedf0",
     "--surface-1": "#121212",
