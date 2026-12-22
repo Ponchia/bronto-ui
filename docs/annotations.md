@@ -79,7 +79,7 @@ for renderer adapters and editing.
 **The remainder of this page is a reference for existing consumers only.**
 `@ponchia/ui/annotations`, `@ponchia/ui/css/annotations.css`, `.ui-annotation*`
 and `ui.annotation()` were deprecated in 0.17 and remain available in 0.19.
-Removal requires a separate breaking minor, **0.20 or later**, after consumer
+Removal requires a separate breaking minor, **0.21 or later**, after consumer
 acceptance. Follow the [migration guide](migrations/0.16-to-0.17.md) before
 changing imports; its roll-up guidance covers indirect legacy CSS too.
 

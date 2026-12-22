@@ -96,3 +96,29 @@ test('ui-truncate shrinks inside a flex row instead of widening it', async ({ pa
   expect(seen.cut).toBe(true);
   expect(seen.end).toBeLessThanOrEqual(seen.row + 0.5);
 });
+
+test('a disabled row or menu item does not light up, and a live one does', async ({
+  page,
+  baseURL,
+}) => {
+  await heights(page, baseURL, '');
+  const background = (selector) =>
+    page.locator(selector).evaluate((el) => getComputedStyle(el).backgroundColor);
+  for (const selector of ['.ui-row:not(.ui-menu__item)', '.ui-menu__item']) {
+    const row = page.locator(selector);
+    const rest = await background(selector);
+    await row.hover();
+    expect(await background(selector), `${selector} on hover`).not.toBe(rest);
+    const hovered = await background(selector);
+    await page.mouse.down();
+    expect(await background(selector), `${selector} pressed`).not.toBe(hovered);
+    await page.mouse.up();
+    await page.mouse.move(0, 0);
+    await row.evaluate((el) => {
+      el.disabled = true;
+      el.blur();
+    });
+    await row.hover({ force: true });
+    expect(await background(selector), `${selector} disabled`).toBe(rest);
+  }
+});

@@ -76,12 +76,13 @@ function run(command, args, options = {}) {
 
 if (resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
   const args = visualContainerArgs(process.argv.slice(2));
-  const dockerInfo = spawnSync('docker', ['info'], { stdio: 'ignore' });
-  if (dockerInfo.status !== 0) {
-    console.error(
-      'Docker is not reachable. Start Docker, then rerun `npm run test:e2e:visual:container`.',
-    );
-    process.exit(dockerInfo.status ?? 1);
+  // A docker command can be installed with no daemon behind it.
+  const engine = ['docker', 'podman'].find(
+    (name) => spawnSync(name, ['info'], { stdio: 'ignore' }).status === 0,
+  );
+  if (!engine) {
+    console.error('Neither Docker nor Podman answers. Start one, then rerun this command.');
+    process.exit(1);
   }
-  process.exit(run('docker', args));
+  process.exit(run(engine, args));
 }

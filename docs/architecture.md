@@ -94,7 +94,7 @@ on top of the CSS, none of which require a framework commitment**:
   in as a runtime or public type dependency of `@ponchia/ui`. The old
   `annotations/`, dedicated `css/annotations.css` and `.ui-annotation*` APIs
   were deprecated in 0.17 and remain available in 0.19 for existing consumers.
-  Removal requires a separate breaking minor, 0.20 or later, after consumer
+  Removal requires a separate breaking minor, 0.21 or later, after consumer
   acceptance. New annotation CSS and classes are owned by
   `@ponchia/annotations`; Bronto UI retains generic tokens, figure stages and
   independent leader-line geometry. See the

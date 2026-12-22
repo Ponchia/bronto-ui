@@ -118,10 +118,21 @@
 }
 
 @media (hover: hover) {
-  .ui-row:is(button, a, [role='button'], [role='option'], [tabindex]):hover {
+  .ui-row:is(button, a, [role='button'], [role='option'], [tabindex]):not(:disabled, [aria-disabled='true']):hover {
     background: var(--bg-accent);
     color: var(--text);
   }
+}
+
+/* Pressed is one step past hover, so a tap answers where hover never shows. */
+.ui-row:is(button, a, [role='button'], [role='option'], [tabindex]):not(:disabled, [aria-disabled='true']):active {
+  background: var(--line);
+}
+
+/* A row that cannot be used never lights up; hover and pressed skip it. */
+.ui-row:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .ui-row:focus-visible {
@@ -146,10 +157,15 @@
   .ui-row[aria-selected='true'],
   .ui-row[aria-current]:not([aria-current='false']),
   .ui-row.is-selected,
-  .ui-row:hover,
+  .ui-row:not(:disabled, [aria-disabled='true']):hover,
   .ui-row:focus-visible {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+
+  .ui-row:is(:disabled, [aria-disabled='true']) {
+    color: GrayText;
+    opacity: 1;
   }
 }
