@@ -13,13 +13,7 @@ import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(resolve(root, p), 'utf8');
 
-const ANALYTICAL_JS = [
-  'behaviors/legend.js',
-  'behaviors/connectors.js',
-  'behaviors/crosshair.js',
-  'behaviors/spotlight.js',
-  'behaviors/command.js',
-];
+const ANALYTICAL_JS = ['behaviors/legend.js', 'behaviors/command.js'];
 
 test('analytical behaviors stay dependency-free (only relative imports)', () => {
   for (const f of ANALYTICAL_JS) {

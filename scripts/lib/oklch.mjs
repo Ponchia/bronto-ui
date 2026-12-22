@@ -180,6 +180,16 @@ export function mixOklch(rgbA, rgbB, wA, wB) {
   return oklchToRgbClamp(L, C, H);
 }
 
+/** Replicate CSS `color-mix(in oklab, A wA%, B wB%)` for two OPAQUE sRGB
+ *  colours → sRGB [r,g,b]. There is no hue to drop, so every browser agrees
+ *  on a near-neutral colour. */
+export function mixOklab(rgbA, rgbB, wA, wB) {
+  const a = rgbToOklab(rgbA);
+  const b = rgbToOklab(rgbB);
+  const [L, x, y] = a.map((v, i) => v * wA + b[i] * wB);
+  return oklchToRgbClamp(L, Math.hypot(x, y), (Math.atan2(y, x) * 180) / Math.PI);
+}
+
 /** WCAG 2.x relative luminance of an sRGB [r,g,b] (0-255). */
 function relativeLuminance([r, g, b]) {
   const [R, G, B] = [r, g, b].map((c) => srgbToLinear(c / 255));

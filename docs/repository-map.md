@@ -9,7 +9,7 @@ the generators wired through `package.json` scripts.
 | Path | Owns | Edit status | Regenerate after edits |
 | --- | --- | --- | --- |
 | `css/` | The CSS framework, source entrypoints, opt-in leaves, and roll-ups. | Mixed. Most leaves are authored. `css/tokens.css` has generated `:root` palette blocks and hand-authored presets below the marker. `css/skins.css` and `css/dataviz.css` are generated. `css/generated.css` is authored trust-surface CSS despite its name. | Authored CSS changes need `npm run dist:build`. Token/charts/skins CSS is produced by the scripts below. |
-| `tokens/` | Token data and resolved theme outputs for CSS, JS, charting, and renderer config. | Mixed. `tokens/index.js`, `tokens/skins.js`, and `tokens/charts.js` are authored sources. JSON, `.d.ts`, and `tokens/{mermaid,d2,vega}.*` outputs are generated. | Use `npm run build:artifacts` for broad token changes. Targeted scripts are `tokens:css:build`, `tokens:build`, `dtcg:build`, `resolved:build`, `figma:variables:build`, `skins:build`, `charts:build`, `mermaid:build`, `d2:build`, `vega:build`, and `contrast:build`. |
+| `tokens/` | Token data and resolved theme outputs for CSS, JS, charting, and renderer config. | Mixed. `tokens/index.js`, `tokens/skins.js`, and `tokens/charts.js` are authored sources. JSON, `.d.ts`, and `tokens/{mermaid,d2,vega}.*` outputs are generated. | Use `npm run build:artifacts` for broad token changes. Targeted scripts are `tokens:css:build`, `tokens:build`, `dtcg:build`, `resolved:build`, `skins:build`, `charts:build`, `mermaid:build`, `d2:build`, `vega:build`, and `contrast:build`. |
 | `classes/` | The public `.ui-*` vocabulary, class recipes, language-neutral class data, and VS Code CSS data. | Mixed. `classes/index.js` is authored. `classes/index.d.ts`, `classes/classes.json`, and `classes/vscode.css-custom-data.json` are generated. | `npm run dts:build`, `npm run classes:json:build`, `npm run vscode:build`, and `npm run reference:build`; `npm run build:artifacts` runs all of them. |
 | `behaviors/` | Vanilla SSR-safe behavior initializers and shared DOM helpers. | Mixed. `.js` files are authored. `.d.ts` and `.d.ts.map` files are generated from JSDoc by `tsc`. | `npm run dts:emit`. |
 | `connectors/`, `annotations/`, `renderer/` | Pure SVG geometry, annotation helpers, and live theme resolution for external renderers. | Mixed. `.js` files are authored. `.d.ts` and `.d.ts.map` files are generated from JSDoc. | `npm run dts:emit`. |
@@ -24,7 +24,6 @@ the generators wired through `package.json` scripts.
 | `site/` | Public website pages, curated examples, shared styling, and screenshot assets. | Authored source. `_site/` is the ignored generated output. | `npm run site:build`, then `npm run check:site`. |
 | `docs/` | Hand-authored docs, ADRs, migration notes, generated reference docs, and the docs viewer. | Mixed. Most Markdown is authored. `docs/reference.md`, `docs/package-contract.md`, and `docs/contrast.md` are generated. | `npm run reference:build`, `npm run package-contract:build`, and `npm run contrast:build` for those generated files. |
 | `dist/` | Flattened bundle and layered direct-import CSS outputs. | Generated. Do not edit. | `npm run dist:build`. |
-| `code-quality-audits/` | Historical audit index linking to the preserved reports in Git history. | Read the index for historical context; current guidance lives in maintained docs and checks. | No generator; do not commit raw scanner output or transient review artifacts. |
 
 Root metadata matters too: `package.json` owns `exports`, `files`, `style`,
 `sideEffects` and scripts. New public paths are not public until
@@ -38,7 +37,7 @@ commands only when the edited source has a single known projection.
 
 | Edited source | Generated outputs | Regeneration script |
 | --- | --- | --- |
-| `tokens/index.js` | `css/tokens.css`, token JSON, DTCG, resolved tokens, Figma variables, token `.d.ts`, contrast docs, renderer themes, chart JSON, dist CSS. | `npm run build:artifacts` |
+| `tokens/index.js` | `css/tokens.css`, token JSON, DTCG, resolved tokens, token `.d.ts`, contrast docs, renderer themes, chart JSON, dist CSS. | `npm run build:artifacts` |
 | `tokens/skins.js` | `css/skins.css`, `tokens/skins.d.ts`, skin contrast rows. | `npm run skins:build` and `npm run contrast:build` |
 | `tokens/charts.js` | `css/dataviz.css`, `tokens/charts.json`, `tokens/charts.d.ts`, chart-backed renderer themes, contrast rows. | `npm run charts:build`, `npm run mermaid:build`, `npm run vega:build`, and `npm run contrast:build` |
 | `classes/index.js` | `classes/index.d.ts`, `classes/classes.json`, VS Code custom data, `docs/reference.md`. | `npm run dts:build`, `npm run classes:json:build`, `npm run vscode:build`, and `npm run reference:build` |

@@ -1,0 +1,384 @@
+/* ==========================================================================
+   document — a finished look for plain HTML, with no classes.
+
+   One stylesheet for a page that is written, read and printed: a report, a
+   comparison, a decision note. Link the generated file and nothing else:
+
+     <link rel="stylesheet" href="…/dist/css/document.css" />
+
+   That file carries the tokens and the base with these rules, so use it
+   INSTEAD of the default bundle. Every selector here is an element, which is
+   why the leaf is opt-in: beside an application it would restyle the
+   application. Everything sits in `@layer bronto`, so a page's own <style>
+   wins without extra specificity.
+   ========================================================================== */
+
+body {
+  /* A page overrides these two to change its shape. */
+  --document-width: 64rem;
+  --document-measure: 72ch;
+
+  color: var(--text-soft);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  margin-inline: auto;
+  max-inline-size: var(--document-width);
+  overflow-wrap: break-word;
+  padding: var(--space-2xl) clamp(1rem, 4vw, 2.5rem);
+}
+
+/* --- Rhythm. A wrapper's first child starts and its last child ends flush. --- */
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure,
+pre,
+table,
+details,
+fieldset,
+aside {
+  margin-block: 0 var(--space-md);
+  margin-inline: 0;
+}
+
+section,
+article {
+  margin-block: var(--space-2xl);
+}
+
+:is(main, section, article, header, footer, aside, blockquote, figure, li, dd, td) > :first-child {
+  margin-block-start: 0;
+}
+
+:is(main, section, article, header, footer, aside, blockquote, figure, li, dd, td) > :last-child {
+  margin-block-end: 0;
+}
+
+/* Text keeps a readable measure; tables, figures and code use the page. */
+p,
+ul,
+ol,
+dl,
+blockquote,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  max-inline-size: var(--document-measure);
+}
+
+p,
+li,
+dd {
+  line-height: inherit;
+}
+
+/* --- Headings --- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  margin-block: 0 var(--space-sm);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-block: var(--space-2xl) var(--space-sm);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-block: var(--space-xl) var(--space-xs);
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+  margin-block: var(--space-lg) var(--space-2xs);
+}
+
+h5,
+h6 {
+  color: var(--text-dim);
+  font-weight: var(--weight-strong);
+}
+
+/* --- Page parts --- */
+
+body > header,
+main > header {
+  border-block-end: 1px solid var(--line);
+  margin-block-end: var(--space-xl);
+  padding-block-end: var(--space-lg);
+}
+
+body > footer,
+main > footer {
+  border-block-start: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+  margin-block-start: var(--space-2xl);
+  padding-block-start: var(--space-md);
+}
+
+footer p,
+small,
+figcaption,
+caption {
+  color: var(--text-dim);
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+nav :is(ul, ol) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  list-style: none;
+  padding: 0;
+}
+
+/* The one box: a note, a verdict, a caveat. */
+aside {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+/* --- Text --- */
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentcolor;
+}
+
+mark {
+  background: var(--warning-soft);
+  color: var(--text);
+  padding-inline: 0.2em;
+}
+
+:is(ul, ol) {
+  padding-inline-start: 1.4rem;
+}
+
+li + li {
+  margin-block-start: var(--space-2xs);
+}
+
+li::marker {
+  color: var(--text-dim);
+}
+
+li > :is(ul, ol) {
+  margin-block-start: var(--space-2xs);
+}
+
+blockquote {
+  border-inline-start: 2px solid var(--line-strong);
+  padding-inline-start: var(--space-md);
+}
+
+dt {
+  color: var(--text);
+  font-weight: var(--weight-strong);
+}
+
+dd {
+  margin: 0 0 var(--space-sm);
+}
+
+pre {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+pre code {
+  font-size: inherit;
+}
+
+/* --- Tables --- */
+
+table {
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  inline-size: 100%;
+}
+
+caption {
+  padding-block-end: var(--space-xs);
+  text-align: start;
+}
+
+th,
+td {
+  border-block-end: 1px solid var(--line);
+  padding: var(--space-xs) var(--space-sm);
+  text-align: start;
+  vertical-align: top;
+}
+
+:is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+:is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+th {
+  color: var(--text);
+  font-weight: var(--weight-strong);
+}
+
+thead th {
+  border-block-end-color: var(--line-strong);
+  color: var(--text-dim);
+  vertical-align: bottom;
+}
+
+tfoot :is(th, td) {
+  border-block-end: 0;
+  color: var(--text);
+  font-weight: var(--weight-strong);
+}
+
+/* --- Figures. Two or more pictures in one figure stand side by side. --- */
+
+:is(img, video, canvas) {
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+figure > :is(img, video) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+figcaption {
+  font-size: var(--text-sm);
+  margin-block-start: var(--space-xs);
+  max-inline-size: var(--document-measure);
+}
+
+figure:has(> :is(img, video, svg) ~ :is(img, video, svg)) {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+figure:has(> :is(img, video, svg) ~ :is(img, video, svg)) > :is(img, video, svg) {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+}
+
+figure:has(> :is(img, video, svg) ~ :is(img, video, svg)) > figcaption {
+  flex-basis: 100%;
+  margin-block-start: 0;
+}
+
+/* --- Details and native controls --- */
+
+details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding-inline: var(--space-md);
+}
+
+summary {
+  color: var(--text);
+  cursor: pointer;
+  font-weight: var(--weight-strong);
+  margin-inline: calc(-1 * var(--space-md));
+  padding: var(--space-sm) var(--space-md);
+}
+
+details[open] {
+  padding-block-end: var(--space-md);
+}
+
+details > :last-child:not(summary) {
+  margin-block-end: 0;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+legend {
+  color: var(--text);
+  font-weight: var(--weight-strong);
+  padding-inline: var(--space-2xs);
+}
+
+/* --- Phone. A wide table scrolls by itself, never the page. --- */
+
+@media screen and (max-width: 47.99rem) {
+  body {
+    padding-block: var(--space-lg);
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  summary {
+    min-block-size: var(--tap-target);
+  }
+}
+
+/* --- Paper. base.css and tokens.css already turn the page to ink on white. --- */
+
+@media print {
+  body {
+    font-size: 11pt;
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  details,
+  aside {
+    break-inside: avoid;
+  }
+
+  a[href^='http']::after {
+    color: var(--text-dim);
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+}

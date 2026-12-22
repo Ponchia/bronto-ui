@@ -438,6 +438,90 @@
         }
       }
     },
+    "leading": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.2,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-tight",
+            "authoredValue": "1.2"
+          }
+        }
+      },
+      "snug": {
+        "$type": "number",
+        "$value": 1.4,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-snug",
+            "authoredValue": "1.4"
+          }
+        }
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-normal",
+            "authoredValue": "1.5"
+          }
+        }
+      },
+      "relaxed": {
+        "$type": "number",
+        "$value": 1.6,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--leading-relaxed",
+            "authoredValue": "1.6"
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-regular",
+            "authoredValue": "400"
+          }
+        }
+      },
+      "strong": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-strong",
+            "authoredValue": "600"
+          }
+        }
+      },
+      "heading": {
+        "$type": "fontWeight",
+        "$value": 650,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-heading",
+            "authoredValue": "650"
+          }
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "com.ponchia.css": {
+            "variable": "--weight-bold",
+            "authoredValue": "700"
+          }
+        }
+      }
+    },
     "ease": {
       "standard": {
         "$type": "cubicBezier",
@@ -735,17 +819,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.937255,
-              0.929412
+              0.921569,
+              0.92549,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ffefed"
+            "hex": "#ebecec"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-1",
-              "authoredValue": "color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))"
             }
           }
         },
@@ -754,17 +838,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.878431,
-              0.858824
+              0.843137,
+              0.847059,
+              0.854902
             ],
             "alpha": 1,
-            "hex": "#ffe0db"
+            "hex": "#d7d8da"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-2",
-              "authoredValue": "color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))"
             }
           }
         },
@@ -773,17 +857,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.984314,
-              0.752941,
-              0.72549
+              0.694118,
+              0.701961,
+              0.709804
             ],
             "alpha": 1,
-            "hex": "#fbc0b9"
+            "hex": "#b1b3b5"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-3",
-              "authoredValue": "color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))"
             }
           }
         },
@@ -792,17 +876,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.945098,
-              0.529412,
-              0.490196
+              0.447059,
+              0.458824,
+              0.47451
             ],
             "alpha": 1,
-            "hex": "#f1877d"
+            "hex": "#727579"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-4",
-              "authoredValue": "color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))"
             }
           }
         },
@@ -811,12 +895,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 1,
-            "hex": "#d71921"
+            "hex": "#22272c"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -830,12 +914,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.698039,
-              0.082353,
-              0.105882
+              0.109804,
+              0.12549,
+              0.145098
             ],
             "alpha": 1,
-            "hex": "#b2151b"
+            "hex": "#1c2025"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -849,17 +933,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 1,
-            "hex": "#d71921"
+            "hex": "#22272c"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent",
-              "authoredValue": "#d71921"
+              "authoredValue": "#22272c"
             }
           }
         },
@@ -887,12 +971,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.698039,
-              0.082353,
-              0.105882
+              0.109804,
+              0.12549,
+              0.145098
             ],
             "alpha": 1,
-            "hex": "#b2151b"
+            "hex": "#1c2025"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -906,12 +990,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.698039,
-              0.082353,
-              0.105882
+              0.109804,
+              0.12549,
+              0.145098
             ],
             "alpha": 1,
-            "hex": "#b2151b"
+            "hex": "#1c2025"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -925,9 +1009,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 0.1
           },
@@ -1251,12 +1335,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 1,
-            "hex": "#d71921"
+            "hex": "#22272c"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -1289,12 +1373,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 1,
-            "hex": "#d71921"
+            "hex": "#22272c"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -1544,9 +1628,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 0.06
           },
@@ -1936,9 +2020,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 0.78
           },
@@ -1956,12 +2040,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.843137,
-              0.098039,
-              0.129412
+              0.133333,
+              0.152941,
+              0.172549
             ],
             "alpha": 1,
-            "hex": "#d71921"
+            "hex": "#22272c"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -1979,17 +2063,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.007843,
-              0,
-              0
+              0.003922,
+              0.003922,
+              0.003922
             ],
             "alpha": 1,
-            "hex": "#020000"
+            "hex": "#010101"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-1",
-              "authoredValue": "color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))"
             }
           }
         },
@@ -1998,17 +2082,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.05098,
-              0.003922,
-              0.003922
+              0.043137,
+              0.043137,
+              0.043137
             ],
             "alpha": 1,
-            "hex": "#0d0101"
+            "hex": "#0b0b0b"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-2",
-              "authoredValue": "color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2017,17 +2101,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.2,
-              0.019608,
-              0.023529
+              0.172549,
+              0.176471,
+              0.180392
             ],
             "alpha": 1,
-            "hex": "#330506"
+            "hex": "#2c2d2e"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-3",
-              "authoredValue": "color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2036,17 +2120,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.501961,
-              0.098039,
-              0.109804
+              0.447059,
+              0.454902,
+              0.462745
             ],
             "alpha": 1,
-            "hex": "#80191c"
+            "hex": "#727476"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent-4",
-              "authoredValue": "color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))"
+              "authoredValue": "color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))"
             }
           }
         },
@@ -2055,12 +2139,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ff3b41"
+            "hex": "#e5e8ec"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2074,12 +2158,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.384314,
-              0.403922
+              0.917647,
+              0.929412,
+              0.941176
             ],
             "alpha": 1,
-            "hex": "#ff6267"
+            "hex": "#eaedf0"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2093,17 +2177,17 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ff3b41"
+            "hex": "#e5e8ec"
           },
           "$extensions": {
             "com.ponchia.css": {
               "variable": "--accent",
-              "authoredValue": "#ff3b41"
+              "authoredValue": "#e5e8ec"
             }
           }
         },
@@ -2131,12 +2215,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.384314,
-              0.403922
+              0.917647,
+              0.929412,
+              0.941176
             ],
             "alpha": 1,
-            "hex": "#ff6267"
+            "hex": "#eaedf0"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2150,12 +2234,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.384314,
-              0.403922
+              0.917647,
+              0.929412,
+              0.941176
             ],
             "alpha": 1,
-            "hex": "#ff6267"
+            "hex": "#eaedf0"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2169,9 +2253,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 0.14
           },
@@ -2495,12 +2579,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ff3b41"
+            "hex": "#e5e8ec"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2533,12 +2617,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ff3b41"
+            "hex": "#e5e8ec"
           },
           "$extensions": {
             "com.ponchia.css": {
@@ -2788,9 +2872,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 0.08
           },
@@ -3180,9 +3264,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 0.82
           },
@@ -3200,12 +3284,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1,
-              0.231373,
-              0.254902
+              0.898039,
+              0.909804,
+              0.92549
             ],
             "alpha": 1,
-            "hex": "#ff3b41"
+            "hex": "#e5e8ec"
           },
           "$extensions": {
             "com.ponchia.css": {

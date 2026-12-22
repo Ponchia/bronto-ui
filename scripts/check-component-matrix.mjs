@@ -29,7 +29,7 @@ const FOUNDATIONS = [
   foundation('tool', {
     docs: [doc('docs/usage.md', ['@ponchia/ui/css/tool.css'])],
     proofs: [
-      { file: 'test/tool-entry.test.mjs', includes: ['core without the site and app chrome'] },
+      { file: 'test/tool-entry.test.mjs', includes: ['core without the site chrome'] },
       { file: 'scripts/check-dist.mjs', includes: ['tool.css'] },
     ],
   }),
@@ -40,11 +40,6 @@ const FOUNDATIONS = [
       { file: 'test/patterns.test.mjs', includes: ['menu item composes the row'] },
       { file: 'css/core.css', includes: ['row.css'] },
     ],
-  }),
-  foundation('app', {
-    docs: [doc('docs/usage.md', ['ui-app-shell'])],
-    demos: ['demo/service.html'],
-    specs: [{ file: 'test/e2e/responsive.spec.mjs', includes: ['app-shell collapse'] }],
   }),
   foundation('base', {
     docs: ['docs/package-contract.md'],
@@ -81,7 +76,7 @@ const FOUNDATIONS = [
       { file: 'scripts/check-charts.mjs', includes: ['Distinguishability'] },
       { file: 'test/charts.test.mjs', includes: ['generated charts.json carries'] },
     ],
-    specs: [{ file: 'test/e2e/behavior.spec.mjs', includes: ['OKLCH accent ramp resolves'] }],
+    specs: [{ file: 'test/e2e/behavior.spec.mjs', includes: ['accent ramp resolves'] }],
   }),
   foundation('identity', {
     docs: [doc('docs/theming.md', ['@ponchia/ui/css/identity.css'])],
@@ -182,16 +177,6 @@ const SURFACES = [
     demos: ['demo/annotations.html'],
     specs: [{ file: 'test/e2e/annotations.spec.mjs', includes: ['annotation specimen renders'] }],
   }),
-  surface('bullet', {
-    docs: ['docs/bullet.md'],
-    demos: ['demo/bullet.html'],
-    specs: [{ file: 'test/e2e/bullet.spec.mjs', includes: ['bullet paints the measure bar'] }],
-  }),
-  surface('clamp', {
-    docs: ['docs/clamp.md'],
-    demos: ['demo/clamp.html'],
-    specs: [{ file: 'test/e2e/report-primitives.spec.mjs', includes: ['ui-clamp toggles'] }],
-  }),
   surface('code', {
     docs: ['docs/code.md'],
     demos: ['demo/code.html'],
@@ -201,16 +186,6 @@ const SURFACES = [
     docs: ['docs/command.md'],
     demos: ['demo/command.html'],
     specs: [{ file: 'test/e2e/command.spec.mjs', includes: ['typing filters the list'] }],
-  }),
-  surface('connectors', {
-    docs: ['docs/connectors.md'],
-    demos: ['demo/connectors.html'],
-    specs: [{ file: 'test/e2e/connectors.spec.mjs', includes: ['draws a non-empty path'] }],
-  }),
-  surface('crosshair', {
-    docs: ['docs/crosshair.md'],
-    demos: ['demo/crosshair.html'],
-    specs: [{ file: 'test/e2e/crosshair.spec.mjs', includes: ['crosshair activates'] }],
   }),
   surface('diff', {
     docs: ['docs/diff.md'],
@@ -232,33 +207,15 @@ const SURFACES = [
     demos: ['demo/generated.html'],
     specs: [{ file: 'test/e2e/quality.spec.mjs', includes: ['generated.css'] }],
   }),
-  surface('highlights', {
-    docs: ['docs/highlights.md'],
-    demos: ['demo/highlights.html'],
-    specs: [{ file: 'test/e2e/report-primitives.spec.mjs', includes: ['ui-highlights registers'] }],
-  }),
-  surface('interval', {
-    docs: ['docs/interval.md'],
-    demos: ['demo/interval.html'],
-    specs: [{ file: 'test/e2e/report-primitives.spec.mjs', includes: ['ui-interval paints'] }],
-  }),
   surface('legend', {
     docs: ['docs/legends.md'],
     demos: ['demo/legends.html'],
     specs: [{ file: 'test/e2e/legends.spec.mjs', includes: ['renders every key type'] }],
   }),
-  surface('marks', {
-    docs: ['docs/marks.md'],
-    demos: ['demo/marks.html'],
-    specs: [{ file: 'test/e2e/marks.spec.mjs', includes: ['renders marks'] }],
-  }),
   surface('navigation', {
-    docs: [doc('docs/usage.md', ['ui-sitenav', 'ui-app-nav'])],
+    docs: [doc('docs/usage.md', ['ui-sitenav'])],
     demos: ['demo/index.html'],
-    specs: [
-      { file: 'test/e2e/modes.spec.mjs', includes: ['active app-nav link'] },
-      { file: 'test/e2e/responsive.spec.mjs', includes: ['site nav folds'] },
-    ],
+    specs: [{ file: 'test/e2e/responsive.spec.mjs', includes: ['site nav folds'] }],
     shots: ['navigation'],
   }),
   surface('report', {
@@ -270,23 +227,21 @@ const SURFACES = [
     ],
     shots: ['report-semantics'],
   }),
+  surface('document', {
+    docs: [doc('docs/reporting.md', ['css/document.css'])],
+    demos: ['demo/document.html'],
+    specs: [{ file: 'test/e2e/document.spec.mjs', includes: ['one stylesheet and no classes'] }],
+  }),
   surface('report-kit', {
     docs: ['docs/reporting.md'],
     demos: ['demo/report.html', 'demo/report-standalone.html'],
     specs: [
       { file: 'test/e2e/report-print.spec.mjs', includes: ['print media demotes'] },
-      { file: 'test/e2e/render-geometry.spec.mjs', includes: ['report-kit does not turn'] },
+      {
+        file: 'test/e2e/report-primitives.spec.mjs',
+        includes: ['composes the report primitive batch'],
+      },
     ],
-  }),
-  surface('selection', {
-    docs: ['docs/selection.md'],
-    demos: ['demo/selection.html'],
-    specs: [{ file: 'test/e2e/selection.spec.mjs', includes: ['selection specimen passes axe'] }],
-  }),
-  surface('sidenote', {
-    docs: ['docs/sidenote.md'],
-    demos: ['demo/sidenote.html'],
-    specs: [{ file: 'test/e2e/sidenote.spec.mjs', includes: ['sidenotes are numbered'] }],
   }),
   surface('sources', {
     docs: ['docs/sources.md'],
@@ -295,16 +250,6 @@ const SURFACES = [
       { file: 'test/e2e/report-primitives.spec.mjs', includes: ['source trust marks'] },
       { file: 'test/e2e/render-geometry.spec.mjs', includes: ['standalone .ui-src pill'] },
     ],
-  }),
-  surface('spark', {
-    docs: ['docs/spark.md'],
-    demos: ['demo/spark.html'],
-    specs: [{ file: 'test/e2e/spark.spec.mjs', includes: ['bar height tracks'] }],
-  }),
-  surface('spotlight', {
-    docs: ['docs/spotlight.md'],
-    demos: ['demo/spotlight.html'],
-    specs: [{ file: 'test/e2e/spotlight.spec.mjs', includes: ['cutout to the target'] }],
   }),
   surface('state', {
     docs: ['docs/state.md'],
@@ -315,16 +260,6 @@ const SURFACES = [
     docs: ['docs/term.md'],
     demos: ['demo/term.html'],
     specs: [{ file: 'test/e2e/term.spec.mjs', includes: ['term popover opens'] }],
-  }),
-  surface('textref', {
-    docs: ['docs/textref.md'],
-    demos: ['demo/textref.html'],
-    specs: [{ file: 'test/e2e/textref.spec.mjs', includes: ['textref link carries'] }],
-  }),
-  surface('toc', {
-    docs: ['docs/toc.md'],
-    demos: ['demo/toc.html'],
-    specs: [{ file: 'test/e2e/toc.spec.mjs', includes: ['rail is sticky'] }],
   }),
   surface('tree', {
     docs: ['docs/tree.md'],
@@ -350,19 +285,14 @@ function doc(file, includes) {
   return { file, includes };
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function jsStringArrayValues(rel, name) {
-  const body = text(rel);
-  const pattern = 'const\\s+' + escapeRegExp(name) + '\\s*=\\s*\\[([\\s\\S]*?)\\];';
-  const match = new RegExp(pattern).exec(body);
-  if (!match) {
+  const [, body] = text(rel).split(`const ${name} = [`);
+  if (body === undefined) {
     errors.push(`${rel} is missing ${name} array`);
     return [];
   }
-  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]);
+  const values = body.slice(0, body.indexOf('];'));
+  return [...values.matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]);
 }
 
 const surfacesByCss = new Map();

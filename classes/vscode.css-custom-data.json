@@ -3,23 +3,23 @@
   "properties": [
     {
       "name": "--accent",
-      "description": "Theme token. Light: `#d71921` · Dark: `#ff3b41`"
+      "description": "Theme token. Light: `#22272c` · Dark: `#e5e8ec`"
     },
     {
       "name": "--accent-1",
-      "description": "Global scale token. Value: `color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))`"
+      "description": "Global scale token. Value: `color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))`"
     },
     {
       "name": "--accent-2",
-      "description": "Global scale token. Value: `color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))`"
+      "description": "Global scale token. Value: `color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))`"
     },
     {
       "name": "--accent-3",
-      "description": "Global scale token. Value: `color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))`"
+      "description": "Global scale token. Value: `color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))`"
     },
     {
       "name": "--accent-4",
-      "description": "Global scale token. Value: `color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))`"
+      "description": "Global scale token. Value: `color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))`"
     },
     {
       "name": "--accent-5",
@@ -226,6 +226,22 @@
       "description": "Theme token. Light: `rgb(31, 99, 196, 0.12)` · Dark: `rgb(111, 176, 230, 0.14)`"
     },
     {
+      "name": "--leading-normal",
+      "description": "Global scale token. Value: `1.5`"
+    },
+    {
+      "name": "--leading-relaxed",
+      "description": "Global scale token. Value: `1.6`"
+    },
+    {
+      "name": "--leading-snug",
+      "description": "Global scale token. Value: `1.4`"
+    },
+    {
+      "name": "--leading-tight",
+      "description": "Global scale token. Value: `1.2`"
+    },
+    {
       "name": "--line",
       "description": "Theme token. Light: `#d8d8d4` · Dark: `#383838`"
     },
@@ -395,7 +411,7 @@
     },
     {
       "name": "--tap-target",
-      "description": "Global scale token. Value: `max(44px, 2.9rem)`"
+      "description": "Global scale token. Value: `max(44px, 2.75rem)`"
     },
     {
       "name": "--tap-target-min",
@@ -460,6 +476,22 @@
     {
       "name": "--warning-soft",
       "description": "Theme token. Light: `rgb(128, 100, 20, 0.13)` · Dark: `rgb(216, 189, 114, 0.14)`"
+    },
+    {
+      "name": "--weight-bold",
+      "description": "Global scale token. Value: `700`"
+    },
+    {
+      "name": "--weight-heading",
+      "description": "Global scale token. Value: `650`"
+    },
+    {
+      "name": "--weight-regular",
+      "description": "Global scale token. Value: `400`"
+    },
+    {
+      "name": "--weight-strong",
+      "description": "Global scale token. Value: `600`"
     },
     {
       "name": "--z-base",

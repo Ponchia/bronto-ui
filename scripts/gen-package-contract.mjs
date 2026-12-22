@@ -221,7 +221,14 @@ function cssExportClass(key) {
     return [
       'CSS roll-up',
       'Stable additive',
-      'Generated layered roll-up: the default bundle without the navigation, site, table and app leaves. Import it instead of the default bundle.',
+      'Generated layered roll-up: the default bundle without the navigation, site and table leaves. Import it instead of the default bundle.',
+    ];
+  }
+  if (key === './css/document.css') {
+    return [
+      'CSS roll-up',
+      'Stable additive',
+      'Generated layered file for a plain HTML page: tokens, base and the element rules. Link it instead of the default bundle.',
     ];
   }
   if (key === './css/report-kit.css') {
@@ -336,10 +343,10 @@ function provenanceRows() {
     [
       'Token model',
       'tokens/index.js',
-      'css/tokens.css; tokens/index.json; tokens/tokens.dtcg.json; tokens/resolved.json; tokens/figma.variables.json; tokens/index.d.ts',
-      'tokens:css:build; tokens:build; dtcg:build; resolved:build; figma:variables:build; dts:build',
+      'css/tokens.css; tokens/index.json; tokens/tokens.dtcg.json; tokens/resolved.json; tokens/index.d.ts',
+      'tokens:css:build; tokens:build; dtcg:build; resolved:build; dts:build',
       'check:fresh; check:contrast',
-      'Token names/roles are public. Resolved and Figma handoff values are visual tuning before 1.0.',
+      'Token names/roles are public. Resolved values are visual tuning before 1.0.',
     ],
     [
       'Class registry',

@@ -5,6 +5,73 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## 0.20.0 — 2026-12-22
+
+### Added
+
+- `--control-size`: set it on a container and every control inside takes that
+  height, from buttons and inputs to menu items and clickable chips. A coarse
+  pointer keeps `--tap-target` as the floor. Unset, nothing changes. See
+  [theming](docs/theming.md#other-supported-knobs).
+- Four line-height steps, `--leading-tight`, `-snug`, `-normal` and `-relaxed`,
+  and four weights, `--weight-regular`, `-strong`, `-heading` and `-bold`. The
+  package's own rules read them where the value already matched, so a host can
+  re-tune them in one place.
+- `ui-truncate`, one line that gives up its end first.
+- `ui-row` has a pressed state and a disabled one, from `disabled` or
+  `aria-disabled="true"`. A disabled row no longer lights up on hover.
+- `css/document.css`, one stylesheet that makes plain HTML look finished with no
+  classes: a report, a comparison or a note, in both themes, in print and on a
+  phone. Link it instead of the default bundle. See
+  [reporting](docs/reporting.md#plain-html-one-stylesheet).
+
+### Changed
+
+- The default accent is ink: near-black in light, near-white in dark. It was a red
+  almost identical to `--danger`, so a selected card, the focus ring and the main
+  button looked like a failure. Red now means only danger. The skins keep their
+  own accents. To keep the red, see [theming](docs/theming.md#keep-the-red-accent).
+- The main button draws a thin ring on hover, which shows on any accent.
+- `--accent-1` to `--accent-4` mix in OKLab. Coloured accents keep the same steps.
+  Chrome no longer tints the steps of a near-grey accent pink.
+- `--tap-target` is 44px at the default font size, down from 46.4px. The extra
+  made up for a 15px root the package no longer sets. It still grows with a
+  larger root font and never falls below 44px.
+
+### Fixed
+
+- A `ui-chip` that is a button or a link, `ui-segmented__option` and
+  `ui-segmented-buttons__button` now reach `--tap-target` on a coarse pointer.
+  They were the only controls that did not.
+- Text beside the buttons in a `ui-modal__foot` is centred on them.
+- `ui-menu` sets the text size, so a plain `ui-row` inside it matches a
+  `ui-menu__item`.
+- A `ui-textarea` keeps its 6rem minimum on a coarse pointer. The touch floor
+  had replaced it with a smaller one.
+- `initCommand` no longer scrolls the page to an inline palette when it starts.
+  It reveals the active row only while focus is inside the palette.
+
+### Removed
+
+- **BREAKING:** `tokens/figma.variables.json`. Nothing read it. Use
+  `tokens.dtcg.json` for design tooling, or `tokens/resolved.json` for literal
+  values.
+- **BREAKING:** fourteen opt-in or shell stylesheets that no active project used:
+  `app`, `bullet`, `clamp`, `connectors`, `crosshair`, `highlights`, `interval`,
+  `marks`, `selection`, `sidenote`, `spark`, `spotlight`, `textref` and `toc`.
+  Their classes, class keys, recipes, layered and unlayered exports go with them,
+  and so do `initConnectors`, `initCrosshair` and `initSpotlight`. The geometry in
+  `@ponchia/ui/connectors` stays. A search of every consumer checkout found uses
+  only in paused or retired projects pinned to an earlier release, so this uses
+  the unused-surface exception instead of a deprecation window. See the
+  [migration guide](docs/migrations/0.19-to-0.20.md), and run
+  `bronto-ui-check --migration 0.20` to list the literal uses.
+- `docs/frontier-primitives.md`. It repeated the roadmap and
+  [architecture](docs/architecture.md#surface-admission-rule), which stay.
+- `css/analytical.css` and `css/report-kit.css` no longer include those leaves.
+  The report kit falls from 62,716 to 46,182 bytes, and the default bundle from
+  98,059 to 95,369 bytes.
+
 ## 0.19.7 — 2026-12-20
 
 ### Changed
@@ -653,6 +720,9 @@ See [the migration guide](docs/migrations/0.10-to-0.11.md).
 
 ### Removed
 
+- **BREAKING:** `tokens/figma.variables.json`. Nothing read it. Use
+  `tokens.dtcg.json` for design tooling, or `tokens/resolved.json` for literal
+  values.
 - **BREAKING:** the five framework adapter subpaths and optional framework
   peers, deprecated in 0.7. Initialize vanilla behaviors in the host lifecycle.
 - **BREAKING:** the controlled modal initializer, detail type, data attribute,
@@ -1634,6 +1704,9 @@ and D2. The data-viz **palette** (`--chart-*`, `tokens/charts.json`) and the
 
 ### Removed
 
+- **BREAKING:** `tokens/figma.variables.json`. Nothing read it. Use
+  `tokens.dtcg.json` for design tooling, or `tokens/resolved.json` for literal
+  values.
 - **BREAKING: the local static bar-chart renderer (`.ui-chart`, `.ui-chart__plot`,
   `__bar`, `__label`, `__track`, `__fill`, `__fallback`, `__caption`).** A chart
   needs scales and data binding — out of scope for a CSS-first analytical layer
@@ -1947,7 +2020,7 @@ layer; the rest of the default `dist/bronto.css` is unchanged. Also folds in the
   tones; `--draw` reduced-motion-safe sweep) for use on `<mark>`, and
   `.ui-bracket-note` for bracketing a whole passage. Pure CSS on semantic
   tokens, monochrome by default, with `forced-colors` care. Documented in
-  [`docs/marks.md`](docs/marks.md).
+  [`docs/marks.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/marks.md).
 - **Connectors / leader lines** (`@ponchia/ui/css/connectors.css`,
   `@ponchia/ui/connectors`, `.ui-connector*`, `initConnectors`, `ui.connector()`):
   an opt-in layer that draws a line between two DOM elements (the
@@ -1963,20 +2036,20 @@ layer; the rest of the default `dist/bronto.css` is unchanged. Also folds in the
   callout note. `initSpotlight` positions the cutout (`--spot-x/y/w/h`) and
   re-places on resize/scroll and when `data-target` changes. Deliberately **not**
   a tour engine — the host owns step order/advancing/visibility. `useSpotlight`
-  in the bindings. Documented in [`docs/spotlight.md`](docs/spotlight.md).
+  in the bindings. Documented in [`docs/spotlight.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/spotlight.md).
 - **Crosshair / readout** (`@ponchia/ui/css/crosshair.css`, `.ui-crosshair*`,
   `.ui-readout`, `initCrosshair`, `ui.crosshair()`): an opt-in plot ruler +
   pinned readout. `initCrosshair` tracks the pointer over a
   `[data-bronto-crosshair]` plot, sets `--crosshair-x/y`, and dispatches
   `bronto:crosshair:move` with px + 0–1 fractions — it reports position only and
   never maps pixels to data (that needs the host's scales). `useCrosshair` in the
-  bindings. Documented in [`docs/crosshair.md`](docs/crosshair.md).
+  bindings. Documented in [`docs/crosshair.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/crosshair.md).
 - **Selection states** (`@ponchia/ui/css/selection.css`, `.ui-sel*`,
   `ui.sel()`): a tiny cross-cutting selection-emphasis vocabulary
   (`--on`/`--off`/`--maybe`) reusable on chart marks, table rows, list items, or
   map regions. The carve-out from brush/lasso — Bronto styles the states; the
   host owns the selection/hit-test logic. Documented in
-  [`docs/selection.md`](docs/selection.md).
+  [`docs/selection.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/selection.md).
 - **Sources, citations & provenance** (`@ponchia/ui/css/sources.css`,
   `.ui-citation`/`.ui-source-card`/`.ui-source-list`/`.ui-provenance`,
   `ui.citation()`/`ui.source()`/`ui.provenance()`): an opt-in, CSS-only **trust

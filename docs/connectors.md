@@ -1,78 +1,9 @@
-# Connectors (leader lines)
+# Connector geometry
 
-`@ponchia/ui/css/connectors.css` + `@ponchia/ui/connectors` draw a **leader line
-between two DOM elements** — connect a note to a card, a card to a chart point,
-or two related regions. This is the page-coordinate, element-to-element cousin
-of the figure-coordinate [annotations](./annotations.md) layer.
-
-```css
-@import '@ponchia/ui';
-@import '@ponchia/ui/css/connectors.css';
-```
-
-Bronto computes the **geometry** (pure functions) and styles the line; the
-optional `initConnectors` behavior draws and keeps it in sync. It owns no
-layout, no scales — just the path between two rects.
-
-## Markup
-
-An `.ui-connector` is an SVG that overlays a **positioned** container. Give it
-the ids of the two elements to connect; `initConnectors` fills in the path.
-
-```html
-<div style="position: relative">
-  <div id="card-a" class="ui-card">…</div>
-  <div id="note-b" class="ui-card">…</div>
-
-  <svg
-    class="ui-connector ui-connector--accent"
-    data-bronto-connector
-    data-from="card-a"
-    data-to="note-b"
-    data-shape="elbow"
-    data-end="arrow"
-    aria-hidden="true"
-  ></svg>
-</div>
-```
-
-```js
-import { initConnectors } from '@ponchia/ui/behaviors';
-const stop = initConnectors(); // redraws on resize/scroll; returns a cleanup
-```
-
-For static SVG output, author the same parts directly: `.ui-connector__path`
-holds the line path, and `.ui-connector__end` holds an optional arrowhead/dot
-path from `arrowHead()` or `dotMark()`.
-
-```html
-<svg class="ui-connector ui-connector--accent" aria-hidden="true">
-  <path class="ui-connector__path" d="M20,10C48,10 72,50 100,50" />
-  <path class="ui-connector__end" d="M100,50L92,46L92,54Z" />
-</svg>
-```
-
-A connector is decorative — mark it `aria-hidden="true"` and make sure the
-relationship it depicts is also clear from the content/DOM order.
-
-| Attribute | Values |
-| --- | --- |
-| `data-from` / `data-to` | ids of the elements to connect (required). |
-| `data-shape` | `straight` (default), `elbow`, `curve`. |
-| `data-from-side` / `data-to-side` | `top`/`right`/`bottom`/`left`/`center`. Omit a side to auto-pick it (set neither for fully automatic facing edges). |
-| `data-end` | `arrow` (default), `dot`, `none`. |
-
-Tones: `ui-connector--accent` / `--muted` / `--success` / `--warning` /
-`--danger` / `--info`. By default the line is monochrome, in `--edge`, which
-holds 3:1 against the surface; `--muted` drops to the decorative `--line`
-hairline. `ui-connector--dashed` for a dashed line; `ui-connector--draw`
-strokes it in once (reduced-motion-safe).
-`ui.connector({ tone, dashed, motion })` builds the class string.
-
-## Geometry helpers (no DOM)
-
-For SSR, canvas, or your own renderer, the pure helpers return SVG strings /
-coordinates and never touch the DOM:
+`@ponchia/ui/connectors` computes the path of a leader line between two
+rectangles or two points. The helpers are pure: they return SVG strings and
+coordinates, touch no DOM, and own no scales or tracking. The host draws the
+line and keeps it in sync.
 
 ```js
 import { connectRects, arrowHead } from '@ponchia/ui/connectors';
@@ -100,10 +31,10 @@ const head = arrowHead(to, angle); // place at the endpoint
   fallback)`, `dimension(name, value, fallback)`, `clamp(value, min, max)`, and
   `rectPath(left, top, right, bottom)`.
 
-## Coordinate model
+## Drawing the line
 
-`initConnectors` measures the from/to elements relative to the connector SVG's
-own box (via `getBoundingClientRect`), so place the SVG as an overlay
-(`position: absolute; inset: 0`, which `.ui-connector` sets) inside a
-`position: relative` container that holds both endpoints. The SVG has no
-`viewBox`, so its user units are CSS pixels.
+Place an SVG over a `position: relative` container that holds both endpoints
+(`position: absolute; inset: 0`), measure the two rectangles relative to that
+container, and leave out `viewBox` so its user units are CSS pixels. Stroke the
+path with `var(--edge)`, which holds 3:1 against the surface. Give the SVG
+`aria-hidden="true"` and state the relationship in the text or the DOM order.

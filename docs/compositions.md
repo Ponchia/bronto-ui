@@ -100,10 +100,10 @@ and in print. Focused primitives remain in the
 
 ## Service overview
 
-Load the core CSS and the opt-in state leaf. Use `ui-app-shell` for navigation,
-`ui-app-topbar` for the page title and primary action, and `ui-app-content` for
-the current state and work queue. Panels group content without adding another
-frame around every metric and table.
+Load the core CSS and the opt-in state leaf. The application owns its
+frame: navigation, a bar with the page title and primary action, and a main
+column for the current state and work queue. Group content without adding
+another frame around every metric and table.
 
 ```css
 @import '@ponchia/ui';
@@ -111,9 +111,9 @@ frame around every metric and table.
 ```
 
 Use sentence-case labels. Keep the main action distinguishable from destructive
-actions through wording and placement. The default accent may itself be red,
-so `ui-button` and `ui-button--danger` can have similar filled colors.
-Use explicit labels (for example, "Save changes" versus "Delete workspace"),
+actions through wording and placement. The default accent is ink, so red
+appears only on `ui-button--danger`, but a host or a skin can choose a red
+accent. Use explicit labels (for example, "Save changes" versus "Delete workspace"),
 separate their placement, and let the host own confirmation/undo when relevant:
 color alone does not communicate destructive intent.
 Use `ui-delta--invert` when a decrease
@@ -174,8 +174,8 @@ Use the core stylesheet plus `report-kit.css` for a standalone HTML report.
 Use real asset URLs in HTML; package specifiers resolve only in build tools.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.19.7/dist/bronto.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.19.7/dist/css/report-kit.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.20.0/dist/bronto.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.20.0/dist/css/report-kit.css" />
 <article class="ui-report">
   <header class="ui-report__cover ui-report__cover--compact">
     <h1 class="ui-report__title">Keep the current configuration</h1>

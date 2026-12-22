@@ -108,7 +108,7 @@ test('light: single-series bar isolates mark.color = the first hue (exactly the 
   // and that nothing else accidentally took that hue.
   const svg = await renderSvg(barSpec(brontoVegaConfig('light'), false));
   assert.equal(countAttr(svg, 'fill', '#2a78d6'), 3, 'three first-hue bars, no legend swatch');
-  assert.equal(countAttr(svg, 'fill', '#d71921'), 0, 'the alert accent stays off ordinary marks');
+  assert.equal(countAttr(svg, 'fill', '#22272c'), 0, 'the accent stays off ordinary marks');
 });
 
 test('dark: series + chrome resolve to the dark palette, no light bleed', async () => {

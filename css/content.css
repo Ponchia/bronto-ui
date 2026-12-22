@@ -139,12 +139,7 @@
   color: var(--text);
 }
 
-/* The bare prose `<mark>` is the plain UA-reset highlight. A `<mark class="ui-mark">`
-   is the opt-in marks leaf (marks.css) and must win: this rule is higher-specificity
-   (0,1,1) than `.ui-mark` (0,1,0) and sits in the same `bronto` layer, so without the
-   `:not(.ui-mark)` it silently overrides every `.ui-mark` tone/draw modifier in prose —
-   the most-documented mark usage. */
-.ui-prose mark:not(.ui-mark) {
+.ui-prose mark {
   background: var(--accent-soft);
   color: var(--text);
   padding: 0.02em 0.22em;
@@ -222,7 +217,7 @@
   color: var(--text-dim);
   font-family: var(--sans);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -245,7 +240,7 @@
 
 .ui-prose pre {
   font-size: var(--text-sm);
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
   overflow-x: auto;
 }
 
@@ -314,7 +309,7 @@
   background: var(--panel);
   color: var(--text-dim);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -358,7 +353,7 @@
   --prose-list-column: 24px;
 
   color: var(--text);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 .ui-prose--blocks > *,
@@ -391,7 +386,7 @@
   padding-block: var(--prose-heading-lead) var(--prose-block);
   border: 0;
   font-size: 1em;
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   line-height: 1.25;
 }
 
@@ -481,7 +476,7 @@
   font-size: var(--text-xl);
   font-weight: var(--display-weight);
   gap: var(--space-sm);
-  line-height: 1.2;
+  line-height: var(--leading-tight);
   margin-block: var(--space-xl);
   max-inline-size: 40ch;
   text-wrap: balance;

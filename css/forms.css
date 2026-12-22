@@ -1,5 +1,5 @@
 /* ==========================================================================
-   forms — inputs and controls, monochrome with red focus
+   forms — inputs and controls, monochrome, with focus in the accent
    ========================================================================== */
 
 .ui-field {
@@ -11,7 +11,7 @@
   color: var(--text-dim);
   font-family: var(--sans);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -25,7 +25,8 @@
   color: var(--text);
   font-family: var(--sans);
   font-size: var(--text-sm);
-  padding: 0.6rem 0.7rem;
+  min-block-size: var(--control-size, auto);
+  padding: min(0.6rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.7rem;
 
   /* Keep text and the field surface on the same theme at every frame. */
   transition: border-color var(--duration-fast) var(--ease-standard);
@@ -39,6 +40,7 @@
 
 .ui-textarea {
   min-block-size: 6rem;
+  padding-block: 0.6rem;
   resize: vertical;
 }
 
@@ -62,8 +64,8 @@
   font-size: var(--text-xs);
   inline-size: auto;
   max-inline-size: 100%;
-  min-block-size: 1.75rem;
-  padding-block: 0.25rem;
+  min-block-size: var(--control-size, 1.75rem);
+  padding-block: min(0.25rem, (var(--control-size, 100rem) - 1lh - 2px) / 2);
 }
 
 /* background-position has no logical form — mirror the marker for RTL. */
@@ -340,7 +342,7 @@
      Doto display face — reserve --display for decorative numerals. (forms C27.) */
   font-family: var(--sans);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   margin: 0 0 var(--space-xs);
   text-transform: none;
@@ -363,6 +365,7 @@
   border-radius: var(--radius-md);
   display: flex;
   gap: 0.5rem;
+  min-block-size: var(--control-size, auto);
   padding: 0 0.7rem;
 }
 
@@ -398,7 +401,7 @@
   font-family: var(--sans);
   font-size: var(--text-sm);
   outline: none;
-  padding: 0.6rem 0;
+  padding: min(0.6rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0;
   inline-size: 100%;
 }
 
@@ -408,6 +411,7 @@
   cursor: pointer;
   display: inline-flex;
   gap: 0.6rem;
+  min-block-size: var(--control-size, auto);
 }
 
 .ui-switch input {
@@ -488,6 +492,7 @@
   cursor: pointer;
   display: inline-flex;
   gap: 0.5rem;
+  min-block-size: var(--control-size, auto);
   font-size: var(--text-sm);
 }
 
@@ -497,23 +502,20 @@
   inline-size: 1rem;
 }
 
-/* Touch: comfortable hit targets on coarse pointers. */
+/* Touch: comfortable hit targets on coarse pointers. A textarea is already
+   taller than the floor. */
 @media (pointer: coarse) {
   .ui-input,
   .ui-select,
-  .ui-textarea {
-    min-block-size: var(--tap-target);
-  }
-
   .ui-search {
-    min-block-size: var(--tap-target);
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
   }
 
   /* The whole label is the toggle target — float it to the ~44px floor so the
      small track/box isn't a sub-target on touch (WCAG 2.5.8 — C24). */
   .ui-switch,
   .ui-check {
-    min-block-size: var(--tap-target);
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
   }
 
   .ui-check input {

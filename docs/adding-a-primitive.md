@@ -43,7 +43,7 @@ Use `.ui-*` class names and keep the authored CSS in `css/`.
 - New opt-in leaf: add `css/<leaf>.css`, add it to
   `EXTRA_LEAVES` in `scripts/build-dist.mjs`, and add the same layered and
   unlayered package export targets.
-- Analytical/report roll-up: update `css/analytical.css` only for the nine
+- Analytical/report roll-up: update `css/analytical.css` only for the three
   analytical leaves it intentionally owns, and update `css/report-kit.css` only
   when the static-report kit should import the leaf.
 
@@ -78,7 +78,7 @@ Public behavior exports must have:
   `scripts/test-e2e-nonpixel.mjs`.
 
 `scripts/check-behavior-matrix.mjs` enforces those three owners.
-Verify the vanilla lifecycle in the maintained React and Svelte examples when
+Verify the vanilla lifecycle in the maintained React example when
 the behavior contract changes. The package has no framework adapter matrix.
 
 If the new public surface is a helper in `classes/`, `connectors/`, `renderer/`,

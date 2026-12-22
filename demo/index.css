@@ -246,67 +246,11 @@ section {
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
-.conn-stage {
-  block-size: 15rem;
-  position: relative;
-}
-.conn-node {
-  max-inline-size: 10rem;
-  position: absolute;
-  z-index: 1;
-}
-#node-a {
-  inset-block-start: 1rem;
-  inset-inline-start: 1rem;
-}
-#node-b {
-  inset-block-end: 1rem;
-  inset-inline-end: 1rem;
-}
-#node-c {
-  inset-block-start: 1.25rem;
-  inset-inline-end: 1.25rem;
-}
-.xh-plot {
-  block-size: 13rem;
-  position: relative;
-}
-.sel-row {
-  align-items: end;
-  block-size: 9rem;
-  display: flex;
-  gap: var(--space-sm);
-}
-.sel-bar {
-  background: var(--accent);
-  border-radius: var(--radius-sm);
-  flex: 1;
-}
 .anno-svg {
   block-size: auto;
   inline-size: 100%;
   max-block-size: 12rem;
 }
-/* A scoped, non-overlay illustration of the spotlight look (the real
-         ui-spotlight is a fixed full-viewport overlay; see its demo link). */
-.spot-mock {
-  background: color-mix(in srgb, #000 55%, transparent);
-  border-radius: var(--radius-md);
-  min-block-size: 9rem;
-  padding: 1rem;
-  position: relative;
-}
-.spot-mock__hole {
-  background: var(--bg);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-md);
-  inset-block-start: 1rem;
-  inset-inline-start: 1rem;
-  padding: 0.6rem 0.9rem;
-  position: absolute;
-  z-index: 1;
-}
-
 /* Frontier — what's next, not yet built. */
 .frontier {
   display: grid;

@@ -1,8 +1,8 @@
 {
-  "$comment": "@ponchia/ui class vocabulary as language-neutral data — validate emitted markup without executing the ESM cls map or parsing the .d.ts. Generated from classes/index.js — do not edit by hand; run `npm run classes:json:build`. Drift-checked in CI. `groups[].base` is null for a parts-only namespace (no standalone base class — do NOT emit it). A modifier whose name contains `__` (e.g. `ui-spark__bar--pos`) attaches to THAT part, not the base host. `states` is the author-applied `is-*` hooks (runtime/behavior-managed hooks are excluded); `behaviorAttributes` are the `data-bronto-*` wiring hooks the optional behaviors delegate on; `requiredAria` is the role/aria a generator must emit per component. `states` + `customProperties` are documented in docs/reference.md and ship outside `cls` by design.",
+  "$comment": "@ponchia/ui class vocabulary as language-neutral data — validate emitted markup without executing the ESM cls map or parsing the .d.ts. Generated from classes/index.js — do not edit by hand; run `npm run classes:json:build`. Drift-checked in CI. `groups[].base` is null for a parts-only namespace (no standalone base class — do NOT emit it). A modifier whose name contains `__` (e.g. `ui-diff__row--add`) attaches to THAT part, not the base host. `states` is the author-applied `is-*` hooks (runtime/behavior-managed hooks are excluded); `behaviorAttributes` are the `data-bronto-*` wiring hooks the optional behaviors delegate on; `requiredAria` is the role/aria a generator must emit per component. `states` + `customProperties` are documented in docs/reference.md and ship outside `cls` by design.",
   "counts": {
-    "classes": 705,
-    "groups": 190
+    "classes": 608,
+    "groups": 167
   },
   "groups": {
     "ui-accordion": {
@@ -96,18 +96,8 @@
         "ui-annotation__title"
       ]
     },
-    "ui-app-content": {
-      "base": "ui-app-content",
-      "modifiers": [],
-      "parts": []
-    },
     "ui-app-empty-state": {
       "base": "ui-app-empty-state",
-      "modifiers": [],
-      "parts": []
-    },
-    "ui-app-main": {
-      "base": "ui-app-main",
       "modifiers": [],
       "parts": []
     },
@@ -124,51 +114,6 @@
       "base": "ui-app-metrics",
       "modifiers": [],
       "parts": []
-    },
-    "ui-app-nav": {
-      "base": "ui-app-nav",
-      "modifiers": [],
-      "parts": [
-        "ui-app-nav__section"
-      ]
-    },
-    "ui-app-panel": {
-      "base": "ui-app-panel",
-      "modifiers": [],
-      "parts": [
-        "ui-app-panel__head",
-        "ui-app-panel__title"
-      ]
-    },
-    "ui-app-rail": {
-      "base": "ui-app-rail",
-      "modifiers": [],
-      "parts": [
-        "ui-app-rail__account",
-        "ui-app-rail__brand",
-        "ui-app-rail__foot"
-      ]
-    },
-    "ui-app-shell": {
-      "base": "ui-app-shell",
-      "modifiers": [
-        "ui-app-shell--full"
-      ],
-      "parts": []
-    },
-    "ui-app-toolbar": {
-      "base": "ui-app-toolbar",
-      "modifiers": [],
-      "parts": [
-        "ui-app-toolbar__group"
-      ]
-    },
-    "ui-app-topbar": {
-      "base": "ui-app-topbar",
-      "modifiers": [],
-      "parts": [
-        "ui-app-topbar__title"
-      ]
     },
     "ui-avatar": {
       "base": "ui-avatar",
@@ -204,19 +149,6 @@
       ],
       "parts": []
     },
-    "ui-bracket-note": {
-      "base": "ui-bracket-note",
-      "modifiers": [
-        "ui-bracket-note--accent",
-        "ui-bracket-note--danger",
-        "ui-bracket-note--info",
-        "ui-bracket-note--success",
-        "ui-bracket-note--warning"
-      ],
-      "parts": [
-        "ui-bracket-note__label"
-      ]
-    },
     "ui-breadcrumb": {
       "base": "ui-breadcrumb",
       "modifiers": [],
@@ -233,19 +165,6 @@
       "base": "ui-break-before",
       "modifiers": [],
       "parts": []
-    },
-    "ui-bullet": {
-      "base": "ui-bullet",
-      "modifiers": [
-        "ui-bullet__measure--accent",
-        "ui-bullet__measure--neg",
-        "ui-bullet__measure--pos"
-      ],
-      "parts": [
-        "ui-bullet__label",
-        "ui-bullet__measure",
-        "ui-bullet__target"
-      ]
     },
     "ui-button": {
       "base": "ui-button",
@@ -335,17 +254,6 @@
         "ui-claim__status"
       ]
     },
-    "ui-clamp": {
-      "base": "ui-clamp",
-      "modifiers": [],
-      "parts": [
-        "ui-clamp__body",
-        "ui-clamp__control",
-        "ui-clamp__less",
-        "ui-clamp__more",
-        "ui-clamp__toggle"
-      ]
-    },
     "ui-cluster": {
       "base": "ui-cluster",
       "modifiers": [
@@ -405,23 +313,6 @@
         "ui-compare__head"
       ]
     },
-    "ui-connector": {
-      "base": "ui-connector",
-      "modifiers": [
-        "ui-connector--accent",
-        "ui-connector--danger",
-        "ui-connector--dashed",
-        "ui-connector--draw",
-        "ui-connector--info",
-        "ui-connector--muted",
-        "ui-connector--success",
-        "ui-connector--warning"
-      ],
-      "parts": [
-        "ui-connector__end",
-        "ui-connector__path"
-      ]
-    },
     "ui-container": {
       "base": "ui-container",
       "modifiers": [
@@ -434,18 +325,6 @@
       "base": "ui-cq",
       "modifiers": [],
       "parts": []
-    },
-    "ui-crosshair": {
-      "base": "ui-crosshair",
-      "modifiers": [
-        "ui-crosshair--muted",
-        "ui-crosshair__line--x",
-        "ui-crosshair__line--y"
-      ],
-      "parts": [
-        "ui-crosshair__badge",
-        "ui-crosshair__line"
-      ]
     },
     "ui-def": {
       "base": "ui-def",
@@ -682,11 +561,6 @@
       "modifiers": [],
       "parts": []
     },
-    "ui-highlights": {
-      "base": "ui-highlights",
-      "modifiers": [],
-      "parts": []
-    },
     "ui-hint": {
       "base": "ui-hint",
       "modifiers": [
@@ -726,17 +600,6 @@
       "parts": [
         "ui-inspector__body",
         "ui-inspector__head"
-      ]
-    },
-    "ui-interval": {
-      "base": "ui-interval",
-      "modifiers": [],
-      "parts": [
-        "ui-interval__bounds",
-        "ui-interval__label",
-        "ui-interval__point",
-        "ui-interval__range",
-        "ui-interval__track"
       ]
     },
     "ui-job": {
@@ -833,27 +696,6 @@
       "modifiers": [
         "ui-link--arrow",
         "ui-link--cta"
-      ],
-      "parts": []
-    },
-    "ui-marginnote": {
-      "base": "ui-marginnote",
-      "modifiers": [],
-      "parts": []
-    },
-    "ui-mark": {
-      "base": "ui-mark",
-      "modifiers": [
-        "ui-mark--accent",
-        "ui-mark--box",
-        "ui-mark--danger",
-        "ui-mark--draw",
-        "ui-mark--info",
-        "ui-mark--muted",
-        "ui-mark--strike",
-        "ui-mark--success",
-        "ui-mark--underline",
-        "ui-mark--warning"
       ],
       "parts": []
     },
@@ -1163,15 +1005,6 @@
         "ui-segmented-buttons__button"
       ]
     },
-    "ui-sel": {
-      "base": "ui-sel",
-      "modifiers": [
-        "ui-sel--maybe",
-        "ui-sel--off",
-        "ui-sel--on"
-      ],
-      "parts": []
-    },
     "ui-select": {
       "base": "ui-select",
       "modifiers": [
@@ -1225,13 +1058,6 @@
       "base": "ui-sidebar",
       "modifiers": [],
       "parts": []
-    },
-    "ui-sidenote": {
-      "base": "ui-sidenote",
-      "modifiers": [],
-      "parts": [
-        "ui-sidenote__ref"
-      ]
     },
     "ui-sitefooter": {
       "base": "ui-sitefooter",
@@ -1290,18 +1116,6 @@
         "ui-source-list__item"
       ]
     },
-    "ui-spark": {
-      "base": "ui-spark",
-      "modifiers": [
-        "ui-spark--dots",
-        "ui-spark__bar--accent",
-        "ui-spark__bar--neg",
-        "ui-spark__bar--pos"
-      ],
-      "parts": [
-        "ui-spark__bar"
-      ]
-    },
     "ui-spinner": {
       "base": "ui-spinner",
       "modifiers": [],
@@ -1316,15 +1130,6 @@
       "parts": [
         "ui-splitter__handle",
         "ui-splitter__pane"
-      ]
-    },
-    "ui-spotlight": {
-      "base": "ui-spotlight",
-      "modifiers": [
-        "ui-spotlight--ring"
-      ],
-      "parts": [
-        "ui-spotlight__hole"
       ]
     },
     "ui-src": {
@@ -1480,11 +1285,6 @@
       "modifiers": [],
       "parts": []
     },
-    "ui-textref": {
-      "base": "ui-textref",
-      "modifiers": [],
-      "parts": []
-    },
     "ui-themetoggle": {
       "base": null,
       "modifiers": [],
@@ -1534,15 +1334,6 @@
       ],
       "parts": []
     },
-    "ui-toc": {
-      "base": "ui-toc",
-      "modifiers": [],
-      "parts": [
-        "ui-toc__link",
-        "ui-toc__list",
-        "ui-toc__title"
-      ]
-    },
     "ui-tool-call": {
       "base": "ui-tool-call",
       "modifiers": [],
@@ -1583,16 +1374,6 @@
         "ui-tooltip__bubble"
       ]
     },
-    "ui-tour-note": {
-      "base": "ui-tour-note",
-      "modifiers": [],
-      "parts": [
-        "ui-tour-note__actions",
-        "ui-tour-note__body",
-        "ui-tour-note__step",
-        "ui-tour-note__title"
-      ]
-    },
     "ui-tree": {
       "base": "ui-tree",
       "modifiers": [],
@@ -1602,6 +1383,11 @@
         "ui-tree__leaf",
         "ui-tree__summary"
       ]
+    },
+    "ui-truncate": {
+      "base": "ui-truncate",
+      "modifiers": [],
+      "parts": []
     },
     "ui-visually-hidden": {
       "base": "ui-visually-hidden",
@@ -1674,29 +1460,12 @@
     "ui-annotation__note-line",
     "ui-annotation__subject",
     "ui-annotation__title",
-    "ui-app-content",
     "ui-app-empty-state",
-    "ui-app-main",
     "ui-app-metric",
     "ui-app-metric__delta",
     "ui-app-metric__label",
     "ui-app-metric__value",
     "ui-app-metrics",
-    "ui-app-nav",
-    "ui-app-nav__section",
-    "ui-app-panel",
-    "ui-app-panel__head",
-    "ui-app-panel__title",
-    "ui-app-rail",
-    "ui-app-rail__account",
-    "ui-app-rail__brand",
-    "ui-app-rail__foot",
-    "ui-app-shell",
-    "ui-app-shell--full",
-    "ui-app-toolbar",
-    "ui-app-toolbar__group",
-    "ui-app-topbar",
-    "ui-app-topbar__title",
     "ui-avatar",
     "ui-avatar--lg",
     "ui-avatar--sm",
@@ -1712,24 +1481,10 @@
     "ui-body-state",
     "ui-body-state--error",
     "ui-body-state--stale",
-    "ui-bracket-note",
-    "ui-bracket-note--accent",
-    "ui-bracket-note--danger",
-    "ui-bracket-note--info",
-    "ui-bracket-note--success",
-    "ui-bracket-note--warning",
-    "ui-bracket-note__label",
     "ui-breadcrumb",
     "ui-breadcrumb__item",
     "ui-break-after",
     "ui-break-before",
-    "ui-bullet",
-    "ui-bullet__label",
-    "ui-bullet__measure",
-    "ui-bullet__measure--accent",
-    "ui-bullet__measure--neg",
-    "ui-bullet__measure--pos",
-    "ui-bullet__target",
     "ui-button",
     "ui-button--danger",
     "ui-button--dense",
@@ -1773,12 +1528,6 @@
     "ui-claim__scope",
     "ui-claim__statement",
     "ui-claim__status",
-    "ui-clamp",
-    "ui-clamp__body",
-    "ui-clamp__control",
-    "ui-clamp__less",
-    "ui-clamp__more",
-    "ui-clamp__toggle",
     "ui-cluster",
     "ui-cluster--between",
     "ui-code",
@@ -1807,27 +1556,10 @@
     "ui-compare--2up",
     "ui-compare__col",
     "ui-compare__head",
-    "ui-connector",
-    "ui-connector--accent",
-    "ui-connector--danger",
-    "ui-connector--dashed",
-    "ui-connector--draw",
-    "ui-connector--info",
-    "ui-connector--muted",
-    "ui-connector--success",
-    "ui-connector--warning",
-    "ui-connector__end",
-    "ui-connector__path",
     "ui-container",
     "ui-container--narrow",
     "ui-container--wide",
     "ui-cq",
-    "ui-crosshair",
-    "ui-crosshair--muted",
-    "ui-crosshair__badge",
-    "ui-crosshair__line",
-    "ui-crosshair__line--x",
-    "ui-crosshair__line--y",
     "ui-def",
     "ui-delta",
     "ui-delta--down",
@@ -1928,7 +1660,6 @@
     "ui-glossary__term",
     "ui-grid",
     "ui-halftone",
-    "ui-highlights",
     "ui-hint",
     "ui-hint--error",
     "ui-icon",
@@ -1941,12 +1672,6 @@
     "ui-inspector",
     "ui-inspector__body",
     "ui-inspector__head",
-    "ui-interval",
-    "ui-interval__bounds",
-    "ui-interval__label",
-    "ui-interval__point",
-    "ui-interval__range",
-    "ui-interval__track",
     "ui-job",
     "ui-job--blocked",
     "ui-job--compact",
@@ -2001,18 +1726,6 @@
     "ui-link",
     "ui-link--arrow",
     "ui-link--cta",
-    "ui-marginnote",
-    "ui-mark",
-    "ui-mark--accent",
-    "ui-mark--box",
-    "ui-mark--danger",
-    "ui-mark--draw",
-    "ui-mark--info",
-    "ui-mark--muted",
-    "ui-mark--strike",
-    "ui-mark--success",
-    "ui-mark--underline",
-    "ui-mark--warning",
     "ui-matrix",
     "ui-menu",
     "ui-menu--at-pointer",
@@ -2148,10 +1861,6 @@
     "ui-segmented-buttons",
     "ui-segmented-buttons__button",
     "ui-segmented__option",
-    "ui-sel",
-    "ui-sel--maybe",
-    "ui-sel--off",
-    "ui-sel--on",
     "ui-select",
     "ui-select--sm",
     "ui-selectionbar",
@@ -2169,8 +1878,6 @@
     "ui-shortcut",
     "ui-shortcut__sep",
     "ui-sidebar",
-    "ui-sidenote",
-    "ui-sidenote__ref",
     "ui-sitefooter",
     "ui-sitefooter__links",
     "ui-siteheader",
@@ -2190,21 +1897,12 @@
     "ui-source-card__title",
     "ui-source-list",
     "ui-source-list__item",
-    "ui-spark",
-    "ui-spark--dots",
-    "ui-spark__bar",
-    "ui-spark__bar--accent",
-    "ui-spark__bar--neg",
-    "ui-spark__bar--pos",
     "ui-spinner",
     "ui-splitter",
     "ui-splitter--horizontal",
     "ui-splitter--vertical",
     "ui-splitter__handle",
     "ui-splitter__pane",
-    "ui-spotlight",
-    "ui-spotlight--ring",
-    "ui-spotlight__hole",
     "ui-src",
     "ui-src--conflict",
     "ui-src--generated",
@@ -2265,7 +1963,6 @@
     "ui-tags",
     "ui-term",
     "ui-textarea",
-    "ui-textref",
     "ui-themetoggle__button",
     "ui-themetoggle__label",
     "ui-themetoggle__prefix",
@@ -2288,10 +1985,6 @@
     "ui-toast-stack--assertive",
     "ui-toast__close",
     "ui-toast__title",
-    "ui-toc",
-    "ui-toc__link",
-    "ui-toc__list",
-    "ui-toc__title",
     "ui-tool-call",
     "ui-tool-call__body",
     "ui-tool-call__name",
@@ -2312,16 +2005,12 @@
     "ui-toolstrip__search",
     "ui-tooltip",
     "ui-tooltip__bubble",
-    "ui-tour-note",
-    "ui-tour-note__actions",
-    "ui-tour-note__body",
-    "ui-tour-note__step",
-    "ui-tour-note__title",
     "ui-tree",
     "ui-tree__branch",
     "ui-tree__label",
     "ui-tree__leaf",
     "ui-tree__summary",
+    "ui-truncate",
     "ui-visually-hidden",
     "ui-vt",
     "ui-waffle"
@@ -2452,28 +2141,6 @@
       "note": "REQUIRED — the view-transition-name; .ui-vt is inert (no transition) without it"
     },
     {
-      "name": "--v",
-      "on": ".ui-spark__bar",
-      "type": "number 0..1",
-      "example": "0.7",
-      "required": true,
-      "note": "REQUIRED — the normalised bar height (0..1). The host normalises; Bronto only paints. A bar with no --v collapses to the 1px floor. Pair every spark with a host-written role=\"img\" + aria-label."
-    },
-    {
-      "name": "--sidenote-width",
-      "on": ".ui-sidenote, .ui-marginnote",
-      "type": "length",
-      "example": "12rem",
-      "note": "width of the floated margin note on wide viewports (default 12rem). The container must reserve a matching inline-end gutter — see docs/sidenote.md."
-    },
-    {
-      "name": "--textref-highlight",
-      "on": ".ui-textref",
-      "type": "color",
-      "example": "var(--accent-soft)",
-      "note": "the ::target-text highlight wash for the matched cited sentence (default var(--accent-soft)). The host builds the #:~:text= href; Bronto owns the paint — see docs/textref.md."
-    },
-    {
       "name": "--figure-max-inline",
       "on": ".ui-figure__stage",
       "type": "length",
@@ -2493,93 +2160,6 @@
       "type": "length",
       "example": "12rem",
       "note": "width of the right-side key column before the figure body collapses to one column (default 14rem)."
-    },
-    {
-      "name": "--v",
-      "on": ".ui-bullet__measure",
-      "type": "number 0..1",
-      "example": "0.62",
-      "required": true,
-      "note": "REQUIRED — the normalised measure (0..1). The host normalises; Bronto only paints. A measure with no --v collapses to the 2px floor. Pair every bullet with a host-written role=\"img\" + aria-label."
-    },
-    {
-      "name": "--t",
-      "on": ".ui-bullet__target",
-      "type": "number 0..1",
-      "example": "0.9",
-      "note": "the normalised target tick position (0..1). Omit to drop the target mark."
-    },
-    {
-      "name": "--band-lo",
-      "on": ".ui-bullet",
-      "type": "number 0..1",
-      "example": "0.5",
-      "note": "the lower qualitative-band boundary (0..1, default 0.5). Bands are grayscale by Few-design — meaning lives in the required aria-label."
-    },
-    {
-      "name": "--band-hi",
-      "on": ".ui-bullet",
-      "type": "number 0..1",
-      "example": "0.8",
-      "note": "the upper qualitative-band boundary (0..1, default 0.8). Must be ≥ --band-lo."
-    },
-    {
-      "name": "--toc-top",
-      "on": ".ui-toc",
-      "type": "length",
-      "example": "1rem",
-      "note": "the sticky inset from the top of the scroll container (default var(--space-md))."
-    },
-    {
-      "name": "--lo",
-      "on": ".ui-interval",
-      "type": "number 0..1",
-      "example": "0.22",
-      "required": true,
-      "note": "REQUIRED — normalised lower bound of the interval. The host normalises; Bronto only paints."
-    },
-    {
-      "name": "--hi",
-      "on": ".ui-interval",
-      "type": "number 0..1",
-      "example": "0.68",
-      "required": true,
-      "note": "REQUIRED — normalised upper bound of the interval. The host normalises; Bronto only paints."
-    },
-    {
-      "name": "--v",
-      "on": ".ui-interval__point",
-      "type": "number 0..1",
-      "example": "0.52",
-      "note": "optional normalised point estimate inside the interval. Omit the point element when there is no point estimate."
-    },
-    {
-      "name": "--clamp-lines",
-      "on": ".ui-clamp",
-      "type": "integer",
-      "example": "3",
-      "note": "number of lines shown before the optional reveal control expands the excerpt (default 4)."
-    },
-    {
-      "name": "--highlight-evidence",
-      "on": ".ui-highlights",
-      "type": "color",
-      "example": "var(--accent-soft)",
-      "note": "CSS Custom Highlight API wash for host-registered bronto-evidence ranges."
-    },
-    {
-      "name": "--highlight-search",
-      "on": ".ui-highlights",
-      "type": "color",
-      "example": "var(--warning-soft)",
-      "note": "CSS Custom Highlight API wash for host-registered bronto-search ranges."
-    },
-    {
-      "name": "--highlight-current",
-      "on": ".ui-highlights",
-      "type": "color",
-      "example": "color-mix(in srgb, var(--accent) 22%, transparent)",
-      "note": "CSS Custom Highlight API wash for the host-registered bronto-current range."
     },
     {
       "name": "--splitter-pos",
@@ -2608,6 +2188,13 @@
       "type": "length",
       "example": "1.5rem",
       "note": "vertical rhythm between stacked children (default var(--space-md))"
+    },
+    {
+      "name": "--control-size",
+      "on": "any container",
+      "type": "length",
+      "example": "var(--tap-target)",
+      "note": "height of every control inside: buttons, inputs, selects, search, tabs, segmented options, menu items, rows and clickable chips. Unset by default. A coarse pointer keeps --tap-target as the floor. Always a length with a unit"
     },
     {
       "name": "--cluster-gap",
@@ -2685,13 +2272,6 @@
       "type": "ratio",
       "example": "4 / 3",
       "note": "intrinsic aspect ratio of the box (default 16 / 9). Give .ui-ratio EXACTLY ONE child — only :first-child is sized to fill; a second child silently breaks the ratio. For a caption/overlay, position it absolutely inside the single child"
-    },
-    {
-      "name": "--app-rail",
-      "on": ".ui-app-shell",
-      "type": "length",
-      "example": "16rem",
-      "note": "width of the app-shell sidebar rail column (default 14rem)"
     },
     {
       "name": "--container",
@@ -2783,55 +2363,6 @@
       "type": "length",
       "example": "0.42rem",
       "note": "dot-spinner dot size (default 0.26rem)"
-    },
-    {
-      "name": "--crosshair-color",
-      "on": ".ui-crosshair",
-      "type": "color",
-      "example": "var(--accent)",
-      "note": "crosshair rule + badge colour (default var(--accent); the --muted modifier uses --line-strong)"
-    },
-    {
-      "name": "--connector-color",
-      "on": ".ui-connector",
-      "type": "color",
-      "example": "var(--accent)",
-      "note": "leader-line stroke + label colour (default var(--line-strong); the --muted/--accent modifiers reset it)"
-    },
-    {
-      "name": "--connector-width",
-      "on": ".ui-connector",
-      "type": "number",
-      "example": "2",
-      "note": "leader-line stroke width (default 1.5)"
-    },
-    {
-      "name": "--mark-color",
-      "on": ".ui-mark",
-      "type": "color",
-      "example": "var(--accent)",
-      "note": "hand-drawn mark colour; a tone modifier sets it (no base default — each draw style falls back to --line-strong)"
-    },
-    {
-      "name": "--spot-pad",
-      "on": ".ui-spotlight",
-      "type": "length",
-      "example": "12px",
-      "note": "padding between the spotlit target and the cutout edge (default 8px)"
-    },
-    {
-      "name": "--spot-radius",
-      "on": ".ui-spotlight",
-      "type": "length",
-      "example": "12px",
-      "note": "spotlight cutout corner radius (default var(--radius-md))"
-    },
-    {
-      "name": "--spot-backdrop",
-      "on": ".ui-spotlight",
-      "type": "color",
-      "example": "color-mix(in srgb, #000 70%, transparent)",
-      "note": "the dimming backdrop colour outside the cutout (default 55% black)"
     }
   ],
   "rootAttributes": [
@@ -3106,26 +2637,6 @@
       "on": "a .ui-legend host",
       "behavior": "initLegend",
       "note": "each .ui-legend__item is a <button aria-pressed>; clicking flips aria-pressed + .is-inactive and dispatches bronto:legend:toggle { series, active }. The host runs the actual series show/hide."
-    },
-    {
-      "name": "data-bronto-crosshair",
-      "on": "a plot containing a .ui-crosshair overlay",
-      "behavior": "initCrosshair",
-      "note": "tracks the pointer, sets --crosshair-x/y on the overlay, and emits bronto:crosshair:move { x, y, fx, fy }. Reports WHERE the pointer is — it does not map pixels to data."
-    },
-    {
-      "name": "data-bronto-connector",
-      "on": "a .ui-connector SVG overlay",
-      "value": "via child data-from / data-to (element ids), optional data-shape / data-*-side",
-      "behavior": "initConnectors",
-      "note": "draws + keeps leader lines in sync between the referenced elements; re-routes on resize/scroll."
-    },
-    {
-      "name": "data-bronto-spotlight",
-      "on": "a .ui-spotlight overlay",
-      "value": "via data-target (id of the element to highlight)",
-      "behavior": "initSpotlight",
-      "note": "measures the target and sets --spot-x/y/w/h on the overlay, re-placing on resize/scroll. Positioning only — not a tour engine."
     },
     {
       "name": "data-bronto-carousel",

@@ -3,7 +3,6 @@
 const EXAMPLES = Object.freeze([
   { name: 'vanilla-vite', smoke: true },
   { name: 'astro', smoke: true },
-  { name: 'sveltekit', smoke: true, distDir: 'build' },
   { name: 'react-vite', smoke: true },
   { name: 'tailwind-vite', smoke: true },
   { name: 'report-static', smoke: true },
@@ -16,6 +15,5 @@ export const BROWSER_SMOKE_EXAMPLE_NAMES = Object.freeze(
 );
 
 export function defaultDistDirFor(exampleName) {
-  const example = EXAMPLES.find(({ name }) => name === exampleName);
-  return `examples/${exampleName}/${example?.distDir ?? 'dist'}`;
+  return `examples/${exampleName}/dist`;
 }

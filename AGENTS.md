@@ -24,8 +24,8 @@ only carries maintainer doctrine that fits nowhere else.
 Develop on `dev`; `main` changes only through a release
 ([docs/release.md#branches](docs/release.md#branches)). Base every branch and
 worktree on `origin/dev`, start the agent session inside that worktree so Entire
-links the session to its commits, and land the change through an Entire Trail
-([docs/release.md#land-a-change-through-a-trail](docs/release.md#land-a-change-through-a-trail)).
+links the session to its commits, and land the change through a pull request
+([docs/release.md#land-a-change](docs/release.md#land-a-change)).
 Never push `refs/entire/*` to this repository; checkpoints belong to the private
 remote in `.entire/settings.json`.
 

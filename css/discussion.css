@@ -4,7 +4,7 @@
   color: var(--text);
   font-family: var(--sans);
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
@@ -23,7 +23,7 @@
 .ui-discussion__header h2 {
   font-family: var(--sans);
   font-size: var(--text-lg);
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   letter-spacing: normal;
   line-height: 1.25;
   margin: 0;
@@ -73,7 +73,7 @@
 .ui-discussion__message .ui-prose {
   font-family: var(--sans);
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 .ui-discussion__meta {
@@ -96,7 +96,7 @@
 }
 
 .ui-discussion__item > :first-child {
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 .ui-discussion__item small {

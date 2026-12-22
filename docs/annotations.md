@@ -79,7 +79,7 @@ for renderer adapters and editing.
 **The remainder of this page is a reference for existing consumers only.**
 `@ponchia/ui/annotations`, `@ponchia/ui/css/annotations.css`, `.ui-annotation*`
 and `ui.annotation()` were deprecated in 0.17 and remain available in 0.19.
-Removal requires a separate breaking minor, **0.20 or later**, after consumer
+Removal requires a separate breaking minor, **0.21 or later**, after consumer
 acceptance. Follow the [migration guide](migrations/0.16-to-0.17.md) before
 changing imports; its roll-up guidance covers indirect legacy CSS too.
 
@@ -387,10 +387,8 @@ Annotations are not only for charts. Two report uses worth calling out:
 </svg>
 ```
 
-- **Bracketing a passage of prose belongs to marks, not here.** To bracket a
-  sentence or paragraph in running text, use `.ui-bracket-note` from the
-  [marks layer](./marks.md) — it is the prose analogue of
-  `ui-annotation--bracket`. SVG annotations are for SVG figures.
+- **SVG annotations are for SVG figures.** To set off a passage of running text,
+  use a `<blockquote>` inside `.ui-prose`.
 
 ## Sizing: the user-unit trap
 

@@ -21,7 +21,7 @@
   color: var(--text);
   font-family: var(--mono);
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
 }
 
 /* A branch is a <details>; a leaf is a plain row with no disclosure. Both are

@@ -31,7 +31,7 @@
   background: var(--panel);
   color: var(--text-dim);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   position: sticky;
   text-transform: none;
@@ -106,7 +106,7 @@
 
 .ui-table .is-key {
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 /* Empty state row. */

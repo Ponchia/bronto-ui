@@ -16,18 +16,18 @@ beside the page they serve.
   bundle, opt-in skins, data-viz, analytical, app-tier, and report leaves, then
   uses [`index.css`](./index.css) for demo-only layout.
 - [`index.js`](./index.js) wires demo-only behavior: theme controls, skin and
-  surface persistence, glyph galleries, command/legend/crosshair host echoes,
+  surface persistence, glyph galleries, command/legend host echoes,
   and the behavior specimens.
-- [`service.html`](./service.html) is the service-shell fixture for app rail,
+- [`service.html`](./service.html) is the service-shell fixture for a navigation rail,
   topbar, filters, metrics, tables, and lifecycle state.
 - [`report.html`](./report.html), [`report-standalone.html`](./report-standalone.html),
   and [`version-history-report.html`](./version-history-report.html) are static
   report fixtures. `report-standalone.html` is the no-build, no-JS report pattern
   covered by a dedicated Playwright spec.
+- [`document.html`](./document.html) is a report in plain HTML: no classes, one
+  stylesheet (`css/document.css`).
 - Feature specimen pages cover the opt-in leaves and helpers:
-  `annotations`, `figure`, `legends`, `marks`, `connectors`, `spotlight`,
-  `crosshair`, `selection`, `sources`, `interval`, `clamp`, `highlights`,
-  `diff`, `code`, `spark`, `sidenote`, `textref`, `bullet`, `term`, `toc`,
+  `annotations`, `figure`, `legends`, `sources`, `diff`, `code`, `term`,
   `tree`, `state`, `generated`, `workbench`, `command`, and `dots`.
 - [`theme-playground.html`](./theme-playground.html) is the contrast and
   colorway instrument linked from theming docs.

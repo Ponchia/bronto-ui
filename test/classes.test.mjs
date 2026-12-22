@@ -280,30 +280,6 @@ test('the recipes added this cycle emit only registry classes', () => {
     'ui-legend__swatch ui-legend__swatch--8 ui-legend__swatch--circle',
   );
   assert.equal(ui.legendSwatch({ series: 99, shape: 'bogus' }), 'ui-legend__swatch');
-  assert.equal(ui.mark(), 'ui-mark');
-  assert.equal(
-    ui.mark({ style: 'underline', tone: 'accent', motion: 'draw' }),
-    'ui-mark ui-mark--underline ui-mark--accent ui-mark--draw',
-  );
-  assert.equal(ui.mark({ style: 'box', tone: 'danger' }), 'ui-mark ui-mark--box ui-mark--danger');
-  assert.equal(ui.mark({ style: 'bogus', tone: 'bogus' }), 'ui-mark');
-  assert.equal(ui.bracketNote(), 'ui-bracket-note');
-  assert.equal(ui.bracketNote({ tone: 'warning' }), 'ui-bracket-note ui-bracket-note--warning');
-  assert.equal(ui.bracketNote({ tone: 'bogus' }), 'ui-bracket-note');
-  assert.equal(ui.connector(), 'ui-connector');
-  assert.equal(
-    ui.connector({ tone: 'accent', dashed: true, motion: 'draw' }),
-    'ui-connector ui-connector--accent ui-connector--dashed ui-connector--draw',
-  );
-  assert.equal(ui.connector({ tone: 'bogus' }), 'ui-connector');
-  assert.equal(ui.spotlight(), 'ui-spotlight');
-  assert.equal(ui.spotlight({ ring: true }), 'ui-spotlight ui-spotlight--ring');
-  assert.equal(ui.crosshair(), 'ui-crosshair');
-  assert.equal(ui.crosshair({ muted: true }), 'ui-crosshair ui-crosshair--muted');
-  assert.equal(ui.sel(), 'ui-sel');
-  assert.equal(ui.sel({ state: 'on' }), 'ui-sel ui-sel--on');
-  assert.equal(ui.sel({ state: 'maybe' }), 'ui-sel ui-sel--maybe');
-  assert.equal(ui.sel({ state: 'bogus' }), 'ui-sel');
 });
 
 test('sources/citation/provenance recipes', () => {

@@ -27,22 +27,18 @@ A squash merge into `dev` keeps the default message. It lists each squashed
 commit with its `Entire-Checkpoint` trailer, which links the merged commit to
 its sessions.
 
-### Land a change through a Trail
+### Land a change
 
-Start the agent session inside a worktree of `dev`, then:
+Start the agent session inside a worktree of `dev`, so Entire links the session
+to its commits, then open an ordinary pull request:
 
 ```sh
 git push -u origin HEAD:<branch>
-entire trail create --base dev --title "<change>" --branch <branch>
-entire trail ci-pr                # opens the pull request into dev; CI runs there
-gh pr edit <number> --title "<change>"
-entire trail merge --dry-run      # lists any gate that still blocks
-entire trail merge
+gh pr create --base dev --title "<change>"
+gh pr merge <number> --squash
 ```
 
-The squash commit takes the pull request title, and `ci-pr` starts with the
-branch name, so set the title before merging. External contributors open an
-ordinary pull request against `dev`.
+The squash commit takes the pull request title.
 
 ### Move a release to main
 
@@ -92,7 +88,7 @@ is not a substitute for this live check.
 2. Run `npm run check` and `npm run test:e2e:nonpixel` locally. `npm run check`
    already includes the node:test unit and contract suite. Run
    `npm run test:e2e` in the pinned Playwright container when visual baselines
-   changed, or run `npm run test:e2e:visual:container` with Docker running for a
+   changed, or run `npm run test:e2e:visual:container` with Docker or Podman for a
    local dry-run of the Chromium screenshot gate.
 3. Run `npm run size:report` and call out any intentional payload increase in
    the changelog.

@@ -9,7 +9,7 @@ rendering of every class is the kitchen-sink demo:
 **<https://ponchia.github.io/bronto-ui/>**. Theming knobs and the token
 contract: [docs/theming.md](theming.md).
 
-- 705 classes across 190 component groups
+- 608 classes across 167 component groups
 - Import the typed registry: `import { cls, ui, cx } from '@ponchia/ui/classes'`
 - Validate markup as data (no JS/TS): `@ponchia/ui/classes.json` — the same
   vocabulary as language-neutral JSON (`groups`, `classes`, `states`,
@@ -116,23 +116,11 @@ each one matches a real selector in the stylesheet.
 | `cls.annotationTimeline` | `ui-annotation--timeline` | modifier |
 | `cls.annotationWarning` | `ui-annotation--warning` | modifier |
 
-### `.ui-app-content`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appContent` | `ui-app-content` | base |
-
 ### `.ui-app-empty-state`
 
 | Registry key | Class | Kind |
 | --- | --- | --- |
 | `cls.appEmptyState` | `ui-app-empty-state` | base |
-
-### `.ui-app-main`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appMain` | `ui-app-main` | base |
 
 ### `.ui-app-metric`
 
@@ -148,51 +136,6 @@ each one matches a real selector in the stylesheet.
 | Registry key | Class | Kind |
 | --- | --- | --- |
 | `cls.appMetrics` | `ui-app-metrics` | base |
-
-### `.ui-app-nav`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appNav` | `ui-app-nav` | base |
-| `cls.appNavSection` | `ui-app-nav__section` | part |
-
-### `.ui-app-panel`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appPanel` | `ui-app-panel` | base |
-| `cls.appPanelHead` | `ui-app-panel__head` | part |
-| `cls.appPanelTitle` | `ui-app-panel__title` | part |
-
-### `.ui-app-rail`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appRail` | `ui-app-rail` | base |
-| `cls.appRailAccount` | `ui-app-rail__account` | part |
-| `cls.appRailBrand` | `ui-app-rail__brand` | part |
-| `cls.appRailFoot` | `ui-app-rail__foot` | part |
-
-### `.ui-app-shell`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appShell` | `ui-app-shell` | base |
-| `cls.appShellFull` | `ui-app-shell--full` | modifier |
-
-### `.ui-app-toolbar`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appToolbar` | `ui-app-toolbar` | base |
-| `cls.appToolbarGroup` | `ui-app-toolbar__group` | part |
-
-### `.ui-app-topbar`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.appTopbar` | `ui-app-topbar` | base |
-| `cls.appTopbarTitle` | `ui-app-topbar__title` | part |
 
 ### `.ui-avatar`
 
@@ -229,18 +172,6 @@ each one matches a real selector in the stylesheet.
 | `cls.bodyStateError` | `ui-body-state--error` | modifier |
 | `cls.bodyStateStale` | `ui-body-state--stale` | modifier |
 
-### `.ui-bracket-note`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.bracketNote` | `ui-bracket-note` | base |
-| `cls.bracketNoteLabel` | `ui-bracket-note__label` | part |
-| `cls.bracketNoteAccent` | `ui-bracket-note--accent` | modifier |
-| `cls.bracketNoteDanger` | `ui-bracket-note--danger` | modifier |
-| `cls.bracketNoteInfo` | `ui-bracket-note--info` | modifier |
-| `cls.bracketNoteSuccess` | `ui-bracket-note--success` | modifier |
-| `cls.bracketNoteWarning` | `ui-bracket-note--warning` | modifier |
-
 ### `.ui-breadcrumb`
 
 | Registry key | Class | Kind |
@@ -259,18 +190,6 @@ each one matches a real selector in the stylesheet.
 | Registry key | Class | Kind |
 | --- | --- | --- |
 | `cls.breakBefore` | `ui-break-before` | base |
-
-### `.ui-bullet`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.bullet` | `ui-bullet` | base |
-| `cls.bulletLabel` | `ui-bullet__label` | part |
-| `cls.bulletMeasure` | `ui-bullet__measure` | part |
-| `cls.bulletMeasureAccent` | `ui-bullet__measure--accent` | modifier |
-| `cls.bulletMeasureNeg` | `ui-bullet__measure--neg` | modifier |
-| `cls.bulletMeasurePos` | `ui-bullet__measure--pos` | modifier |
-| `cls.bulletTarget` | `ui-bullet__target` | part |
 
 ### `.ui-button`
 
@@ -360,17 +279,6 @@ each one matches a real selector in the stylesheet.
 | `cls.claimUnknown` | `ui-claim--unknown` | modifier |
 | `cls.claimUnsupported` | `ui-claim--unsupported` | modifier |
 
-### `.ui-clamp`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.clamp` | `ui-clamp` | base |
-| `cls.clampBody` | `ui-clamp__body` | part |
-| `cls.clampControl` | `ui-clamp__control` | part |
-| `cls.clampLess` | `ui-clamp__less` | part |
-| `cls.clampMore` | `ui-clamp__more` | part |
-| `cls.clampToggle` | `ui-clamp__toggle` | part |
-
 ### `.ui-cluster`
 
 | Registry key | Class | Kind |
@@ -429,22 +337,6 @@ each one matches a real selector in the stylesheet.
 | `cls.compareHead` | `ui-compare__head` | part |
 | `cls.compare2up` | `ui-compare--2up` | modifier |
 
-### `.ui-connector`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.connector` | `ui-connector` | base |
-| `cls.connectorEnd` | `ui-connector__end` | part |
-| `cls.connectorPath` | `ui-connector__path` | part |
-| `cls.connectorAccent` | `ui-connector--accent` | modifier |
-| `cls.connectorDanger` | `ui-connector--danger` | modifier |
-| `cls.connectorDashed` | `ui-connector--dashed` | modifier |
-| `cls.connectorDraw` | `ui-connector--draw` | modifier |
-| `cls.connectorInfo` | `ui-connector--info` | modifier |
-| `cls.connectorMuted` | `ui-connector--muted` | modifier |
-| `cls.connectorSuccess` | `ui-connector--success` | modifier |
-| `cls.connectorWarning` | `ui-connector--warning` | modifier |
-
 ### `.ui-container`
 
 | Registry key | Class | Kind |
@@ -458,17 +350,6 @@ each one matches a real selector in the stylesheet.
 | Registry key | Class | Kind |
 | --- | --- | --- |
 | `cls.cq` | `ui-cq` | base |
-
-### `.ui-crosshair`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.crosshair` | `ui-crosshair` | base |
-| `cls.crosshairBadge` | `ui-crosshair__badge` | part |
-| `cls.crosshairLine` | `ui-crosshair__line` | part |
-| `cls.crosshairLineX` | `ui-crosshair__line--x` | modifier |
-| `cls.crosshairLineY` | `ui-crosshair__line--y` | modifier |
-| `cls.crosshairMuted` | `ui-crosshair--muted` | modifier |
 
 ### `.ui-def`
 
@@ -715,12 +596,6 @@ each one matches a real selector in the stylesheet.
 | --- | --- | --- |
 | `cls.halftone` | `ui-halftone` | base |
 
-### `.ui-highlights`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.highlights` | `ui-highlights` | base |
-
 ### `.ui-hint`
 
 | Registry key | Class | Kind |
@@ -762,17 +637,6 @@ each one matches a real selector in the stylesheet.
 | `cls.inspector` | `ui-inspector` | base |
 | `cls.inspectorBody` | `ui-inspector__body` | part |
 | `cls.inspectorHead` | `ui-inspector__head` | part |
-
-### `.ui-interval`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.interval` | `ui-interval` | base |
-| `cls.intervalBounds` | `ui-interval__bounds` | part |
-| `cls.intervalLabel` | `ui-interval__label` | part |
-| `cls.intervalPoint` | `ui-interval__point` | part |
-| `cls.intervalRange` | `ui-interval__range` | part |
-| `cls.intervalTrack` | `ui-interval__track` | part |
 
 ### `.ui-job`
 
@@ -872,28 +736,6 @@ each one matches a real selector in the stylesheet.
 | `cls.link` | `ui-link` | base |
 | `cls.linkArrow` | `ui-link--arrow` | modifier |
 | `cls.linkCta` | `ui-link--cta` | modifier |
-
-### `.ui-marginnote`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.marginnote` | `ui-marginnote` | base |
-
-### `.ui-mark`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.mark` | `ui-mark` | base |
-| `cls.markAccent` | `ui-mark--accent` | modifier |
-| `cls.markBox` | `ui-mark--box` | modifier |
-| `cls.markDanger` | `ui-mark--danger` | modifier |
-| `cls.markDraw` | `ui-mark--draw` | modifier |
-| `cls.markInfo` | `ui-mark--info` | modifier |
-| `cls.markMuted` | `ui-mark--muted` | modifier |
-| `cls.markStrike` | `ui-mark--strike` | modifier |
-| `cls.markSuccess` | `ui-mark--success` | modifier |
-| `cls.markUnderline` | `ui-mark--underline` | modifier |
-| `cls.markWarning` | `ui-mark--warning` | modifier |
 
 ### `.ui-matrix`
 
@@ -1210,15 +1052,6 @@ each one matches a real selector in the stylesheet.
 | `cls.segmentedButtons` | `ui-segmented-buttons` | base |
 | `cls.segmentedButtonsButton` | `ui-segmented-buttons__button` | part |
 
-### `.ui-sel`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.sel` | `ui-sel` | base |
-| `cls.selMaybe` | `ui-sel--maybe` | modifier |
-| `cls.selOff` | `ui-sel--off` | modifier |
-| `cls.selOn` | `ui-sel--on` | modifier |
-
 ### `.ui-select`
 
 | Registry key | Class | Kind |
@@ -1275,13 +1108,6 @@ each one matches a real selector in the stylesheet.
 | Registry key | Class | Kind |
 | --- | --- | --- |
 | `cls.sidebar` | `ui-sidebar` | base |
-
-### `.ui-sidenote`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.sidenote` | `ui-sidenote` | base |
-| `cls.sidenoteRef` | `ui-sidenote__ref` | part |
 
 ### `.ui-sitefooter`
 
@@ -1342,17 +1168,6 @@ each one matches a real selector in the stylesheet.
 | `cls.sourceList` | `ui-source-list` | base |
 | `cls.sourceListItem` | `ui-source-list__item` | part |
 
-### `.ui-spark`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.spark` | `ui-spark` | base |
-| `cls.sparkBar` | `ui-spark__bar` | part |
-| `cls.sparkBarAccent` | `ui-spark__bar--accent` | modifier |
-| `cls.sparkBarNeg` | `ui-spark__bar--neg` | modifier |
-| `cls.sparkBarPos` | `ui-spark__bar--pos` | modifier |
-| `cls.sparkDots` | `ui-spark--dots` | modifier |
-
 ### `.ui-spinner`
 
 | Registry key | Class | Kind |
@@ -1368,14 +1183,6 @@ each one matches a real selector in the stylesheet.
 | `cls.splitterPane` | `ui-splitter__pane` | part |
 | `cls.splitterHorizontal` | `ui-splitter--horizontal` | modifier |
 | `cls.splitterVertical` | `ui-splitter--vertical` | modifier |
-
-### `.ui-spotlight`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.spotlight` | `ui-spotlight` | base |
-| `cls.spotlightHole` | `ui-spotlight__hole` | part |
-| `cls.spotlightRing` | `ui-spotlight--ring` | modifier |
 
 ### `.ui-src`
 
@@ -1537,12 +1344,6 @@ each one matches a real selector in the stylesheet.
 | --- | --- | --- |
 | `cls.textarea` | `ui-textarea` | base |
 
-### `.ui-textref`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.textref` | `ui-textref` | base |
-
 ### `.ui-themetoggle`
 
 | Registry key | Class | Kind |
@@ -1590,15 +1391,6 @@ each one matches a real selector in the stylesheet.
 | `cls.toastStack` | `ui-toast-stack` | base |
 | `cls.toastStackAssertive` | `ui-toast-stack--assertive` | modifier |
 
-### `.ui-toc`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.toc` | `ui-toc` | base |
-| `cls.tocLink` | `ui-toc__link` | part |
-| `cls.tocList` | `ui-toc__list` | part |
-| `cls.tocTitle` | `ui-toc__title` | part |
-
 ### `.ui-tool-call`
 
 | Registry key | Class | Kind |
@@ -1639,16 +1431,6 @@ each one matches a real selector in the stylesheet.
 | `cls.tooltip` | `ui-tooltip` | base |
 | `cls.tooltipBubble` | `ui-tooltip__bubble` | part |
 
-### `.ui-tour-note`
-
-| Registry key | Class | Kind |
-| --- | --- | --- |
-| `cls.tourNote` | `ui-tour-note` | base |
-| `cls.tourNoteActions` | `ui-tour-note__actions` | part |
-| `cls.tourNoteBody` | `ui-tour-note__body` | part |
-| `cls.tourNoteStep` | `ui-tour-note__step` | part |
-| `cls.tourNoteTitle` | `ui-tour-note__title` | part |
-
 ### `.ui-tree`
 
 | Registry key | Class | Kind |
@@ -1658,6 +1440,12 @@ each one matches a real selector in the stylesheet.
 | `cls.treeLabel` | `ui-tree__label` | part |
 | `cls.treeLeaf` | `ui-tree__leaf` | part |
 | `cls.treeSummary` | `ui-tree__summary` | part |
+
+### `.ui-truncate`
+
+| Registry key | Class | Kind |
+| --- | --- | --- |
+| `cls.truncate` | `ui-truncate` | base |
 
 ### `.ui-visually-hidden`
 
@@ -1726,8 +1514,8 @@ works in any framework without a binding layer:
   `initDialog()` for open/close triggers and focus return. Call
   `showModal()` to open the top layer; a CSS class is not an open state.
 - **Current page** — mark the active link with `aria-current="page"`; it is
-  the programmatic cue the navs honour (`ui-sitenav`, `ui-app-nav`). The
-  `.is-active` class is the visual-only equivalent on `ui-app-nav`/`ui-tab`;
+  the programmatic cue `ui-sitenav` honours. The
+  `.is-active` class is the visual-only equivalent on `ui-tab`;
   prefer `aria-current` so assistive tech announces the current page.
 - **Form validation wiring** — `initFormValidation` (`@ponchia/ui/behaviors`)
   reads these attributes; they ARE the contract, not styling. Markup that omits
@@ -1748,10 +1536,9 @@ works in any framework without a binding layer:
   forced-colors, so it ALWAYS needs an adjacent text/aria label — never ship a
   bare coloured dot as the sole signal.
 - **Opt-in component CSS** — a few classes are not in the core bundle and need
-  their leaf imported, or they render unstyled: `ui-property`/`ui-readout` →
-  `@ponchia/ui/css/workbench.css`; `ui-mark`/`ui-bracket-note` →
-  `@ponchia/ui/css/marks.css`; the analytical leaves (`ui-annotation`,
-  `ui-crosshair`, `ui-spotlight`, …) → their matching leaf.
+  their leaf imported, or they render unstyled: `ui-property` →
+  `@ponchia/ui/css/workbench.css`; `ui-figure`, `ui-annotation`,
+  `ui-legend`, … → their matching leaf.
 - **Loaders need their children** — `ui-dotspinner` requires exactly eight
   `<i>` children, `ui-dotloader` three `<span>`, and a static `ui-dotbar`
   lights a segment with `<i class="is-on">`. A childless
@@ -1788,7 +1575,7 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--space-0-75` | `0.1875rem` |
 | `--space-1-5` | `0.375rem` |
 | `--space-2-5` | `0.625rem` |
-| `--tap-target` | `max(44px, 2.9rem)` |
+| `--tap-target` | `max(44px, 2.75rem)` |
 | `--tap-target-min` | `max(24px, 1.6rem)` |
 | `--safe-area-top` | `env(safe-area-inset-top, 0px)` |
 | `--safe-area-right` | `env(safe-area-inset-right, 0px)` |
@@ -1806,6 +1593,14 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--text-base` | `1rem` |
 | `--text-lg` | `1.125rem` |
 | `--text-xl` | `1.5rem` |
+| `--leading-tight` | `1.2` |
+| `--leading-snug` | `1.4` |
+| `--leading-normal` | `1.5` |
+| `--leading-relaxed` | `1.6` |
+| `--weight-regular` | `400` |
+| `--weight-strong` | `600` |
+| `--weight-heading` | `650` |
+| `--weight-bold` | `700` |
 | `--tracking-wide` | `0.14em` |
 | `--tracking-wider` | `0.22em` |
 | `--ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` |
@@ -1834,10 +1629,10 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--hairline` | `1px` |
 | `--focus-ring-width` | `2px` |
 | `--focus-ring-offset` | `2px` |
-| `--accent-1` | `color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))` |
-| `--accent-2` | `color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))` |
-| `--accent-3` | `color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))` |
-| `--accent-4` | `color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))` |
+| `--accent-1` | `color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))` |
+| `--accent-2` | `color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))` |
+| `--accent-3` | `color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))` |
+| `--accent-4` | `color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))` |
 | `--accent-5` | `var(--accent)` |
 | `--accent-6` | `var(--accent-strong)` |
 | `--surface-1` | `var(--bg)` |
@@ -1883,7 +1678,7 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--text` | `#0a0a0a` |
 | `--text-soft` | `#353533` |
 | `--text-dim` | `#686863` |
-| `--accent` | `#d71921` |
+| `--accent` | `#22272c` |
 | `--accent-ramp-end` | `#ffffff` |
 | `--accent-strong` | `color-mix(in srgb, var(--accent) 83%, #000)` |
 | `--accent-text` | `var(--accent-strong)` |
@@ -1921,7 +1716,7 @@ Exact mirror of the `:root` blocks in `css/tokens.css`
 | `--text` | `#e6e6e6` |
 | `--text-soft` | `#c8c8c8` |
 | `--text-dim` | `#a0a0a0` |
-| `--accent` | `#ff3b41` |
+| `--accent` | `#e5e8ec` |
 | `--accent-ramp-end` | `#000000` |
 | `--accent-strong` | `color-mix(in srgb, var(--accent) 80%, #fff)` |
 | `--accent-text` | `var(--accent-strong)` |

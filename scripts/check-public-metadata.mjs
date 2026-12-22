@@ -76,7 +76,6 @@ const requiredSubpathMentions = [
   '@ponchia/ui/tailwind',
   '@ponchia/ui/tailwind.css',
   '@ponchia/ui/vscode.css-custom-data.json',
-  'tokens/figma.variables.json',
   'schemas/report-claims.v1.schema.json',
   '@ponchia/ui/mermaid',
   '@ponchia/ui/mermaid.json',
@@ -125,13 +124,6 @@ if (ledgerStart === -1 || ledgerEnd === -1) {
       errors.push(`docs/stability.md 1.0 readiness ledger cites unknown npm script ${match[1]}`);
     }
   }
-}
-
-if (!pkg.files?.includes('docs/frontier-primitives.md')) {
-  errors.push('package.json files must ship docs/frontier-primitives.md');
-}
-if (pkg.exports?.['./docs/frontier-primitives.md'] !== './docs/frontier-primitives.md') {
-  errors.push('package.json exports must expose ./docs/frontier-primitives.md');
 }
 
 const contributing = read('CONTRIBUTING.md');

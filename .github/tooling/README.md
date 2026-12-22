@@ -23,6 +23,12 @@ grounded GHSA IDs as reviewed direct replacements. The runtime verifies each
 exception, requires graph-wide pinned overrides, retains unchanged source-file
 hashes and refuses any other dependency-manifest drift. This is a deliberate
 compatibility substitution, not a claim that npm upstream shipped those changes.
+`init-package-json` is not installed at all. It pulls in `promzard`, whose
+every release is affected by GHSA-fc4x-77cm-c82f, and only `npm init` loads it.
+The publisher accepts just `--version`, `pack` and `publish`. `source.json`
+records this under `reviewedDirectRemovals`. The audit then requires that the
+package is absent from the whole installed graph and that `lib/commands/init.js`
+is the only source file naming it. Restore it when a fixed `promzard` ships.
 `scripts/source-publisher.mjs` verifies the installed graph, includes
 the unchanged CLI in the audit inventory, writes the raw npm audit output and
 applies the shared fail-closed `scripts/lib/publisher-audit.mjs` validator

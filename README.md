@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@ponchia/ui?logo=npm)](https://www.npmjs.com/package/@ponchia/ui)
 [![npm provenance](https://img.shields.io/badge/npm-provenance-blue?logo=npm)](https://www.npmjs.com/package/@ponchia/ui#provenance)
 [![runtime deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](https://github.com/Ponchia/bronto-ui/blob/main/package.json)
-[![default CSS](https://img.shields.io/badge/default%20CSS-~96kB%20%2F%20~17kB%20gzip-informational)](https://github.com/Ponchia/bronto-ui/blob/main/scripts/check-dist.mjs)
+[![default CSS](https://img.shields.io/badge/default%20CSS-~93kB%20%2F%20~17kB%20gzip-informational)](https://github.com/Ponchia/bronto-ui/blob/main/scripts/check-dist.mjs)
 [![CI](https://github.com/Ponchia/bronto-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/Ponchia/bronto-ui/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Ponchia/bronto-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/Ponchia/bronto-ui)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Ponchia/bronto-ui/blob/main/LICENSE)
@@ -58,13 +58,13 @@ Import it from your application stylesheet through a CSS-aware bundler:
 Or use a stylesheet URL in plain HTML, with no installation or build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.19.7/dist/bronto.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.20.0/dist/bronto.css" />
 ```
 
 Both routes load the default stylesheet for the **version selected**.
 The CDN URL deliberately pins a published release; this repository can contain
 unreleased changes between npm publications. The source-built `dist/bronto.css` currently measures
-(~96 kB raw / ~17 kB gzip), as the badge states. It may differ from the
+(~93 kB raw / ~17 kB gzip), as the badge states. It may differ from the
 CDN-pinned release. Fonts, optional stylesheets, JavaScript and the complete
 tarball are separate.
 
@@ -150,13 +150,14 @@ have explicit imports:
 | --- | --- | --- |
 | Application CSS | `@ponchia/ui` | Default flattened bundle, including the Doto font declarations |
 | Source CSS entrypoint | `@ponchia/ui/css` | The same core through a bundler-resolved import fan-out; use instead of the default bundle |
+| Plain HTML pages | `@ponchia/ui/css/document.css` | One file, used instead of the default bundle, that makes a report or note written in ordinary HTML look finished with no classes |
 | Reports | `@ponchia/ui/css/report-kit.css` | Report layout, findings, evidence, source references, analytical leaves, and print utilities |
-| Analytical figures | `@ponchia/ui/css/analytical.css` | Figure frames, annotations, legends, marks, connectors, spotlight, crosshair, selection, and highlights |
+| Analytical figures | `@ponchia/ui/css/analytical.css` | Figure frames, annotations, and legends |
 | Tool panels | `@ponchia/ui/css/workbench.css`, `@ponchia/ui/css/command.css` | Inspectors, property rows, splitters, selection bars, and command-palette styling |
 | Trust and state | `@ponchia/ui/css/sources.css`, `@ponchia/ui/css/generated.css`, `@ponchia/ui/css/state.css` | Citations, provenance, generated-content labels, lifecycle states, and job progress |
 | Data visualization | `@ponchia/ui/css/dataviz.css`, `@ponchia/ui/charts` | Categorical colors, chart palettes, ramps, and pattern fills |
 | JavaScript helpers | `@ponchia/ui/classes`, `@ponchia/ui/tokens`, `@ponchia/ui/behaviors` | Typed class strings, token data, and optional interaction wiring |
-| Geometry and rendering | `@ponchia/ui/connectors`, `@ponchia/ui/renderer` | DOM leader lines and live theme values; the deprecated `@ponchia/ui/annotations` geometry moves to [`@ponchia/annotations`](https://github.com/Ponchia/bronto-annotations) |
+| Geometry and rendering | `@ponchia/ui/connectors`, `@ponchia/ui/renderer` | Leader-line geometry and live theme values; the deprecated `@ponchia/ui/annotations` geometry moves to [`@ponchia/annotations`](https://github.com/Ponchia/bronto-annotations) |
 | Display glyphs | `@ponchia/ui/glyphs` | Dot-matrix glyphs, solid inline forms, and one-node CSS-mask icons |
 | Renderer themes | `@ponchia/ui/mermaid`, `@ponchia/ui/d2`, `@ponchia/ui/vega` | Resolved theme data for renderers installed by the consumer |
 
@@ -215,7 +216,7 @@ lifecycle. No React, Vue, Svelte, Solid, or Qwik adapter is required or shipped.
 | --- | --- | --- |
 | Vanilla / Vite / plain HTML | [Vanilla](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/vanilla.md) | [vanilla-vite](https://github.com/Ponchia/bronto-ui/tree/main/examples/vanilla-vite) |
 | Astro | [Astro](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/astro.md) | [astro](https://github.com/Ponchia/bronto-ui/tree/main/examples/astro) |
-| SvelteKit | [SvelteKit](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/sveltekit.md) | [sveltekit](https://github.com/Ponchia/bronto-ui/tree/main/examples/sveltekit) |
+| SvelteKit | [SvelteKit](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/sveltekit.md) | Lifecycle recipe only |
 | React | [React lifecycle](https://github.com/Ponchia/bronto-ui/blob/main/docs/getting-started/react-solid.md) | [react-vite](https://github.com/Ponchia/bronto-ui/tree/main/examples/react-vite) |
 | Tailwind v4 | [Cascade-layer bridge](docs/interop/tailwind.md) | [tailwind-vite](https://github.com/Ponchia/bronto-ui/tree/main/examples/tailwind-vite) |
 | Static reports | [Report cookbook](docs/reporting.md) | [report-static](https://github.com/Ponchia/bronto-ui/tree/main/examples/report-static) |

@@ -23,6 +23,16 @@
   justify-content: space-between;
 }
 
+/* One line that gives up its end first. The minimum lets it shrink as a flex or
+   grid item, which would otherwise hold the width of its whole text. Give the
+   reader the full text elsewhere: a title, a tooltip or the opened object. */
+.ui-truncate {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .ui-grid {
   display: grid;
   gap: var(--grid-gap, var(--space-md));
@@ -340,7 +350,7 @@
   color: var(--accent-text);
   font-family: var(--sans);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   margin: 0;
   text-transform: none;
@@ -369,7 +379,13 @@
   font-family: var(--mono);
 }
 
-/* --- Buttons --- */
+/* --- Buttons ---
+
+   `--control-size` is the height a container gives every control inside it:
+   buttons, inputs, selects, search, tabs, segmented options, menu items, rows
+   and clickable chips read it. It is unset by default, so each control keeps
+   its own size; a value below a control's natural height trims its block
+   padding. On a coarse pointer `--tap-target` still wins over a smaller one. */
 
 .ui-button {
   align-items: center;
@@ -381,14 +397,14 @@
   display: inline-flex;
   font-family: var(--sans);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   gap: 0.45rem;
   justify-content: center;
   letter-spacing: 0;
   line-height: 1;
-  min-block-size: 2.4rem;
-  min-inline-size: 2.4rem;
-  padding: 0.66rem 1rem;
+  min-block-size: var(--control-size, 2.4rem);
+  min-inline-size: var(--control-size, 2.4rem);
+  padding: min(0.66rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 1rem;
   text-transform: none;
 
   /* Ink and fill switch together: fading from white-on-dark to black-on-light
@@ -419,7 +435,7 @@
 
 .ui-button--icon {
   aspect-ratio: 1;
-  min-inline-size: 2.4rem;
+  min-inline-size: var(--control-size, 2.4rem);
   padding: 0;
 }
 
@@ -428,17 +444,17 @@
 .ui-button--sm {
   font-size: var(--text-xs);
   gap: 0.3rem;
-  min-block-size: 1.9rem;
-  min-inline-size: 1.9rem;
-  padding: 0.4rem 0.66rem;
+  min-block-size: var(--control-size, 1.9rem);
+  min-inline-size: var(--control-size, 1.9rem);
+  padding: min(0.4rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.66rem;
 }
 
 .ui-button--lg {
   font-size: var(--text-base);
   gap: 0.55rem;
-  min-block-size: 2.9rem;
-  min-inline-size: 2.9rem;
-  padding: 0.85rem 1.4rem;
+  min-block-size: var(--control-size, 2.9rem);
+  min-inline-size: var(--control-size, 2.9rem);
+  padding: min(0.85rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 1.4rem;
 }
 
 /* Dense — for bars whose HEIGHT is the constraint: a pane/node title bar, a
@@ -451,8 +467,8 @@
    smaller `--sm`. */
 .ui-button--dense {
   gap: 0.25rem;
-  min-block-size: var(--tap-target-min);
-  min-inline-size: var(--tap-target-min);
+  min-block-size: var(--control-size, var(--tap-target-min));
+  min-inline-size: var(--control-size, var(--tap-target-min));
   padding: 0.2rem 0.35rem;
 }
 
@@ -577,7 +593,7 @@
 .ui-link--cta {
   color: var(--accent-text);
   font-family: var(--sans);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -643,15 +659,20 @@
   padding: 0.15rem 0.4rem;
 }
 
+/* Only a chip that acts is a control. A static label keeps its own height. */
+.ui-chip:is(button, a, [role='button']) {
+  min-block-size: var(--control-size, 1.7rem);
+}
+
 .ui-chip--dense:is(button, a, [role='button']) {
-  min-block-size: var(--tap-target-min);
-  min-inline-size: var(--tap-target-min);
+  min-block-size: var(--control-size, var(--tap-target-min));
+  min-inline-size: var(--control-size, var(--tap-target-min));
 }
 
 @media (pointer: coarse) {
-  .ui-chip--dense:is(button, a, [role='button']) {
-    min-block-size: var(--tap-target);
-    min-inline-size: var(--tap-target);
+  .ui-chip:is(button, a, [role='button']) {
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
+    min-inline-size: max(var(--tap-target), var(--control-size, 0px));
   }
 }
 
@@ -666,7 +687,7 @@
   display: inline-flex;
   font-family: var(--sans);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   gap: 0.34rem;
   letter-spacing: 0;
   line-height: 1;
@@ -764,7 +785,7 @@
   color: var(--text-dim);
   font-family: var(--sans);
   font-size: var(--text-2xs);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0;
   line-height: 1;
   text-transform: none;
@@ -790,20 +811,25 @@
     transform: translateY(-2px);
   }
 
+  /* The ring carries the hover: on an ink accent the darker fill alone is not
+     visible. */
   .ui-button:hover {
     background: var(--accent-strong);
     border-color: var(--accent-strong);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 
   .ui-button--ghost:hover,
   .ui-button--subtle:hover {
     background: var(--panel-soft);
     border-color: var(--accent);
+    box-shadow: none;
     color: var(--text);
   }
 
   .ui-button--danger:hover {
     background: color-mix(in srgb, var(--danger) 84%, #000);
+    box-shadow: none;
   }
 
   .ui-link:hover {
@@ -828,20 +854,13 @@
 
 /* --- Touch: comfortable hit targets on coarse pointers.
 
-   The floor is `--tap-target`, not a bare rem. Under a 15px root the 2.9rem
-   this family used to carry resolved to 43.5px — half a pixel under the 44px
-   WCAG 2.5.5 / platform-HIG target, and under any host that shrinks the root
-   further it drifted further still. The token clamps in px against the rem so
-   the standard holds however the root is re-pointed. --- */
+   The floor is `--tap-target`, which clamps in px against the rem, so it
+   holds however a host re-points the root font size. --- */
 
 @media (pointer: coarse) {
   .ui-button {
-    min-block-size: var(--tap-target);
-    min-inline-size: var(--tap-target);
-  }
-
-  .ui-button--icon {
-    min-inline-size: var(--tap-target);
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
+    min-inline-size: max(var(--tap-target), var(--control-size, 0px));
   }
 }
 

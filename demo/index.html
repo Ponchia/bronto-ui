@@ -22,9 +22,8 @@
     <link rel="stylesheet" href="../dist/css/skins.css" />
     <!-- Opt-in Tier-4 data-viz palette (0.4.0). Separate entrypoint; never bundled. -->
     <link rel="stylesheet" href="../dist/css/dataviz.css" />
-    <!-- Opt-in analytical suite: the roll-up of figure, annotations, legend,
-         marks, connectors, spotlight, crosshair, selection and highlights. One entrypoint
-         so the differentiator tier below renders; never in the core bundle. -->
+    <!-- Opt-in analytical suite: the roll-up of figure, annotations and
+         legend. One entrypoint so the differentiator tier below renders; never in the core bundle. -->
     <link rel="stylesheet" href="../dist/css/analytical.css" />
     <!-- Opt-in app-tier leaves (0.5.0). Each a standalone entrypoint, never
          bundled into core or the analytical roll-up; loaded here so their
@@ -108,7 +107,7 @@
         <li><a href="#analytical">03 · Explain-themselves ★</a></li>
         <li><a href="#frontier">04 · On the frontier</a></li>
         <li><a href="./service.html">Service shell →</a></li>
-        <li><a href="../docs/#frontier-primitives.md">The thesis →</a></li>
+        <li><a href="../docs/#architecture.md">The thesis →</a></li>
       </ul>
 
       <div
@@ -1240,201 +1239,6 @@ initLegend(); // emits bronto:legend:toggle { series, active }</code></pre>
           </p>
         </article>
 
-        <article class="spec" id="spec-marks">
-          <div>
-            <h3 class="spec__name">Text marks &amp; evidence</h3>
-            <p class="spec__one">
-              The prose counterpart to annotations: sober, report-grade highlights, underlines,
-              boxes and passage brackets for running text. Monochrome by default; the accent is the
-              opt-in <code>--accent</code> tone.
-            </p>
-          </div>
-          <div class="spec__demo ui-prose">
-            <p style="margin: 0">
-              The migration <mark class="ui-mark ui-mark--accent">cut p95 latency by 38%</mark>, but
-              <mark class="ui-mark ui-mark--danger ui-mark--underline">error rate doubled</mark> in the
-              first hour, and the
-              <mark class="ui-mark ui-mark--muted ui-mark--strike">old retry path</mark> was removed.
-              A <mark class="ui-mark">plain neutral highlight</mark> stays monochrome, while
-              <mark class="ui-mark ui-mark--box ui-mark--info">a boxed note</mark> reads as an aside.
-            </p>
-            <blockquote class="ui-bracket-note ui-bracket-note--accent" style="margin-block-end: 0">
-              <span class="ui-bracket-note__label">Source</span>
-              Q3 incident review, §4 — sustained for 47 minutes before rollback.
-            </blockquote>
-          </div>
-          <details class="spec__code">
-            <summary>Markup &amp; recipe</summary>
-            <pre><code>&lt;mark class="ui-mark ui-mark--accent"&gt;cut p95 latency by 38%&lt;/mark&gt;
-&lt;blockquote class="ui-bracket-note ui-bracket-note--accent"&gt;…&lt;/blockquote&gt;
-
-ui.mark({ tone: 'accent', motion: 'draw' });
-ui.bracketNote({ tone: 'accent' });</code></pre>
-          </details>
-          <p class="spec__meta">
-            <span class="ui-badge ui-badge--muted">opt-in · CSS only</span>
-            <span class="spec__boundary">Visual emphasis only; state meaning lives in the words (WCAG 1.4.1).</span>
-            <a class="ui-link ui-link--arrow" href="./marks.html">Full specimen</a>
-            <a class="ui-link ui-link--arrow" href="../docs/#marks.md">Docs</a>
-          </p>
-        </article>
-
-        <article class="spec" id="spec-connectors">
-          <div>
-            <h3 class="spec__name">Connectors</h3>
-            <p class="spec__one">
-              Leader lines between DOM regions, drawn from measured <code>DOMRect</code>s — straight,
-              elbow or curve, with an arrow or dot end. Pure geometry; the behavior only tracks
-              layout.
-            </p>
-          </div>
-          <div class="spec__demo">
-            <div class="conn-stage">
-              <div id="node-a" class="conn-node ui-card"><p style="margin: 0">Source</p></div>
-              <div id="node-b" class="conn-node ui-card ui-card--accent"><p style="margin: 0">Target</p></div>
-              <div id="node-c" class="conn-node ui-card"><p style="margin: 0">Aside</p></div>
-              <svg
-                class="ui-connector ui-connector--accent"
-                data-bronto-connector
-                data-from="node-a"
-                data-to="node-b"
-                data-shape="curve"
-                data-end="arrow"
-                aria-hidden="true"
-              ></svg>
-              <svg
-                class="ui-connector ui-connector--muted ui-connector--dashed"
-                data-bronto-connector
-                data-from="node-a"
-                data-to="node-c"
-                data-shape="elbow"
-                data-end="dot"
-                aria-hidden="true"
-              ></svg>
-            </div>
-          </div>
-          <details class="spec__code">
-            <summary>Markup &amp; recipe</summary>
-            <pre><code>&lt;svg class="ui-connector ui-connector--accent" data-bronto-connector
-     data-from="node-a" data-to="node-b" data-shape="curve" data-end="arrow"&gt;&lt;/svg&gt;
-
-import { initConnectors } from '@ponchia/ui/behaviors';
-import { connectRects } from '@ponchia/ui/connectors'; // pure geometry</code></pre>
-          </details>
-          <p class="spec__meta">
-            <span class="ui-badge ui-badge--muted">opt-in</span>
-            <span class="spec__boundary">Owns geometry + layout tracking; the relationship's meaning is in DOM order.</span>
-            <a class="ui-link ui-link--arrow" href="./connectors.html">Full specimen</a>
-            <a class="ui-link ui-link--arrow" href="../docs/#connectors.md">Docs</a>
-          </p>
-        </article>
-
-        <article class="spec" id="spec-spotlight">
-          <div>
-            <h3 class="spec__name">Spotlight</h3>
-            <p class="spec__one">
-              The visual language of guided focus: a dimmed backdrop with a cut-out ring and a tour
-              note. Bronto owns the look and the cutout position, not the tour state machine. (It is
-              a full-viewport overlay — the live version opens in its own demo.)
-            </p>
-          </div>
-          <div class="spec__demo">
-            <div class="spot-mock" aria-hidden="true">
-              <div class="spot-mock__hole"><span class="ui-button ui-button--sm">Save</span></div>
-              <div class="ui-tour-note" style="position: static; max-inline-size: 18rem; margin-inline-start: auto">
-                <span class="ui-tour-note__step">Step 1 of 3</span>
-                <h4 class="ui-tour-note__title">Save your work</h4>
-                <p class="ui-tour-note__body">Changes autosave, but you can force a save here.</p>
-              </div>
-            </div>
-          </div>
-          <details class="spec__code">
-            <summary>Markup &amp; recipe</summary>
-            <pre><code>&lt;div class="ui-spotlight ui-spotlight--ring" data-bronto-spotlight data-target="save-button"&gt;
-  &lt;div class="ui-spotlight__hole"&gt;&lt;/div&gt;
-  &lt;div class="ui-tour-note"&gt;…&lt;/div&gt;
-&lt;/div&gt;
-
-import { initSpotlight } from '@ponchia/ui/behaviors';</code></pre>
-          </details>
-          <p class="spec__meta">
-            <span class="ui-badge ui-badge--muted">opt-in</span>
-            <span class="spec__boundary">Owns the cutout look + position; the host owns step order and persistence.</span>
-            <a class="ui-link ui-link--arrow" href="./spotlight.html">Live overlay demo</a>
-            <a class="ui-link ui-link--arrow" href="../docs/#spotlight.md">Docs</a>
-          </p>
-        </article>
-
-        <article class="spec" id="spec-crosshair">
-          <div>
-            <h3 class="spec__name">Crosshair &amp; readout</h3>
-            <p class="spec__one">
-              A pointer-tracking ruler with a pinned readout. Move the pointer over the plot — Bronto
-              reports the position as pixels and 0–1 fractions; it never maps pixels to data values.
-            </p>
-          </div>
-          <div class="spec__demo">
-            <figure class="xh-plot ui-dotgrid" data-bronto-crosshair style="margin: 0">
-              <div class="ui-crosshair" aria-hidden="true">
-                <div class="ui-crosshair__line ui-crosshair__line--x"></div>
-                <div class="ui-crosshair__line ui-crosshair__line--y"></div>
-                <div class="ui-readout" id="xh-readout">—</div>
-              </div>
-            </figure>
-            <p role="status" aria-live="off" id="xh-status" class="ui-mono" style="margin-block-end: 0">
-              Pointer: —
-            </p>
-          </div>
-          <details class="spec__code">
-            <summary>Markup &amp; recipe</summary>
-            <pre><code>&lt;figure data-bronto-crosshair&gt;
-  &lt;div class="ui-crosshair"&gt;&lt;div class="ui-crosshair__line ui-crosshair__line--x"&gt;&lt;/div&gt;…&lt;/div&gt;
-&lt;/figure&gt;
-
-initCrosshair(); // emits bronto:crosshair:move { x, y, fx, fy }</code></pre>
-          </details>
-          <p class="spec__meta">
-            <span class="ui-badge ui-badge--muted">opt-in</span>
-            <span class="spec__boundary">Reports position only; the host maps the fraction to a data value.</span>
-            <a class="ui-link ui-link--arrow" href="./crosshair.html">Full specimen</a>
-            <a class="ui-link ui-link--arrow" href="../docs/#crosshair.md">Docs</a>
-          </p>
-        </article>
-
-        <article class="spec" id="spec-selection">
-          <div>
-            <h3 class="spec__name">Selection states</h3>
-            <p class="spec__one">
-              A cross-cutting vocabulary for selected / candidate / excluded — the same classes on
-              bars, table rows, list items or map regions. The host decides what's selected; these
-              render the result.
-            </p>
-          </div>
-          <div class="spec__demo">
-            <div class="sel-row" role="img" aria-label="Bars: one selected, one candidate, three excluded">
-              <div class="sel-bar ui-sel ui-sel--off" style="block-size: 40%"></div>
-              <div class="sel-bar ui-sel ui-sel--on" style="block-size: 90%"></div>
-              <div class="sel-bar ui-sel ui-sel--maybe" style="block-size: 65%"></div>
-              <div class="sel-bar ui-sel ui-sel--off" style="block-size: 30%"></div>
-              <div class="sel-bar ui-sel ui-sel--off" style="block-size: 55%"></div>
-            </div>
-          </div>
-          <details class="spec__code">
-            <summary>Markup &amp; recipe</summary>
-            <pre><code>&lt;div class="ui-sel ui-sel--on"&gt;…&lt;/div&gt;     &lt;!-- selected --&gt;
-&lt;div class="ui-sel ui-sel--maybe"&gt;…&lt;/div&gt;  &lt;!-- live-brush candidate --&gt;
-&lt;div class="ui-sel ui-sel--off"&gt;…&lt;/div&gt;    &lt;!-- excluded --&gt;
-
-ui.sel({ state: 'on' });</code></pre>
-          </details>
-          <p class="spec__meta">
-            <span class="ui-badge ui-badge--muted">opt-in · CSS only</span>
-            <span class="spec__boundary">Renders selection emphasis; the host owns brush + hit-testing.</span>
-            <a class="ui-link ui-link--arrow" href="./selection.html">Full specimen</a>
-            <a class="ui-link ui-link--arrow" href="../docs/#selection.md">Docs</a>
-          </p>
-        </article>
-
         <article class="spec" id="spec-sources">
           <div>
             <h3 class="spec__name">Sources, citations &amp; provenance</h3>
@@ -1849,8 +1653,8 @@ const stop = initCommand(); // emits bronto:command:select { value, label }
           <p class="tier__blurb">
             These directions need a concrete consumer and a clear ownership boundary before they
             become public APIs. Start with existing compositions; the
-            <a href="../docs/#frontier-primitives.md">frontier-primitives guide</a> explains the
-            shipped surfaces and the evidence required for an addition.
+            <a href="../docs/#architecture.md">architecture page</a> explains the evidence required
+            for an addition.
           </p>
         </div>
         <div class="frontier">

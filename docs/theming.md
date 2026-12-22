@@ -52,7 +52,7 @@ theme-owned neutral ramp endpoint:
 | Token                 | Derivation (light / dark)                    | Role |
 | --------------------- | -------------------------------------------- | ---- |
 | `--accent-strong`     | `--accent` mixed 83% with black / 80% white  | darker/lighter accent for hover, emphasis |
-| `--accent-ramp-end`   | white / black                                | neutral endpoint for the low-chroma OKLCH ramp |
+| `--accent-ramp-end`   | white / black                                | neutral endpoint for the OKLab accent ramp |
 | `--accent-text`       | `var(--accent-strong)` (alias)               | **accent used as foreground text** — the on-surface, AA-safe one |
 | `--accent-soft`       | `--accent` at 10% / 14% over transparent     | tinted fills |
 | `--bg-accent`         | `--accent` at 6% / 8%                         | faint accent backgrounds |
@@ -193,16 +193,49 @@ on `.ui-button` unless every intermediate readable state is verified.
   standard** if you re-point `html { font-size }`. If you override them, keep
   the clamp — a bare rem is how a 44px floor quietly becomes 43.5px. Raise them
   for a glove-friendly or kiosk build; do not lower them.
+- **Control size** — set `--control-size` on a container and every control
+  inside it takes that height: `ui-button` (all sizes), `ui-input`, `ui-select`,
+  `ui-search`, `ui-tab`, both segmented controls, `ui-switch`, `ui-check`,
+  `ui-row`, `ui-menu__item`, and a `ui-chip` that is a button or a link. It is
+  unset by default, so each control keeps its own size.
+
+  ```css
+  .review-panel { --control-size: var(--tap-target); } /* always touch height */
+  .format-bar   { --control-size: 1.75rem; }           /* tight, for a mouse */
+  ```
+
+  A value below a control's natural height trims its block padding. On a coarse
+  pointer `--tap-target` still wins over a smaller value, so a tight bar grows
+  for a finger without a second rule. A `ui-textarea` ignores it. Menus and
+  dialogs inherit from where they sit in the document, so set it on the smallest
+  container that needs it. Your own control joins with
+  `min-block-size: var(--control-size, <default>)`. The value needs a unit:
+  write `0px`, never `0`.
 - **Safe areas** — `--safe-area-top / -right / -bottom / -left` default to
   `env(safe-area-inset-*, 0px)`, so they are 0 everywhere except a device with
   a display cutout or a gesture bar. Every viewport-anchored surface Bronto
-  ships reads them: the app rail and topbar, a sticky site header, the skip
+  ships reads them: a sticky site header, the skip
   link, both toast stacks, the drawer modal and the lightbox. Override them
   when your host supplies its own insets — an embedded webview, a kiosk frame,
   or a test runner that cannot emulate `env()`, which is the reason the values
   are indirected through custom properties rather than called at the point of
   use. Consumers positioning their own floating chrome should follow the same
   convention: `inset-block-end: max(<your offset>, var(--safe-area-bottom))`.
+- **Line height and weight** — pick a step by what the text is for:
+
+  | Token | Value | For |
+  | --- | --- | --- |
+  | `--leading-tight` | 1.2 | headings, titles, figures |
+  | `--leading-snug` | 1.4 | rows, captions and labels that may wrap |
+  | `--leading-normal` | 1.5 | interface text in sentences |
+  | `--leading-relaxed` | 1.6 | reading text and code blocks |
+  | `--weight-regular` | 400 | body, and undoing an inherited emphasis |
+  | `--weight-strong` | 600 | controls, keys, names in a list |
+  | `--weight-heading` | 650 | titles in the sans face |
+  | `--weight-bold` | 700 | emphasis, and labels too small for 600 |
+
+  A control on one line keeps a plain `line-height: 1`. Report prose and the
+  display face keep their own values.
 - **Type** — `--display` (dot-matrix face), `--mono`, `--sans`. Override
   to drop Doto or swap the body face; the token layer keeps working even
   if you self-host fonts (see the `fonts.css` note in the README). The
@@ -269,6 +302,30 @@ The scope is an attribute rather than an inherited value on purpose. A custom
 property that reads `--ui-zoom` resolves where it is declared, so a value set on
 `:root` could not follow a zoomed subtree.
 
+## Keep the red accent
+
+Before 0.20 the default accent was red. Set the old values in host CSS to keep
+it. The derived colours follow:
+
+```css
+:root {
+  --accent: #d71921;
+}
+
+:root[data-theme='dark'] {
+  --accent: #ff3b41;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: #ff3b41;
+  }
+}
+```
+
+`--danger` is almost the same red, so give a destructive action a clear label
+and its own place.
+
 ## Beyond accent: full re-skins
 
 The "Nothing" look is the **default skin, not the architecture**. It is
@@ -279,8 +336,8 @@ and the colour scale are *all* token-driven; the only hardcoded geometry
 is the deliberate `border-radius: 0` on a few sharp elements and `50%` on
 dots/avatars (correct to hardcode — they are circles, not skin).
 
-The framework derives its accent **per theme** (the shipped red is
-`#d71921` light / `#ff3b41` dark) precisely so each side stays
+The framework derives its accent **per theme** (the shipped ink is
+`#22272c` light / `#e5e8ec` dark) precisely so each side stays
 contrast-safe. A serious re-skin does the same — one override block,
 no fork:
 
@@ -335,7 +392,7 @@ coarser-grained handles.
   primitives, so light/dark still Just Works.
 - **Accent ramp — `--accent-1 … --accent-6`.** A stepped family
   (subtle → bold) derived from the single `--accent` knob via
-  `color-mix(in oklch, …)` against a per-theme white/black endpoint
+  `color-mix(in oklab, …)` against a per-theme white/black endpoint
   (`--accent-ramp-end`). Re-brands and theme-adapts automatically. Steps
   1–4 are subtle surfaces; steps 5–6 are the accent and strong accent.
   Exact hex outputs are visual tuning, but the token names and roles are
@@ -537,14 +594,6 @@ CSS-only expressions that cannot be represented portably, including shadows,
 and em-based letter-spacing remain in `@ponchia/ui/tokens.json` rather than
 becoming fake DTCG values. The root extension lists every deliberately omitted
 CSS variable.
-
-`@ponchia/ui/tokens/figma.variables.json` is the resolved local handoff for
-Figma Variables import/sync scripts. It is generated from `tokens/resolved.json`
-and keeps a `Bronto / Color` collection with `Light` and `Dark` modes plus a
-`Bronto / Scale` collection for spacing, radius, type, z-index and motion.
-Colour values are exported as Figma-style RGBA objects; non-colour values keep
-their original CSS value under `$extensions["com.ponchia.css"]` so importer
-scripts do not lose units.
 
 ## Reading tokens from JS
 

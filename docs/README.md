@@ -20,11 +20,12 @@ The original Markdown remains available for offline agents and direct reading.
 | --- | --- |
 | Build a first page | [First component](./getting-started/first-component.md), then [integration](./integration.md) for your framework |
 | Choose classes and patterns | [Usage](./usage.md), [compositions](./compositions.md), and the generated [reference](./reference.md) |
+| Style a page of plain HTML | [One stylesheet, no classes](./reporting.md#plain-html-one-stylesheet) |
 | Build a report, audit, or provenance view | [Reporting cookbook](./reporting.md), [sources](./sources.md), and [generated content](./generated.md) |
 | Change a theme | [Theming](./theming.md) and [contrast evidence](./contrast.md) |
 | Choose between Bronto projects | [Related projects](./integration.md#related-bronto-projects): UI, annotations, layout checks and visual models |
 | Upgrade a consumer | [Upgrade checklist](./getting-started/upgrade.md) and [stability contract](./stability.md) |
-| Understand project direction | [Frontier primitives](./frontier-primitives.md) and [architecture](./architecture.md) |
+| Understand project direction | [Architecture](./architecture.md) and the [roadmap](https://github.com/Ponchia/bronto-ui/blob/main/ROADMAP.md) |
 
 The core stylesheet is sufficient for ordinary styled markup. Persistence and
 interactive behaviors need explicit JavaScript initialization; report,
@@ -43,7 +44,6 @@ analytical, workbench, and command styles are separate opt-in imports.
 
 - [concepts.md](./concepts.md) — the canonical mental model: CSS-first surface, cascade layer, colour tiers, primitive ownership, token projections, and package shape.
 - [usage.md](./usage.md) — the decision guide: which primitive to reach for when.
-- [frontier-primitives.md](./frontier-primitives.md) — the design line for new analytical/communication primitives.
 - [reference.md](./reference.md) — the generated catalog of every `.ui-*` class and token. _(generated — do not hand-edit)_
 
 ## Theming & color
@@ -68,27 +68,15 @@ analytical, workbench, and command styles are separate opt-in imports.
 - [mermaid.md](./mermaid.md) — theme Mermaid diagrams from bronto tokens, and annotate the rendered SVG.
 - [d2.md](./d2.md) — theme D2 diagrams from bronto tokens (theme-override slots), and annotate the rendered SVG.
 - [vega.md](./vega.md) — theme Vega-Lite charts from bronto tokens (resolved `config`) — the recommended path when a report needs a chart, since bronto ships no chart component.
-- [marks.md](./marks.md) — text/evidence emphasis for running prose (`ui-mark`, `ui-bracket-note`).
 - [dots.md](./dots.md) — the dot-matrix surface family: backgrounds, loaders, readouts, and data-bound dot primitives.
 - [glyphs.md](./glyphs.md) — the display glyph API built on the dot-matrix primitive.
 - [sources.md](./sources.md) — the citations / provenance trust layer.
-- [interval.md](./interval.md) — host-normalised low/high uncertainty spans for estimates and evidence windows.
-- [clamp.md](./clamp.md) — bounded excerpts with optional CSS-only show-more / show-less reveal.
-- [highlights.md](./highlights.md) — CSS Custom Highlight API paint for evidence, search, and current ranges.
 - [diff.md](./diff.md) — line/row change-review grammar (`ui-diff`, add/remove/context rows).
 - [code.md](./code.md) — fenced-code evidence chrome (`ui-code`, line numbers + add/del/hl states; never parses).
-- [spark.md](./spark.md) — inline datawords / word-sized microcharts (`ui-spark`, host-normalised `--v`).
-- [sidenote.md](./sidenote.md) — Tufte margin notes (`ui-sidenote` numbered, `ui-marginnote` plain).
-- [textref.md](./textref.md) — deep-link a citation to the exact cited sentence (`ui-textref` + `::target-text` paint).
-- [bullet.md](./bullet.md) — Stephen-Few bullet graph: measure vs target vs grayscale bands (`ui-bullet`, host-normalised `--v`/`--t`).
 - [term.md](./term.md) — inline glossary term + definition popover and end-of-report `<dl>` (`ui-term`/`ui-def`/`ui-glossary`).
-- [toc.md](./toc.md) — sticky scrollspy table-of-contents rail (`ui-toc`, `aria-current` active section).
 - [tree.md](./tree.md) — hierarchy outline on nested `<details>` (`ui-tree` branches/leaves; disclosure group, not an ARIA tree).
-- [connectors.md](./connectors.md) — leader lines between DOM elements.
+- [connectors.md](./connectors.md) — pure SVG geometry for leader lines.
 - [renderer.md](./renderer.md) — the live theme resolved for canvas, WebGL and SVG renderers.
-- [spotlight.md](./spotlight.md) — guided-focus overlay.
-- [crosshair.md](./crosshair.md) — plot ruler + pinned readout.
-- [selection.md](./selection.md) — cross-cutting selection-emphasis vocabulary.
 
 ## Contract & governance
 
@@ -120,4 +108,5 @@ analytical, workbench, and command styles are separate opt-in imports.
 
 - [0.10 to 0.11](./migrations/0.10-to-0.11.md) — narrow-container layouts and consumer typography roles.
 - [0.11 to 0.12](./migrations/0.11-to-0.12.md) — the categorical palette, identity tokens and runtime renderer tokens.
-- [0.16 to 0.17](./migrations/0.16-to-0.17.md) — annotation ownership migration and deprecation before 0.18 removal.
+- [0.16 to 0.17](./migrations/0.16-to-0.17.md) — annotation ownership migration and deprecation.
+- [0.19 to 0.20](./migrations/0.19-to-0.20.md) — removal of 14 stylesheets no live project used.

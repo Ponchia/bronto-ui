@@ -319,6 +319,294 @@
           }
         ]
       }
+    },
+    {
+      "from": "0.19",
+      "to": "0.20",
+      "summary": "Fourteen stylesheets that no active project used are gone, with their classes, recipes and behaviours. Everything else keeps its name.",
+      "safe": [],
+      "manual": [
+        {
+          "old": "@ponchia/ui/css/app.css / .ui-app-shell* / .ui-app-rail* / .ui-app-topbar* / .ui-app-toolbar* / .ui-app-nav* / .ui-app-main* / .ui-app-content* / .ui-app-panel*",
+          "new": "host-owned markup and CSS",
+          "note": "Own the application frame in host CSS. Copy css/app.css from the 0.19 package, or write a grid from the tokens. ui-app-metric* and ui-app-empty-state stay."
+        },
+        {
+          "old": "@ponchia/ui/css/bullet.css / .ui-bullet*",
+          "new": "host-owned markup and CSS",
+          "note": "Draw the graph in the host, or use ui-meter for one value against a limit."
+        },
+        {
+          "old": "@ponchia/ui/css/clamp.css / .ui-clamp*",
+          "new": "host-owned markup and CSS",
+          "note": "Use a native <details>, or -webkit-line-clamp in host CSS."
+        },
+        {
+          "old": "@ponchia/ui/css/connectors.css / .ui-connector*",
+          "new": "host-owned markup and CSS",
+          "note": "Keep @ponchia/ui/connectors for the path and draw the SVG in the host."
+        },
+        {
+          "old": "@ponchia/ui/css/crosshair.css / .ui-crosshair*",
+          "new": "host-owned markup and CSS",
+          "note": "Own the pointer tracking and readout in the chart. ui-readout stays in the core bundle."
+        },
+        {
+          "old": "@ponchia/ui/css/highlights.css / .ui-highlights*",
+          "new": "host-owned markup and CSS",
+          "note": "Write the ::highlight() rules next to the code that registers the ranges."
+        },
+        {
+          "old": "@ponchia/ui/css/interval.css / .ui-interval*",
+          "new": "host-owned markup and CSS",
+          "note": "Draw the range in the host, or state it in text."
+        },
+        {
+          "old": "@ponchia/ui/css/marks.css / .ui-mark / .ui-bracket-note*",
+          "new": "host-owned markup and CSS",
+          "note": "Use a plain <mark> or <blockquote> inside ui-prose."
+        },
+        {
+          "old": "@ponchia/ui/css/selection.css / .ui-sel",
+          "new": "host-owned markup and CSS",
+          "note": "Use aria-selected with ui-row, or style the state in the host."
+        },
+        {
+          "old": "@ponchia/ui/css/sidenote.css / .ui-sidenote* / .ui-marginnote*",
+          "new": "host-owned markup and CSS",
+          "note": "Use an <aside> or a footnote."
+        },
+        {
+          "old": "@ponchia/ui/css/spark.css / .ui-spark*",
+          "new": "host-owned markup and CSS",
+          "note": "Render the chart in the host with the --chart-* palette."
+        },
+        {
+          "old": "@ponchia/ui/css/spotlight.css / .ui-spotlight* / .ui-tour-note*",
+          "new": "host-owned markup and CSS",
+          "note": "Use a popover next to the target."
+        },
+        {
+          "old": "@ponchia/ui/css/textref.css / .ui-textref*",
+          "new": "host-owned markup and CSS",
+          "note": "Use ui-citation. Text-fragment links work without a class."
+        },
+        {
+          "old": "@ponchia/ui/css/toc.css / .ui-toc*",
+          "new": "host-owned markup and CSS",
+          "note": "Use the in-flow ui-report__toc, or a <nav> in host CSS."
+        },
+        {
+          "old": "@ponchia/ui/tokens/figma.variables.json",
+          "new": "@ponchia/ui/tokens.dtcg.json",
+          "note": "Use the DTCG file for design tooling, or tokens/resolved.json for literal light and dark values."
+        }
+      ],
+      "codemod": "None. Each removal needs a decision about what replaces it. Run bronto-ui-check with --migration 0.20 to list the literal uses.",
+      "audit": {
+        "guide": "docs/migrations/0.19-to-0.20.md",
+        "scope": "Literal source review of import paths, class names, recipe members and class keys. Class names assembled at runtime and local stylesheet re-exports require separate inspection.",
+        "rules": [
+          {
+            "id": "removed-stylesheet",
+            "type": "specifier",
+            "values": [
+              "@ponchia/ui/css/app.css",
+              "@ponchia/ui/css/unlayered/app.css",
+              "@ponchia/ui/css/bullet.css",
+              "@ponchia/ui/css/unlayered/bullet.css",
+              "@ponchia/ui/css/clamp.css",
+              "@ponchia/ui/css/unlayered/clamp.css",
+              "@ponchia/ui/css/connectors.css",
+              "@ponchia/ui/css/unlayered/connectors.css",
+              "@ponchia/ui/css/crosshair.css",
+              "@ponchia/ui/css/unlayered/crosshair.css",
+              "@ponchia/ui/css/highlights.css",
+              "@ponchia/ui/css/unlayered/highlights.css",
+              "@ponchia/ui/css/interval.css",
+              "@ponchia/ui/css/unlayered/interval.css",
+              "@ponchia/ui/css/marks.css",
+              "@ponchia/ui/css/unlayered/marks.css",
+              "@ponchia/ui/css/selection.css",
+              "@ponchia/ui/css/unlayered/selection.css",
+              "@ponchia/ui/css/sidenote.css",
+              "@ponchia/ui/css/unlayered/sidenote.css",
+              "@ponchia/ui/css/spark.css",
+              "@ponchia/ui/css/unlayered/spark.css",
+              "@ponchia/ui/css/spotlight.css",
+              "@ponchia/ui/css/unlayered/spotlight.css",
+              "@ponchia/ui/css/textref.css",
+              "@ponchia/ui/css/unlayered/textref.css",
+              "@ponchia/ui/css/toc.css",
+              "@ponchia/ui/css/unlayered/toc.css"
+            ],
+            "message": "This stylesheet was removed in 0.20; the import no longer resolves."
+          },
+          {
+            "id": "removed-behavior",
+            "type": "specifier",
+            "values": [
+              "@ponchia/ui/behaviors/connectors",
+              "@ponchia/ui/behaviors/crosshair",
+              "@ponchia/ui/behaviors/spotlight"
+            ],
+            "message": "This behaviour was removed in 0.20; the import no longer resolves."
+          },
+          {
+            "id": "removed-class",
+            "type": "class-family",
+            "values": [
+              "ui-app-shell",
+              "ui-app-rail",
+              "ui-app-topbar",
+              "ui-app-toolbar",
+              "ui-app-nav",
+              "ui-app-main",
+              "ui-app-content",
+              "ui-app-panel",
+              "ui-bullet",
+              "ui-clamp",
+              "ui-connector",
+              "ui-crosshair",
+              "ui-highlights",
+              "ui-interval",
+              "ui-mark",
+              "ui-bracket-note",
+              "ui-sel",
+              "ui-sidenote",
+              "ui-marginnote",
+              "ui-spark",
+              "ui-spotlight",
+              "ui-tour-note",
+              "ui-textref",
+              "ui-toc"
+            ],
+            "message": "This class was removed in 0.20 and renders unstyled."
+          },
+          {
+            "id": "removed-recipe",
+            "type": "member",
+            "owner": "ui",
+            "values": [
+              "mark",
+              "bracketNote",
+              "connector",
+              "spotlight",
+              "crosshair",
+              "sel",
+              "sparkBar",
+              "bulletMeasure"
+            ],
+            "message": "This recipe was removed in 0.20; calling it throws."
+          },
+          {
+            "id": "removed-class-key",
+            "type": "member",
+            "owner": "cls",
+            "values": [
+              "mark",
+              "markAccent",
+              "markSuccess",
+              "markWarning",
+              "markDanger",
+              "markInfo",
+              "markMuted",
+              "markUnderline",
+              "markBox",
+              "markStrike",
+              "markDraw",
+              "bracketNote",
+              "bracketNoteLabel",
+              "bracketNoteAccent",
+              "bracketNoteSuccess",
+              "bracketNoteWarning",
+              "bracketNoteDanger",
+              "bracketNoteInfo",
+              "connector",
+              "connectorPath",
+              "connectorEnd",
+              "connectorDashed",
+              "connectorAccent",
+              "connectorMuted",
+              "connectorSuccess",
+              "connectorWarning",
+              "connectorDanger",
+              "connectorInfo",
+              "connectorDraw",
+              "spotlight",
+              "spotlightHole",
+              "spotlightRing",
+              "tourNote",
+              "tourNoteStep",
+              "tourNoteTitle",
+              "tourNoteBody",
+              "tourNoteActions",
+              "crosshair",
+              "crosshairMuted",
+              "crosshairLine",
+              "crosshairLineX",
+              "crosshairLineY",
+              "crosshairBadge",
+              "sel",
+              "selOn",
+              "selOff",
+              "selMaybe",
+              "interval",
+              "intervalTrack",
+              "intervalRange",
+              "intervalPoint",
+              "intervalLabel",
+              "intervalBounds",
+              "clamp",
+              "clampBody",
+              "clampToggle",
+              "clampControl",
+              "clampMore",
+              "clampLess",
+              "highlights",
+              "spark",
+              "sparkDots",
+              "sparkBar",
+              "sparkBarAccent",
+              "sparkBarPos",
+              "sparkBarNeg",
+              "sidenote",
+              "marginnote",
+              "sidenoteRef",
+              "textref",
+              "bullet",
+              "bulletMeasure",
+              "bulletMeasureAccent",
+              "bulletMeasurePos",
+              "bulletMeasureNeg",
+              "bulletTarget",
+              "bulletLabel",
+              "toc",
+              "tocTitle",
+              "tocList",
+              "tocLink",
+              "appShell",
+              "appShellFull",
+              "appRail",
+              "appRailBrand",
+              "appRailFoot",
+              "appRailAccount",
+              "appTopbar",
+              "appTopbarTitle",
+              "appToolbar",
+              "appToolbarGroup",
+              "appNav",
+              "appNavSection",
+              "appMain",
+              "appContent",
+              "appPanel",
+              "appPanelHead",
+              "appPanelTitle"
+            ],
+            "message": "This class key was removed in 0.20 and is undefined."
+          }
+        ]
+      }
     }
   ]
 }

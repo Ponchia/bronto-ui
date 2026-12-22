@@ -79,7 +79,7 @@
   color: var(--accent-text);
   font-family: var(--mono);
   font-size: max(0.72em, var(--text-2xs));
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   text-decoration: none;
   vertical-align: super;
 }
@@ -153,7 +153,7 @@
 .ui-source-card__title {
   color: var(--text);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   margin: 0;
   overflow-wrap: break-word;
 }

@@ -41,17 +41,15 @@ export const cssVars = {
     '--space-1-5': '0.375rem',
     '--space-2-5': '0.625rem',
     // Tap targets. Both floors are clamped in px against the rem so they cannot
-    // shrink below the standard when a host re-points the root font size —
-    // under a 15px root a bare 2.9rem is 43.5px, half a pixel short of the
-    // target floor.
+    // shrink below the standard when a host re-points the root font size.
     // `--tap-target` is the WCAG 2.5.5 (AAA) / iOS-HIG / Material 44px target
     // every coarse-pointer control floats to. `--tap-target-min` is the WCAG
     // 2.5.8 (AA) 24px minimum, for controls that only have to clear the smaller
     // bar (standalone CTA links, disclosure carets).
-    '--tap-target': 'max(44px, 2.9rem)',
+    '--tap-target': 'max(44px, 2.75rem)',
     '--tap-target-min': 'max(24px, 1.6rem)',
     // Display cutouts and system gesture areas. Every viewport-anchored surface
-    // Bronto ships — the app rail and topbar, a sticky site header, the skip
+    // Bronto ships — a sticky site header, the skip
     // link, the toast stacks, the drawer and the lightbox — reads these instead
     // of calling env() at the point of use. The indirection is the point: env()
     // cannot be emulated by a desktop browser runner, so routing every inset
@@ -76,6 +74,16 @@ export const cssVars = {
     '--text-base': '1rem',
     '--text-lg': '1.125rem',
     '--text-xl': '1.5rem',
+    // Line height and weight, named by what the text is for. A control on one
+    // line keeps a plain `line-height: 1`; report prose keeps its own measure.
+    '--leading-tight': '1.2', // headings, titles, figures
+    '--leading-snug': '1.4', // rows, captions and labels that may wrap
+    '--leading-normal': '1.5', // interface text in sentences
+    '--leading-relaxed': '1.6', // reading text and code blocks
+    '--weight-regular': '400', // body, and undoing an inherited emphasis
+    '--weight-strong': '600', // controls, keys, names in a list
+    '--weight-heading': '650', // titles in the sans face
+    '--weight-bold': '700', // emphasis, and labels too small for 600
     '--tracking-wide': '0.14em',
     '--tracking-wider': '0.22em',
     '--ease-standard': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
@@ -113,10 +121,10 @@ export const cssVars = {
     '--hairline': '1px',
     '--focus-ring-width': '2px',
     '--focus-ring-offset': '2px',
-    '--accent-1': 'color-mix(in oklch, var(--accent) 8%, var(--accent-ramp-end))',
-    '--accent-2': 'color-mix(in oklch, var(--accent) 16%, var(--accent-ramp-end))',
-    '--accent-3': 'color-mix(in oklch, var(--accent) 32%, var(--accent-ramp-end))',
-    '--accent-4': 'color-mix(in oklch, var(--accent) 60%, var(--accent-ramp-end))',
+    '--accent-1': 'color-mix(in oklab, var(--accent) 8%, var(--accent-ramp-end))',
+    '--accent-2': 'color-mix(in oklab, var(--accent) 16%, var(--accent-ramp-end))',
+    '--accent-3': 'color-mix(in oklab, var(--accent) 32%, var(--accent-ramp-end))',
+    '--accent-4': 'color-mix(in oklab, var(--accent) 60%, var(--accent-ramp-end))',
     '--accent-5': 'var(--accent)',
     '--accent-6': 'var(--accent-strong)',
     '--surface-1': 'var(--bg)',
@@ -169,7 +177,7 @@ export const cssVars = {
     '--text': '#0a0a0a',
     '--text-soft': '#353533',
     '--text-dim': '#686863',
-    '--accent': '#d71921',
+    '--accent': '#22272c',
     '--accent-ramp-end': '#ffffff',
     '--accent-strong': 'color-mix(in srgb, var(--accent) 83%, #000)',
     '--accent-text': 'var(--accent-strong)',
@@ -210,7 +218,7 @@ export const cssVars = {
     '--text': '#e6e6e6',
     '--text-soft': '#c8c8c8',
     '--text-dim': '#a0a0a0',
-    '--accent': '#ff3b41',
+    '--accent': '#e5e8ec',
     '--accent-ramp-end': '#000000',
     '--accent-strong': 'color-mix(in srgb, var(--accent) 80%, #fff)',
     '--accent-text': 'var(--accent-strong)',
@@ -249,7 +257,7 @@ export const tokens = {
   color: { light: strip(cssVars.light), dark: strip(cssVars.dark) },
 };
 
-/** Resolve the palette for a theme: themeColor('dark').accent === '#ff3b41'. */
+/** Resolve the palette for a theme: themeColor('dark').accent === '#e5e8ec'. */
 export function themeColor(theme = 'light') {
   return tokens.color[theme === 'dark' ? 'dark' : 'light'];
 }

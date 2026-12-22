@@ -120,21 +120,6 @@ const BEHAVIORS = [
     unit: [{ file: 'test/behaviors.test.mjs', includes: ['initLegend: click'] }],
     browser: [{ file: 'test/e2e/legends.spec.mjs', includes: ['interactive legend: click'] }],
   }),
-  behavior('initConnectors', {
-    docs: [{ file: 'docs/connectors.md', includes: ['initConnectors'] }],
-    unit: [{ file: 'test/behaviors.test.mjs', includes: ['initConnectors: draws'] }],
-    browser: [{ file: 'test/e2e/connectors.spec.mjs', includes: ['initConnectors draws'] }],
-  }),
-  behavior('initSpotlight', {
-    docs: [{ file: 'docs/spotlight.md', includes: ['initSpotlight'] }],
-    unit: [{ file: 'test/behaviors.test.mjs', includes: ['initSpotlight: sets'] }],
-    browser: [{ file: 'test/e2e/spotlight.spec.mjs', includes: ['initSpotlight sizes'] }],
-  }),
-  behavior('initCrosshair', {
-    docs: [{ file: 'docs/crosshair.md', includes: ['initCrosshair'] }],
-    unit: [{ file: 'test/behaviors.test.mjs', includes: ['initCrosshair: emits'] }],
-    browser: [{ file: 'test/e2e/crosshair.spec.mjs', includes: ['crosshair activates'] }],
-  }),
   behavior('initCommand', {
     docs: [{ file: 'docs/command.md', includes: ['initCommand'] }],
     unit: [{ file: 'test/behaviors.test.mjs', includes: ['initCommand: ARIA'] }],

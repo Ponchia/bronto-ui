@@ -27,7 +27,6 @@
  * @typedef {import('./theme.js').ThemeChangeDetail} ThemeChangeDetail
  * @typedef {import('./toast.js').ToastOpts} ToastOpts
  * @typedef {import('./legend.js').LegendToggleDetail} LegendToggleDetail
- * @typedef {import('./crosshair.js').CrosshairMoveDetail} CrosshairMoveDetail
  * @typedef {import('./command.js').CommandSelectDetail} CommandSelectDetail
  * @typedef {import('./sources.js').SourceFocusDetail} SourceFocusDetail
  * @typedef {import('./splitter.js').SplitterResizeDetail} SplitterResizeDetail
@@ -47,9 +46,6 @@ export { initTableSort } from './table.js';
 export { initCarousel } from './carousel.js';
 export { initDotGlyph } from './glyph.js';
 export { initLegend } from './legend.js';
-export { initConnectors } from './connectors.js';
-export { initSpotlight } from './spotlight.js';
-export { initCrosshair } from './crosshair.js';
 export { initCommand } from './command.js';
 export { initSources } from './sources.js';
 export { initSplitter } from './splitter.js';

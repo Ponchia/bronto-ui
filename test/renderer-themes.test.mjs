@@ -68,9 +68,9 @@ test('Vega helpers select configs, the resolved accent, and the quiet neutral', 
   assert.equal(vegaConfig('light'), vega.light);
 
   // The accent is spent explicitly; no categorical slot is the accent.
-  assert.equal(brontoVegaAccent(), '#d71921');
-  assert.equal(brontoVegaAccent('dark'), '#ff3b41');
-  assert.equal(brontoVegaAccent('midnight'), '#d71921');
+  assert.equal(brontoVegaAccent(), '#22272c');
+  assert.equal(brontoVegaAccent('dark'), '#e5e8ec');
+  assert.equal(brontoVegaAccent('midnight'), '#22272c');
   assert.ok(!vega.light.range.category.includes(brontoVegaAccent()));
 
   assert.equal(brontoVegaNeutral(), '#686863');

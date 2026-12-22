@@ -204,6 +204,64 @@ test('source dependency upgrades require exact reviewed security replacements', 
   assert.deepEqual(source.dependencies, { glob: '^13.0.6', minimatch: '^10.2.5', other: '^1.0.0' });
 });
 
+test('a reviewed removal is exact, absent from the lock and loaded by one source file', async (t) => {
+  const { createAuditGraph, verifyRemovedDependencies } =
+    await import('../scripts/source-publisher.mjs');
+  const shipped = JSON.parse(await readFile('tooling/publisher/source.json'));
+  const lock = JSON.parse(await readFile('tooling/publisher/package-lock.json'));
+  assert.deepEqual(shipped.reviewedDirectRemovals, {
+    'init-package-json': {
+      sourceRange: '^8.2.5',
+      advisory: 'GHSA-fc4x-77cm-c82f',
+      requiredBy: 'lib/commands/init.js',
+    },
+  });
+  for (const path of Object.keys(lock.packages))
+    assert.doesNotMatch(path, /(^|\/)node_modules\/(init-package-json|promzard)$/);
+
+  const removal = {
+    sourceRange: '^1.0.0',
+    advisory: 'GHSA-aaaa-bbbb-cccc',
+    requiredBy: 'lib/init.js',
+  };
+  const source = { version: '1.0.0', dependencies: { gone: '^1.0.0', kept: '^1.0.0' } };
+  const policy = {
+    overrides: {},
+    files: { 'lib/init.js': '', 'lib/pack.js': '', 'package.json': '' },
+    reviewedDirectRemovals: { gone: removal },
+  };
+  const manifest = { dependencies: { kept: '^1.0.0' }, overrides: {} };
+  assert.doesNotThrow(() => verifyReviewedPublisherDependencies(source, manifest, policy));
+  const refused = [
+    [source, { ...manifest, dependencies: source.dependencies }, policy],
+    [source, manifest, { ...policy, reviewedDirectRemovals: {} }],
+    [{ dependencies: { gone: '^1.1.0', kept: '^1.0.0' } }, manifest, policy],
+    [source, manifest, { ...policy, reviewedDirectRemovals: { gone: removal, other: removal } }],
+    [
+      source,
+      manifest,
+      { ...policy, reviewedDirectRemovals: { gone: { ...removal, advisory: 'none' } } },
+    ],
+  ];
+  for (const args of refused) assert.throws(() => verifyReviewedPublisherDependencies(...args));
+
+  const graph = createAuditGraph(manifest, { packages: { '': {} } }, source, policy);
+  assert.deepEqual(graph.lock.packages['node_modules/npm'].dependencies, { kept: '^1.0.0' });
+
+  const directory = await mkdtemp(join(tmpdir(), 'publisher-removal-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await mkdir(join(directory, 'lib'));
+  await writeFile(join(directory, 'package.json'), JSON.stringify(source));
+  await writeFile(join(directory, 'lib/init.js'), "require('gone')");
+  await writeFile(join(directory, 'lib/pack.js'), "require('kept')");
+  const kept = new Map([['node_modules/kept', { name: 'kept', version: '1.0.0' }]]);
+  await verifyRemovedDependencies(directory, kept, policy);
+  const nested = new Map([['node_modules/kept/node_modules/gone', { name: 'gone' }]]);
+  await assert.rejects(verifyRemovedDependencies(directory, nested, policy), /is installed/);
+  await writeFile(join(directory, 'lib/pack.js'), "require('gone')");
+  await assert.rejects(verifyRemovedDependencies(directory, kept, policy), /Unreviewed use/);
+});
+
 test('audit graph includes unchanged CLI identity plus every dependency', async (t) => {
   const { createAuditGraph } = await import('../scripts/source-publisher.mjs');
   const f = await graph(t);

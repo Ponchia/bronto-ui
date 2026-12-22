@@ -86,9 +86,8 @@ between rectangles; it does not infer what the relationship means. Vega,
 Mermaid, and D2 stay the renderers; Bronto supplies token-matched theme data and
 composition guidance.
 
-Read more: [frontier primitives](./frontier-primitives.md),
-[reporting](./reporting.md#the-analytical-toolbox-in-a-report),
-[annotations](./annotations.md), [connectors](./connectors.md), and
+Read more: [reporting](./reporting.md#the-analytical-toolbox-in-a-report),
+[annotations](./annotations.md), [connector geometry](./connectors.md), and
 [Vega](./vega.md).
 
 ## The default bundle is identity, not inventory
@@ -106,7 +105,7 @@ paying for a report toolbox, and it keeps new specialized surfaces honest about
 their audience.
 
 Read more: [reporting](./reporting.md),
-[frontier primitives](./frontier-primitives.md#boundary),
+[surface admission](./architecture.md#surface-admission-rule),
 [adding a primitive](./adding-a-primitive.md), and
 [package contract](./package-contract.md#export-matrix).
 
@@ -114,9 +113,8 @@ Read more: [reporting](./reporting.md),
 
 Token values are authored once in `tokens/index.js` as `cssVars`. Generated
 projections carry the same model to the places that need it: `css/tokens.css`,
-`tokens.json`, `tokens.dtcg.json`, `tokens/resolved.json`,
-`tokens/figma.variables.json`, the TypeScript declarations, and renderer theme
-data.
+`tokens.json`, `tokens.dtcg.json`, `tokens/resolved.json`, the TypeScript
+declarations, and renderer theme data.
 
 CSS consumers should think in live custom properties. Non-CSS renderers need
 resolved data. Mermaid, D2, and Vega exports therefore ship concrete theme maps

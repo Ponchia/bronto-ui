@@ -42,8 +42,9 @@
      that min-content is the WHOLE title. Without this a long title stops the
      row shrinking and pushes its container past the viewport instead of
      truncating. Caught at 320/360/390px by the overflow specs. */
+  min-block-size: var(--control-size, auto);
   min-inline-size: 0;
-  padding: 0.4rem 0.5rem;
+  padding: min(0.4rem, (var(--control-size, 100rem) - 1lh - 2px) / 2) 0.5rem;
   text-align: start;
   inline-size: 100%;
 }
@@ -117,10 +118,21 @@
 }
 
 @media (hover: hover) {
-  .ui-row:is(button, a, [role='button'], [role='option'], [tabindex]):hover {
+  .ui-row:is(button, a, [role='button'], [role='option'], [tabindex]):not(:disabled, [aria-disabled='true']):hover {
     background: var(--bg-accent);
     color: var(--text);
   }
+}
+
+/* Pressed is one step past hover, so a tap answers where hover never shows. */
+.ui-row:is(button, a, [role='button'], [role='option'], [tabindex]):not(:disabled, [aria-disabled='true']):active {
+  background: var(--line);
+}
+
+/* A row that cannot be used never lights up; hover and pressed skip it. */
+.ui-row:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .ui-row:focus-visible {
@@ -134,7 +146,7 @@
    tap-target rather than the 24px minimum. */
 @media (pointer: coarse) {
   .ui-row {
-    min-block-size: var(--tap-target);
+    min-block-size: max(var(--tap-target), var(--control-size, 0px));
   }
 }
 
@@ -145,10 +157,15 @@
   .ui-row[aria-selected='true'],
   .ui-row[aria-current]:not([aria-current='false']),
   .ui-row.is-selected,
-  .ui-row:hover,
+  .ui-row:not(:disabled, [aria-disabled='true']):hover,
   .ui-row:focus-visible {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+
+  .ui-row:is(:disabled, [aria-disabled='true']) {
+    color: GrayText;
+    opacity: 1;
   }
 }

@@ -83,9 +83,11 @@ function bundle(entry, { nested = false } = {}) {
  *  by default (safe to mix with the bundle). The raw, unlayered source
  *  stays the explicit escape hatch, exported under `./css/unlayered/*`.
  *  These copies live at `dist/css/`, so their asset paths are deepened. */
-function layeredLeaf(f) {
-  return `@layer bronto{${deepenAssets(minify(readFileSync(resolve(cssDir, f), 'utf8')))}}\n`;
+function layeredCss(files) {
+  const css = files.map((f) => readFileSync(resolve(cssDir, f), 'utf8')).join('\n');
+  return `@layer bronto{${deepenAssets(minify(css))}}\n`;
 }
+const layeredLeaf = (f) => layeredCss([f]);
 
 /** The leaves a direct import can target (core.css's import order). */
 export function leafFiles() {
@@ -107,34 +109,24 @@ export const EXTRA_LEAVES = [
   'annotations.css',
   'discussion.css',
   'legend.css',
-  'marks.css',
-  'connectors.css',
-  'spotlight.css',
-  'crosshair.css',
-  'selection.css',
   'sources.css',
-  'interval.css',
-  'clamp.css',
-  'highlights.css',
   'diff.css',
   'code.css',
-  'spark.css',
-  'sidenote.css',
-  'textref.css',
-  'bullet.css',
   'term.css',
-  'toc.css',
   'tree.css',
   'state.css',
   'generated.css',
   'workbench.css',
   'command.css',
+  'document.css',
 ];
 
 export function buildBundles() {
   const out = { 'dist/bronto.css': bundle('core.css') };
   for (const f of leafFiles()) out[`dist/css/${f}`] = layeredLeaf(f);
   for (const f of EXTRA_LEAVES) out[`dist/css/${f}`] = layeredLeaf(f);
+  // A plain HTML page links one file, so this leaf ships with what it stands on.
+  out['dist/css/document.css'] = layeredCss(['tokens.css', 'base.css', 'document.css']);
   // Convenience roll-up of the analytical leaves into one flattened bundle.
   out['dist/css/analytical.css'] = bundle('analytical.css', { nested: true });
   // Convenience roll-up for static reports: default bundle + one opt-in leaf.
