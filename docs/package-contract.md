@@ -198,6 +198,7 @@ semantic versioning contract for the surfaces listed here.
 | `./docs/discussion.md` | `./docs/discussion.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/migrations/0.16-to-0.17.md` | `./docs/migrations/0.16-to-0.17.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./docs/migrations/0.19-to-0.20.md` | `./docs/migrations/0.19-to-0.20.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
+| `./docs/migrations/0.20-to-0.21.md` | `./docs/migrations/0.20-to-0.21.md` | Shipped documentation | Stable path | Markdown documentation shipped in the tarball. Paths are public reading assets within a compatible minor. |
 | `./behaviors/toolbar` | types: `./behaviors/toolbar.d.ts`<br>default: `./behaviors/toolbar.js` | Package subpath | Public | Exported package subpath. See docs/stability.md for semantic stability. |
 | `./behaviors/action-menu` | types: `./behaviors/action-menu.d.ts`<br>default: `./behaviors/action-menu.js` | Package subpath | Public | Exported package subpath. See docs/stability.md for semantic stability. |
 
@@ -278,6 +279,7 @@ always includes `package.json`, `README.md`, `LICENSE`, and
 | `docs/migrations/0.11-to-0.12.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/migrations/0.16-to-0.17.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 | `docs/migrations/0.19-to-0.20.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
+| `docs/migrations/0.20-to-0.21.md` | Shipped documentation | Curated Markdown reading asset shipped in the npm tarball. |
 
 ## Artifact Provenance
 

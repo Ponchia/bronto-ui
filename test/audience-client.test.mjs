@@ -190,7 +190,7 @@ test('shipped client preserves reviewed bytes and only counts eligible project p
   assert.equal(audienceConfig.enabled, true);
   assert.equal(audienceConfig.site, 'bronto-ui');
   assert.deepEqual(audienceConfig.origins, ['https://ponchia.github.io']);
-  assert.equal(audienceConfig.paths.length, 75);
+  assert.equal(audienceConfig.paths.length, 76);
   assert(Array.isArray(audienceConfig.referrers));
   assert(
     audienceConfig.referrers.every((host) => typeof host === 'string' && !/[/:?#]/.test(host)),

@@ -696,8 +696,8 @@ figure, typography and theme tokens.
 
 **Existing consumers only:** `@ponchia/ui/annotations`, the UI annotation
 stylesheet and `ui.annotation()` remain deprecated compatibility APIs. They
-were deprecated in 0.17 and remain available in 0.19; removal requires a
-separate breaking minor, 0.21 or later, after consumer acceptance. Follow the
+were deprecated in 0.17 and remain available; removal requires a
+separate breaking minor, after consumer acceptance. Follow the
 [migration guide](migrations/0.16-to-0.17.md), including the indirect imports in
 `analytical.css` and `report-kit.css`.
 

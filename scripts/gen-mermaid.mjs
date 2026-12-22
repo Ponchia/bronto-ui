@@ -43,11 +43,13 @@ if (!SANS) throw new Error('gen-mermaid: tokens/index.js no longer exports globa
 export const MAP = {
   background: 'var(--bg)',
   fontFamily: SANS,
+  // Mermaid 12 gives every shape a pale grey shadow, which glows in the dark theme.
+  dropShadow: 'none',
 
   // Seed colours Mermaid derives the rest from.
   primaryColor: 'var(--panel)',
   primaryTextColor: 'var(--text)',
-  primaryBorderColor: 'var(--line-strong)',
+  primaryBorderColor: 'var(--edge)',
   secondaryColor: 'var(--panel-soft)',
   secondaryTextColor: 'var(--text)',
   secondaryBorderColor: 'var(--line)',
@@ -59,12 +61,13 @@ export const MAP = {
   lineColor: 'var(--edge)',
   textColor: 'var(--text)',
   mainBkg: 'var(--panel)',
-  nodeBorder: 'var(--line-strong)',
+  // A shape's outline carries meaning, so it is drawn as strongly as an edge.
+  nodeBorder: 'var(--edge)',
   nodeTextColor: 'var(--text)',
   titleColor: 'var(--text)',
   edgeLabelBackground: 'var(--bg)',
   clusterBkg: 'var(--bg-elevated)',
-  clusterBorder: 'var(--line)',
+  clusterBorder: 'var(--line-strong)',
   labelColor: 'var(--text)',
 
   // Notes — the one place the accent is spent.
@@ -76,18 +79,22 @@ export const MAP = {
   errorBkgColor: 'var(--danger-soft)',
   errorTextColor: 'var(--danger)',
 
+  // Rows of an entity table. Mermaid derives black ones in the dark theme.
+  rowOdd: 'var(--panel)',
+  rowEven: 'var(--panel-soft)',
+
   // Sequence diagrams.
   actorBkg: 'var(--panel)',
-  actorBorder: 'var(--line-strong)',
+  actorBorder: 'var(--edge)',
   actorTextColor: 'var(--text)',
-  actorLineColor: 'var(--line)',
+  actorLineColor: 'var(--line-strong)',
   signalColor: 'var(--text)',
   signalTextColor: 'var(--text)',
   labelBoxBkgColor: 'var(--panel-soft)',
-  labelBoxBorderColor: 'var(--line)',
+  labelBoxBorderColor: 'var(--line-strong)',
   labelTextColor: 'var(--text)',
   loopTextColor: 'var(--text)',
-  activationBorderColor: 'var(--line-strong)',
+  activationBorderColor: 'var(--edge)',
   activationBkgColor: 'var(--panel-strong)',
   sequenceNumberColor: 'var(--button-text)',
 
@@ -107,7 +114,7 @@ export const MAP = {
 };
 
 /** Keys whose value is NOT a colour (skipped by the colour gate). */
-export const NON_COLOR_KEYS = new Set(['fontFamily', 'darkMode']);
+export const NON_COLOR_KEYS = new Set(['fontFamily', 'darkMode', 'dropShadow']);
 
 /** Build the resolved `base` themeVariables for one theme. */
 export function themeVars(theme) {

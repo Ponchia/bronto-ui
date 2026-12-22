@@ -607,6 +607,64 @@
           }
         ]
       }
+    },
+    {
+      "from": "0.20",
+      "to": "0.21",
+      "summary": "The Inter and JetBrains Mono files are split by script and renamed. Every stylesheet, class, token and export keeps its name.",
+      "safe": [],
+      "manual": [
+        {
+          "old": "@ponchia/ui/fonts/inter-variable.woff2",
+          "new": "@ponchia/ui/fonts/inter-variable-latin.woff2",
+          "note": "Preload the latin file. To embed a whole face, also take -latin-ext and -other with the unicode-range each has in the font stylesheet."
+        },
+        {
+          "old": "@ponchia/ui/fonts/inter-variable-italic.woff2",
+          "new": "@ponchia/ui/fonts/inter-variable-italic-latin.woff2",
+          "note": "Preload the latin file. To embed a whole face, also take -latin-ext and -other with the unicode-range each has in the font stylesheet."
+        },
+        {
+          "old": "@ponchia/ui/fonts/jetbrains-mono-400.woff2",
+          "new": "@ponchia/ui/fonts/jetbrains-mono-400-latin.woff2",
+          "note": "Preload the latin file. To embed a whole face, also take -latin-ext and -other with the unicode-range each has in the font stylesheet."
+        },
+        {
+          "old": "@ponchia/ui/fonts/jetbrains-mono-700.woff2",
+          "new": "@ponchia/ui/fonts/jetbrains-mono-700-latin.woff2",
+          "note": "Preload the latin file. To embed a whole face, also take -latin-ext and -other with the unicode-range each has in the font stylesheet."
+        },
+        {
+          "old": "@ponchia/ui/fonts/jetbrains-mono-400-italic.woff2",
+          "new": "@ponchia/ui/fonts/jetbrains-mono-400-italic-latin.woff2",
+          "note": "Preload the latin file. To embed a whole face, also take -latin-ext and -other with the unicode-range each has in the font stylesheet."
+        },
+        {
+          "old": "@ponchia/ui/fonts/jetbrains-mono-700-italic.woff2",
+          "new": "@ponchia/ui/fonts/jetbrains-mono-700-italic-latin.woff2",
+          "note": "Preload the latin file. To embed a whole face, also take -latin-ext and -other with the unicode-range each has in the font stylesheet."
+        }
+      ],
+      "codemod": "None. Import the font stylesheets and nothing changes. Run bronto-ui-check with --migration 0.21 to list files used by name.",
+      "audit": {
+        "guide": "docs/migrations/0.20-to-0.21.md",
+        "scope": "Literal import paths of the renamed font files. Paths into node_modules and copied files require separate inspection.",
+        "rules": [
+          {
+            "id": "renamed-font",
+            "type": "specifier",
+            "values": [
+              "@ponchia/ui/fonts/inter-variable.woff2",
+              "@ponchia/ui/fonts/inter-variable-italic.woff2",
+              "@ponchia/ui/fonts/jetbrains-mono-400.woff2",
+              "@ponchia/ui/fonts/jetbrains-mono-700.woff2",
+              "@ponchia/ui/fonts/jetbrains-mono-400-italic.woff2",
+              "@ponchia/ui/fonts/jetbrains-mono-700-italic.woff2"
+            ],
+            "message": "This font file was split by script in 0.21; the path no longer resolves."
+          }
+        ]
+      }
     }
   ]
 }

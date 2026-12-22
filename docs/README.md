@@ -110,3 +110,4 @@ analytical, workbench, and command styles are separate opt-in imports.
 - [0.11 to 0.12](./migrations/0.11-to-0.12.md) — the categorical palette, identity tokens and runtime renderer tokens.
 - [0.16 to 0.17](./migrations/0.16-to-0.17.md) — annotation ownership migration and deprecation.
 - [0.19 to 0.20](./migrations/0.19-to-0.20.md) — removal of 14 stylesheets no live project used.
+- [0.20 to 0.21](./migrations/0.20-to-0.21.md) — font files split by script.

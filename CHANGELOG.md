@@ -5,7 +5,7 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
-## Unreleased
+## 0.21.0 — 2026-12-22
 
 ### Changed
 
@@ -17,7 +17,8 @@
 - **Font file names changed with that.** `fonts/inter-variable.woff2` is now
   `fonts/inter-variable-latin.woff2`, `-latin-ext` and `-other`, and the same for
   the other five faces. The stylesheets keep their names. If you preload or embed
-  a file by name, use the `latin` one.
+  a file by name, use the `latin` one. See the
+  [0.20 to 0.21 migration](docs/migrations/0.20-to-0.21.md).
 - The indeterminate `ui-progress` moves with a transform, so it no longer makes
   the browser lay out the page on every frame.
 
@@ -37,6 +38,9 @@
 - `ui-tags` and `ui-meta` inside `ui-prose` line up: the first item no longer sits
   higher than the rest, and the row starts at the text's edge.
 - A sortable heading over a numeric column lines up with its numbers.
+- The Mermaid theme draws shapes with an outline as strong as the edges between
+  them, without the shadow that Mermaid 12 adds. That shadow glowed in the dark
+  theme. Rows of an entity table are no longer black there.
 
 ## 0.20.0 — 2026-12-22
 
