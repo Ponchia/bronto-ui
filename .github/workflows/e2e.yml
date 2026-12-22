@@ -1,9 +1,8 @@
 # Reusable end-to-end gate: visual snapshots + axe a11y both themes +
 # behavioural + forced-colors/reduced-motion/print + no-console-error/404,
-# optionally across Firefox/WebKit (see `cross_engine`). Chromium and Firefox
-# retain the pinned Jammy baseline container. WebKit's non-pixel suite uses a
-# separately pinned Noble image through the nested reusable workflow to avoid
-# intermittent Jammy browser-process crashes without touching pixel baselines.
+# optionally across Firefox/WebKit (see `cross_engine`). Every browser runs in
+# one pinned Noble container. Do not go back to Jammy: with three workers its
+# WebKit crashed about once in 30 navigations, and Noble never did (#250).
 #
 # Called by BOTH ci.yml and release.yml via `workflow_call` — one
 # definition, no drift. (These used to be two near-identical copies that
@@ -45,12 +44,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: ${{ fromJSON(inputs.cross_engine && '[1, 2, 3, 4, 5, 6]' || '[1, 2, 3]') }}
     # Backstop so a hung browser/webServer can't burn a runner for the 6h
     # GitHub default. The suite itself is ~8 min.
     timeout-minutes: 20
     container:
-      image: mcr.microsoft.com/playwright:v1.60.0-jammy@sha256:e1529a04087193966ea15d4a1617345bdaa0791690a24ab2c42b65f9ce5b2cdc
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     # The job container runs as root but GitHub sets $HOME=/github/home
     # (uid 1001); Firefox refuses to launch unless $HOME is owned by the
     # current user. Documented Playwright-on-GHA workaround.
@@ -72,17 +71,16 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
-      # Chromium retains every spec (including pixel baselines); Firefox runs
-      # its non-pixel project here only when cross_engine. The separately
-      # required Noble workflow owns all WebKit non-pixel tests in that case.
-      - name: Run e2e (Chromium and optional Firefox)
+      # Chromium runs every spec, pixel baselines included. Firefox and WebKit
+      # run the non-pixel ones, only when cross_engine.
+      - name: Run e2e
         id: e2e
         env:
           CROSS_ENGINE: ${{ inputs.cross_engine }}
           SHARD: ${{ matrix.shard }}
         run: |
           if [ "$CROSS_ENGINE" = "true" ]; then
-            npx playwright test --project=chromium --project=firefox --shard="$SHARD"/3
+            npx playwright test --shard="$SHARD"/6
           else
             npx playwright test --project=chromium --shard="$SHARD"/3
           fi
@@ -103,10 +101,3 @@ jobs:
             test-results/
           retention-days: 7
           if-no-files-found: ignore
-
-  # The caller workflow succeeds only if both required browser jobs succeed.
-  # On Chromium-only PRs this job is intentionally skipped; release and all
-  # engine-sensitive changes still require WebKit's full non-pixel matrix.
-  webkit:
-    if: inputs.cross_engine
-    uses: ./.github/workflows/e2e-webkit-noble.yml

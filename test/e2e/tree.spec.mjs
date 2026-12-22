@@ -36,7 +36,7 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
     await summary.click();
     await expect(branch).toHaveJSProperty('open', false);
     await expect(leaf).toBeHidden();
-    // Playwright 1.60's WebKit visibility fallback checks only the closest
+    // Playwright's WebKit visibility fallback checks only the closest
     // details. An open nested branch can retain a box beneath a closed parent;
     // assert its actual hit surface and the parent's collapsed geometry too.
     await expect.poll(() => receivesPointerAtCenter(nestedLeaf)).toBe(false);
