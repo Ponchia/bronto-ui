@@ -9,7 +9,7 @@ rendering of every class is the kitchen-sink demo:
 **<https://ponchia.github.io/bronto-ui/>**. Theming knobs and the token
 contract: [docs/theming.md](theming.md).
 
-- 608 classes across 167 component groups
+- 609 classes across 167 component groups
 - Import the typed registry: `import { cls, ui, cx } from '@ponchia/ui/classes'`
 - Validate markup as data (no JS/TS): `@ponchia/ui/classes.json` — the same
   vocabulary as language-neutral JSON (`groups`, `classes`, `states`,
@@ -204,6 +204,7 @@ each one matches a real selector in the stylesheet.
 | `cls.buttonLg` | `ui-button--lg` | modifier |
 | `cls.buttonSm` | `ui-button--sm` | modifier |
 | `cls.buttonSubtle` | `ui-button--subtle` | modifier |
+| `cls.buttonWrap` | `ui-button--wrap` | modifier |
 
 ### `.ui-card`
 

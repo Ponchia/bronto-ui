@@ -7,6 +7,11 @@
 
 ## Unreleased
 
+### Added
+
+- `ui-button--wrap` (`ui.button({ wrap: true })`): a long label takes a second
+  line, with room between the lines, instead of widening the button.
+
 ### Fixed
 
 - A `ui-field` beside a taller one keeps its label and control together, and the

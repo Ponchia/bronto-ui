@@ -24,6 +24,7 @@ export declare const cls: {
   readonly buttonSm: 'ui-button--sm';
   readonly buttonLg: 'ui-button--lg';
   readonly buttonDense: 'ui-button--dense';
+  readonly buttonWrap: 'ui-button--wrap';
   readonly buttonLabel: 'ui-button__label';
   readonly card: 'ui-card';
   readonly cardHead: 'ui-card__head';
@@ -631,6 +632,8 @@ export interface ButtonOpts {
   variant?: 'ghost' | 'subtle' | 'danger';
   icon?: boolean;
   size?: 'sm' | 'lg' | 'dense';
+  /** Let a long label take a second line. */
+  wrap?: boolean;
 }
 export interface EmptyStateOpts {
   invite?: boolean;

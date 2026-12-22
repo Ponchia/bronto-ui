@@ -439,6 +439,22 @@
   padding: 0;
 }
 
+/* Wrap — for a label that is a phrase: an answer to a question, a full-width
+   choice on a phone. Two lines need leading a one-line button does not have, so
+   the padding gives it back and a one-line label keeps its height. */
+.ui-button--wrap {
+  line-height: var(--leading-tight);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  padding-block: min(0.55rem, (var(--control-size, 100rem) - 1lh - 2px) / 2);
+  white-space: normal;
+}
+
+.ui-button--wrap .ui-button__label {
+  overflow: visible;
+  white-space: normal;
+}
+
 /* Size scale — dense tooling (toolbars, pagination, table actions) wants
    --sm; --lg for hero CTAs. Token-driven; the default is unchanged. */
 .ui-button--sm {
