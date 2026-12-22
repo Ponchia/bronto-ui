@@ -52,7 +52,7 @@ theme-owned neutral ramp endpoint:
 | Token                 | Derivation (light / dark)                    | Role |
 | --------------------- | -------------------------------------------- | ---- |
 | `--accent-strong`     | `--accent` mixed 83% with black / 80% white  | darker/lighter accent for hover, emphasis |
-| `--accent-ramp-end`   | white / black                                | neutral endpoint for the low-chroma OKLCH ramp |
+| `--accent-ramp-end`   | white / black                                | neutral endpoint for the OKLab accent ramp |
 | `--accent-text`       | `var(--accent-strong)` (alias)               | **accent used as foreground text** — the on-surface, AA-safe one |
 | `--accent-soft`       | `--accent` at 10% / 14% over transparent     | tinted fills |
 | `--bg-accent`         | `--accent` at 6% / 8%                         | faint accent backgrounds |
@@ -302,6 +302,30 @@ The scope is an attribute rather than an inherited value on purpose. A custom
 property that reads `--ui-zoom` resolves where it is declared, so a value set on
 `:root` could not follow a zoomed subtree.
 
+## Keep the red accent
+
+Before 0.20 the default accent was red. Set the old values in host CSS to keep
+it. The derived colours follow:
+
+```css
+:root {
+  --accent: #d71921;
+}
+
+:root[data-theme='dark'] {
+  --accent: #ff3b41;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: #ff3b41;
+  }
+}
+```
+
+`--danger` is almost the same red, so give a destructive action a clear label
+and its own place.
+
 ## Beyond accent: full re-skins
 
 The "Nothing" look is the **default skin, not the architecture**. It is
@@ -312,8 +336,8 @@ and the colour scale are *all* token-driven; the only hardcoded geometry
 is the deliberate `border-radius: 0` on a few sharp elements and `50%` on
 dots/avatars (correct to hardcode — they are circles, not skin).
 
-The framework derives its accent **per theme** (the shipped red is
-`#d71921` light / `#ff3b41` dark) precisely so each side stays
+The framework derives its accent **per theme** (the shipped ink is
+`#22272c` light / `#e5e8ec` dark) precisely so each side stays
 contrast-safe. A serious re-skin does the same — one override block,
 no fork:
 
@@ -368,7 +392,7 @@ coarser-grained handles.
   primitives, so light/dark still Just Works.
 - **Accent ramp — `--accent-1 … --accent-6`.** A stepped family
   (subtle → bold) derived from the single `--accent` knob via
-  `color-mix(in oklch, …)` against a per-theme white/black endpoint
+  `color-mix(in oklab, …)` against a per-theme white/black endpoint
   (`--accent-ramp-end`). Re-brands and theme-adapts automatically. Steps
   1–4 are subtle surfaces; steps 5–6 are the accent and strong accent.
   Exact hex outputs are visual tuning, but the token names and roles are

@@ -8,7 +8,6 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cssVars } from '../tokens/index.js';
 import { reportAndExit } from './lib/gate-report.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,16 +24,18 @@ if (!existsSync(path)) {
     errors.push(`shiki/nothing.json is not valid JSON: ${e.message}`);
   }
   if (theme) {
-    const accent = cssVars.dark['--accent'].toLowerCase(); // #ff3b41
+    // The code theme keeps its own red for keywords and the cursor. The interface
+    // accent is ink, which would not stand apart from the grey text.
+    const accent = '#ff3b41';
     if (theme.type !== 'dark') errors.push(`theme.type must be "dark", got ${theme.type}`);
     if ((theme.colors?.['editorCursor.foreground'] || '').toLowerCase() !== accent)
-      errors.push(`editorCursor.foreground must be the brand accent ${accent}`);
+      errors.push(`editorCursor.foreground must be the code accent ${accent}`);
     const kw = (theme.tokenColors || []).find((t) =>
       (Array.isArray(t.scope) ? t.scope : [t.scope]).includes('keyword'),
     );
     if (!kw || (kw.settings?.foreground || '').toLowerCase() !== accent)
-      errors.push(`keyword scope must use the brand accent ${accent}`);
-    // Rationed colour: every foreground must be brand accent, a grey, or
+      errors.push(`keyword scope must use the code accent ${accent}`);
+    // Rationed colour: every foreground must be the code accent, a grey, or
     // the danger red (invalid). No stray hues.
     const allowed = new Set([
       accent,
@@ -54,5 +55,5 @@ if (!existsSync(path)) {
 
 reportAndExit(errors, {
   label: 'shiki theme',
-  ok: 'shiki/nothing.json is valid and on-palette (rationed, brand accent)',
+  ok: 'shiki/nothing.json is valid and on-palette (rationed, one accent)',
 });

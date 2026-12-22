@@ -266,6 +266,9 @@ Hard acceptance criteria for every step below:
    consumers + the theme playground), so no visual baseline moved — the feared
    "breaking + needs baseline review" turned out to touch only token *values*
    (non-contractual under 0.x).
+   *(0.20: mixed `in oklab`.)* The endpoint has no chroma, so a coloured accent
+   gives the same steps. Chromium drops the hue of a near-neutral accent
+   `in oklch`, which turned the ink accent's steps pink.
 
 ## Risks & mitigations
 

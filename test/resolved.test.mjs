@@ -20,23 +20,23 @@ test('resolved: light and dark expose the same token set', () => {
 });
 
 test('resolved: color-mix is evaluated correctly (sRGB)', () => {
-  // light --accent-strong = color-mix(in srgb, #d71921 83%, #000) → ×0.83
-  assert.equal(r.light['--accent-strong'], '#b2151b');
+  // light --accent-strong = color-mix(in srgb, #22272c 83%, #000) → ×0.83
+  assert.equal(r.light['--accent-strong'], '#1c2025');
   // *-soft = color-mix(accent N%, transparent) → accent at alpha N
-  assert.equal(r.light['--accent-soft'], 'rgba(215, 25, 33, 0.1)');
+  assert.equal(r.light['--accent-soft'], 'rgba(34, 39, 44, 0.1)');
   // var() chains resolve through (accent-text → accent-strong)
   assert.equal(r.light['--accent-text'], r.light['--accent-strong']);
   assert.equal(r.dark['--focus-ring'], r.dark['--accent']);
 });
 
-test('resolved: OKLCH accent ramp is generated and kept in the static palette', () => {
+test('resolved: OKLab accent ramp is generated and kept in the static palette', () => {
   assert.deepEqual(
     [r.light['--accent-1'], r.light['--accent-2'], r.light['--accent-3'], r.light['--accent-4']],
-    ['#ffefed', '#ffe0db', '#fbc0b9', '#f1877d'],
+    ['#ebecec', '#d7d8da', '#b1b3b5', '#727579'],
   );
   assert.deepEqual(
     [r.dark['--accent-1'], r.dark['--accent-2'], r.dark['--accent-3'], r.dark['--accent-4']],
-    ['#020000', '#0d0101', '#330506', '#80191c'],
+    ['#010101', '#0b0b0b', '#2c2d2e', '#727476'],
   );
 });
 

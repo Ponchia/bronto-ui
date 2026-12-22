@@ -811,20 +811,25 @@
     transform: translateY(-2px);
   }
 
+  /* The ring carries the hover: on an ink accent the darker fill alone is not
+     visible. */
   .ui-button:hover {
     background: var(--accent-strong);
     border-color: var(--accent-strong);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 
   .ui-button--ghost:hover,
   .ui-button--subtle:hover {
     background: var(--panel-soft);
     border-color: var(--accent);
+    box-shadow: none;
     color: var(--text);
   }
 
   .ui-button--danger:hover {
     background: color-mix(in srgb, var(--danger) 84%, #000);
+    box-shadow: none;
   }
 
   .ui-link:hover {
