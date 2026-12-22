@@ -57,14 +57,24 @@ async function open(page, theme) {
   await settleVisualState(page);
 }
 
+/** Start the section on a whole pixel. Otherwise a height change anywhere above
+ *  it moves its hairlines and text by one, and its baseline fails for nothing. */
+async function section(page, shot) {
+  const target = page.locator(`[data-shot="${shot}"]`);
+  await target.evaluate((el) => {
+    const y = el.getBoundingClientRect().top + window.scrollY;
+    const margin = parseFloat(getComputedStyle(el).marginBlockStart) || 0;
+    el.style.marginBlockStart = `${margin + Math.ceil(y) - y}px`;
+  });
+  return target;
+}
+
 for (const theme of ['dark', 'light']) {
   test.describe(`components — ${theme}`, () => {
     for (const shot of shots) {
       test(shot, async ({ page }) => {
         await open(page, theme);
-        await expect(page.locator(`[data-shot="${shot}"]`)).toHaveScreenshot(
-          `${shot}-${theme}.png`,
-        );
+        await expect(await section(page, shot)).toHaveScreenshot(`${shot}-${theme}.png`);
       });
     }
   });
@@ -79,7 +89,7 @@ test.describe('components — RTL mirrors (logical-properties sweep)', () => {
       await open(page, 'dark');
       await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'));
       await settleVisualState(page);
-      await expect(page.locator(`[data-shot="${shot}"]`)).toHaveScreenshot(`${shot}-rtl.png`);
+      await expect(await section(page, shot)).toHaveScreenshot(`${shot}-rtl.png`);
     });
   }
 });
