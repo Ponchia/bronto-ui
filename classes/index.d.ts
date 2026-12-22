@@ -250,6 +250,8 @@ export declare const cls: {
   readonly eyebrowSm: 'ui-eyebrow--sm';
   readonly eyebrowCaps: 'ui-eyebrow--caps';
   readonly eyebrowMono: 'ui-eyebrow--mono';
+  readonly lede: 'ui-lede';
+  readonly ledeSm: 'ui-lede--sm';
   readonly prose: 'ui-prose';
   readonly proseCompact: 'ui-prose--compact';
   readonly proseBlocks: 'ui-prose--blocks';

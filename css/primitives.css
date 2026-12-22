@@ -379,6 +379,23 @@
   font-family: var(--mono);
 }
 
+/* The paragraph under a heading: larger and softer than body text, and held to
+   a readable line. --sm is the quieter one under a section or panel heading, at
+   body size. */
+.ui-lede {
+  color: var(--text-soft);
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+  max-inline-size: 48rem;
+  text-wrap: pretty;
+}
+
+.ui-lede--sm {
+  color: var(--text-dim);
+  font-size: var(--text-base);
+}
+
 /* --- Buttons ---
 
    `--control-size` is the height a container gives every control inside it:

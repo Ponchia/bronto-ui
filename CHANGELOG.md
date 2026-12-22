@@ -18,11 +18,15 @@
   `fonts/inter-variable-latin.woff2`, `-latin-ext` and `-other`, and the same for
   the other five faces. The stylesheets keep their names. If you preload or embed
   a file by name, use the `latin` one.
+- The indeterminate `ui-progress` moves with a transform, so it no longer makes
+  the browser lay out the page on every frame.
 
 ### Added
 
 - `ui-button--wrap` (`ui.button({ wrap: true })`): a long label takes a second
   line, with room between the lines, instead of widening the button.
+- `ui-lede` and `ui-lede--sm`: the paragraph under a heading, softer, at a
+  readable width. Our sites wrote it by hand in more than 70 rules.
 
 ### Fixed
 

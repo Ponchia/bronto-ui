@@ -264,6 +264,8 @@ export const cls = Object.freeze({
   eyebrowSm: 'ui-eyebrow--sm',
   eyebrowCaps: 'ui-eyebrow--caps',
   eyebrowMono: 'ui-eyebrow--mono',
+  lede: 'ui-lede',
+  ledeSm: 'ui-lede--sm',
   prose: 'ui-prose',
   proseCompact: 'ui-prose--compact',
   proseBlocks: 'ui-prose--blocks',

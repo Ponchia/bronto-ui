@@ -443,6 +443,8 @@ without it these widgets are unlabelled or unannounced:
 - **`ui-button--wrap`** lets a long label take a second line, for a label that
   is a phrase: an answer to a question, or a full-width choice on a phone. A
   one-line label keeps the button's normal height.
+- **`ui-lede`** is the paragraph under a heading: `ui-eyebrow`, the heading, then
+  `ui-lede`. `ui-lede--sm` is the quieter one under a section or panel heading.
 - **`ui-sitenav`** — signal the current link with `aria-current="page"`.
 - **`ui-skiplink`** — keep it the first focusable element and point its `href`
   at the `id` of your main landmark.
