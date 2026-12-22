@@ -14,8 +14,8 @@ const baseURL = `http://127.0.0.1:${port}`;
  *
  * Pixel snapshots (visual.spec) are chromium-only — per-engine baselines
  * would be churn. EVERY other spec (a11y, quality, behavior, motion, and
- * the data-viz/frontier primitives — marks, legends, connectors, crosshair,
- * spotlight, selection, annotations, modes, report …) runs on firefox +
+ * the data-viz/frontier primitives — legends, annotations, modes, report …)
+ * runs on firefox +
  * webkit too, because the real cross-browser risk for a CSS-first lib is
  * `:has()`, `color-mix()`, `<dialog>`, `:dir()`, logical properties,
  * `@starting-style`/`allow-discrete` and scroll-driven/view transitions

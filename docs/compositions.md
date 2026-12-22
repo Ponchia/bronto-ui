@@ -100,10 +100,10 @@ and in print. Focused primitives remain in the
 
 ## Service overview
 
-Load the core CSS and the opt-in state leaf. Use `ui-app-shell` for navigation,
-`ui-app-topbar` for the page title and primary action, and `ui-app-content` for
-the current state and work queue. Panels group content without adding another
-frame around every metric and table.
+Load the core CSS and the opt-in state leaf. The application owns its
+frame: navigation, a bar with the page title and primary action, and a main
+column for the current state and work queue. Group content without adding
+another frame around every metric and table.
 
 ```css
 @import '@ponchia/ui';

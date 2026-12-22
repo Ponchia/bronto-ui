@@ -122,7 +122,7 @@ function renderView(focus = false) {
   view = Object.hasOwn(titles, target) ? target : 'overview';
   doc.querySelector('h1').textContent = titles[view];
   doc.title = `${titles[view]} · Bronto Ops`;
-  doc.querySelectorAll('.ui-app-nav a').forEach((link) => {
+  doc.querySelectorAll('.ops-nav a').forEach((link) => {
     if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
@@ -143,7 +143,7 @@ function renderView(focus = false) {
 }
 
 doc.addEventListener('click', (event) => {
-  const link = event.target.closest('.ui-app-nav a, .ui-app-rail__brand, [data-service-link]');
+  const link = event.target.closest('.ops-nav a, .ops-rail__brand, [data-service-link]');
   if (
     !link ||
     event.defaultPrevented ||

@@ -55,8 +55,8 @@ set them:
 
 ## Data-bound reporting surfaces
 
-These map data onto the dot vocabulary. The boundary is the same as `ui-spark`
-and `ui-meter`: **the host normalises the data** (lights `is-on`, sets
+These map data onto the dot vocabulary. The boundary is the same as
+`ui-meter`: **the host normalises the data** (lights `is-on`, sets
 `data-level`, or writes `--v` 0..1) and the leaf only lays out + tones. None
 compute a scale, bin, or threshold. Each is opaque to assistive tech, so the
 container MUST carry a host-written `role="img"` + `aria-label` with the exact
@@ -129,11 +129,6 @@ a Nothing-style hero numeric composed from digit glyphs. Tune character spacing 
 Large multi-character readouts are intentionally intrinsic; on narrow report or
 demo pages, either tune the glyph dot size or wrap the readout in a local
 keyboard-focusable horizontal scroller so it does not widen the page.
-
-### `.ui-spark--dots`
-
-A modifier on the inline `ui-spark` dataword (`@ponchia/ui/css/spark.css`) that
-renders each bar as a stack of dots instead of a solid bar — same `--v` contract.
 
 ## Responsive density — `.ui-dotfit`
 

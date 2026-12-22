@@ -1,10 +1,8 @@
 /* ==========================================================================
    site — first-class shell for content / marketing sites.
 
-   The framework already shipped an admin shell (app.css); this is its
-   public-site counterpart, promoted into the typed `ui-*` contract so
-   every consumer stops re-hand-rolling a container + header + nav +
-   footer + skip-link. Nothing-flat, logical properties, the dot active
+   In the typed `ui-*` contract so consumers stop re-hand-rolling a
+   container + header + nav + footer + skip-link. Nothing-flat, logical properties, the dot active
    cue. Active nav state is driven by `aria-current` (no extra class).
    ========================================================================== */
 

@@ -16,19 +16,17 @@
   </head>
   <body class="service-demo">
     <a class="ui-skiplink" href="#app-main">Skip to content</a>
-    <div class="ui-app-shell" data-app-shell="">
-      <aside class="ui-app-rail" data-app-rail="">
-        <a class="ui-app-rail__brand" href="#overview" aria-label="Bronto Ops overview"
-          >Bronto Ops</a
-        >
-        <nav class="ui-app-nav" aria-label="Primary">
-          <span class="ui-app-nav__section">Workspace</span>
+    <div class="ops-shell" data-app-shell="">
+      <aside class="ops-rail" data-app-rail="">
+        <a class="ops-rail__brand" href="#overview" aria-label="Bronto Ops overview">Bronto Ops</a>
+        <nav class="ops-nav" aria-label="Primary">
+          <span class="ops-nav__section">Workspace</span>
           <a href="#overview" aria-current="page">Overview</a>
           <a href="#jobs">Jobs</a>
           <a href="#integrations">Integrations</a>
           <a href="#settings">Settings</a>
         </nav>
-        <div class="ui-app-rail__account">
+        <div class="ops-rail__account">
           <span class="ui-avatar" aria-hidden="true">P</span>
           <span class="service-account-copy">
             <span class="ui-label">Operator</span>
@@ -37,10 +35,10 @@
         </div>
       </aside>
 
-      <main class="ui-app-main" id="app-main" tabindex="-1" data-app-content="">
-        <header class="ui-app-topbar">
+      <main class="ops-main" id="app-main" tabindex="-1" data-app-content="">
+        <header class="ops-topbar">
           <div class="service-heading">
-            <h1 class="ui-app-topbar__title" tabindex="-1">Service overview</h1>
+            <h1 class="ops-topbar__title" tabindex="-1">Service overview</h1>
             <p class="service-subtitle" id="page-context">Production workspace · Local demo</p>
           </div>
           <div class="ui-cluster service-actions" data-service-view="overview jobs">
@@ -65,7 +63,7 @@
           </div>
         </header>
 
-        <div class="ui-app-content" id="overview">
+        <div class="ops-content" id="overview">
           <noscript
             ><p class="ui-alert">
               This is a local demo. Section links work without JavaScript; enable it to try filters,
@@ -73,7 +71,7 @@
             </p></noscript
           >
           <section
-            class="ui-app-toolbar service-toolbar"
+            class="ops-toolbar service-toolbar"
             aria-label="Service filters"
             data-service-view="overview jobs"
           >
@@ -128,14 +126,14 @@
           ></p>
 
           <section
-            class="ui-app-panel"
+            class="ops-panel"
             aria-labelledby="health-title"
             id="health"
             data-service-view="overview"
           >
-            <div class="ui-app-panel__head">
+            <div class="ops-panel__head">
               <div>
-                <h2 class="ui-app-panel__title" id="health-title">Workspace health</h2>
+                <h2 class="ops-panel__title" id="health-title">Workspace health</h2>
                 <p>Sample workload for <span data-environment-label="">Production</span>.</p>
               </div>
               <span class="ui-badge ui-badge--success" id="health-state">Operational</span>
@@ -161,15 +159,15 @@
           </section>
 
           <section
-            class="ui-app-panel"
+            class="ops-panel"
             aria-labelledby="jobs-title"
             id="jobs"
             aria-busy="false"
             data-service-view="overview jobs"
           >
-            <div class="ui-app-panel__head">
+            <div class="ops-panel__head">
               <div>
-                <h2 class="ui-app-panel__title" id="jobs-title">Recent jobs</h2>
+                <h2 class="ops-panel__title" id="jobs-title">Recent jobs</h2>
                 <p id="jobs-description">Six sample runs in this environment.</p>
               </div>
               <span class="ui-state ui-state--reviewed" id="freshness">Sample data ready</span>
@@ -363,14 +361,14 @@
           </section>
 
           <section
-            class="ui-app-panel"
+            class="ops-panel"
             id="integrations"
             aria-labelledby="integrations-title"
             data-service-view="integrations"
           >
-            <div class="ui-app-panel__head">
+            <div class="ops-panel__head">
               <div>
-                <h2 class="ui-app-panel__title" id="integrations-title">Sample connections</h2>
+                <h2 class="ops-panel__title" id="integrations-title">Sample connections</h2>
                 <p>
                   Three common integration patterns. No credentials or external services are used.
                 </p>
@@ -427,14 +425,14 @@
           </section>
 
           <section
-            class="ui-app-panel"
+            class="ops-panel"
             id="settings"
             aria-labelledby="settings-title"
             data-service-view="settings"
           >
-            <div class="ui-app-panel__head">
+            <div class="ops-panel__head">
               <div>
-                <h2 class="ui-app-panel__title" id="settings-title">Appearance</h2>
+                <h2 class="ops-panel__title" id="settings-title">Appearance</h2>
                 <p>Try the same dashboard with different theme and spacing tokens.</p>
               </div>
             </div>

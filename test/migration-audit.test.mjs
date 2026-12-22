@@ -10,7 +10,6 @@ import { migrationAudit } from '../bin/migration-audit.mjs';
 
 const checker = fileURLToPath(new URL('../bin/bronto-ui-check.mjs', import.meta.url));
 const registry = JSON.parse(readFileSync(new URL('../MIGRATIONS.json', import.meta.url), 'utf8'));
-const rules = registry.migrations.find((edge) => edge.to === '0.17').audit.rules;
 
 function fixture(body) {
   const root = mkdtempSync(resolve(tmpdir(), 'bronto-ui-migration-'));
@@ -22,16 +21,19 @@ function fixture(body) {
 }
 
 test('every registered migration marker is reached by its literal rule', () => {
-  const audit = migrationAudit('0.17');
-  for (const rule of rules) {
-    for (const value of rule.values) {
-      const literal = rule.type.startsWith('member') ? `${rule.owner}.${value}` : value;
-      assert.ok(
-        audit.scan(literal).some((match) => match.rule === rule.id),
-        `${rule.id}: ${literal}`,
-      );
+  for (const { to, audit: definition } of registry.migrations.filter((edge) => edge.audit)) {
+    const audit = migrationAudit(to);
+    for (const rule of definition.rules) {
+      for (const value of rule.values) {
+        const literal = rule.type.startsWith('member') ? `${rule.owner}.${value}` : value;
+        assert.ok(
+          audit.scan(literal).some((match) => match.rule === rule.id),
+          `${rule.id}: ${literal}`,
+        );
+      }
     }
   }
+  const audit = migrationAudit('0.17');
   assert.match(audit.metadata.scope, /aliases.*computed/);
   assert.equal(audit.metadata.guide, 'docs/migrations/0.16-to-0.17.md');
 });

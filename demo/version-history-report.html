@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="../dist/css/dataviz.css" />
     <link rel="stylesheet" href="../dist/css/legend.css" />
     <link rel="stylesheet" href="../dist/css/annotations.css" />
-    <link rel="stylesheet" href="../dist/css/marks.css" />
   </head>
   <body>
     <main class="ui-report ui-report--numbered">
@@ -89,13 +88,10 @@
             </p>
             <p>
               The throughline:
-              <mark class="ui-mark ui-mark--accent ui-mark--draw"
-                >keep plain CSS as the universal substrate</mark
-              >
+              <mark>keep plain CSS as the universal substrate</mark>
               and add thin, opt-in layers on top —
-              <mark class="ui-mark ui-mark--underline">never a component framework</mark>. Breaking
-              changes are rationed to the minor; everything else lands as additive, drift-checked
-              surface.
+              <strong>never a component framework</strong>. Breaking changes are rationed to the
+              minor; everything else lands as additive, drift-checked surface.
             </p>
           </div>
         </div>
@@ -711,13 +707,13 @@
               The default <code>dist/bronto.css</code> is otherwise unchanged. The Doto webfont also
               moved to woff2-only, cutting the six-weight payload from ~823 kB to ~35 kB.
             </p>
+            <blockquote>
+              <strong>Pinning.</strong>
+              Pre-1.0, breaking changes ship in the <em>minor</em> — pin to the minor
+              (<code>~0.5.0</code>). A bare <code>^0</code> / <code>*</code> wildcard does
+              <strong>not</strong> protect you.
+            </blockquote>
           </div>
-          <blockquote class="ui-bracket-note ui-bracket-note--accent">
-            <span class="ui-bracket-note__label">Pinning</span>
-            Pre-1.0, breaking changes ship in the <em>minor</em> — pin to the minor
-            (<code>~0.5.0</code>). A bare <code>^0</code> / <code>*</code> wildcard does
-            <strong>not</strong> protect you.
-          </blockquote>
         </article>
 
         <div class="ui-statgrid">

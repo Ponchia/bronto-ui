@@ -97,19 +97,16 @@ on top of the CSS, none of which require a framework commitment**:
   Removal requires a separate breaking minor, 0.20 or later, after consumer
   acceptance. New annotation CSS and classes are owned by
   `@ponchia/annotations`; Bronto UI retains generic tokens, figure stages and
-  independent DOM leader lines. See the
+  independent leader-line geometry. See the
   [migration guide](migrations/0.16-to-0.17.md).
 - **glyphs/** — static bitmap data and SSR-safe render helpers. The
   256-cell DOM renderers are for display and solid inline icons; the `.ui-icon`
   mask renderer is for dense icon-at-scale use.
 - **`css/analytical.css` — the analytical roll-up.** This convenience file
-  `@import`s exactly **nine** analytical figure/evidence leaves: `figure`,
-  `annotations`, `legend`, `marks`, `connectors`, `spotlight`, `crosshair`,
-  `selection`, and `highlights`. The adjacent opt-in leaves — `sources`,
-  `interval`, `clamp`, `state`, `generated`, `workbench`, and `command` — are
-  report/tooling/trust surfaces that are intentionally **not** part of the
-  analytical roll-up and must be imported individually. Importing
-  `analytical.css` does not pull in any of those seven. This roll-up and
+  `@import`s exactly three leaves: `figure`, `annotations` and `legend`. The
+  adjacent opt-in leaves (`sources`, `state`, `generated`, `workbench` and
+  `command`) are report, tooling and trust surfaces that must be imported
+  individually. This roll-up and
   `report-kit.css` retain the deprecated annotation leaf for existing
   consumers. New annotation compositions select UI leaves explicitly and
   load the standalone annotation stylesheet.

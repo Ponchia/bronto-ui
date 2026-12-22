@@ -5,6 +5,24 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Removed
+
+- **BREAKING:** fourteen opt-in or shell stylesheets that no active project used:
+  `app`, `bullet`, `clamp`, `connectors`, `crosshair`, `highlights`, `interval`,
+  `marks`, `selection`, `sidenote`, `spark`, `spotlight`, `textref` and `toc`.
+  Their classes, class keys, recipes, layered and unlayered exports go with them,
+  and so do `initConnectors`, `initCrosshair` and `initSpotlight`. The geometry in
+  `@ponchia/ui/connectors` stays. A search of every consumer checkout found uses
+  only in paused or retired projects pinned to an earlier release, so this uses
+  the unused-surface exception instead of a deprecation window. See the
+  [migration guide](docs/migrations/0.19-to-0.20.md), and run
+  `bronto-ui-check --migration 0.20` to list the literal uses.
+- `css/analytical.css` and `css/report-kit.css` no longer include those leaves.
+  The report kit falls from 62,716 to 45,756 bytes, and the default bundle from
+  98,059 to 92,666 bytes.
+
 ## 0.19.7 — 2026-12-20
 
 ### Changed
@@ -1947,7 +1965,7 @@ layer; the rest of the default `dist/bronto.css` is unchanged. Also folds in the
   tones; `--draw` reduced-motion-safe sweep) for use on `<mark>`, and
   `.ui-bracket-note` for bracketing a whole passage. Pure CSS on semantic
   tokens, monochrome by default, with `forced-colors` care. Documented in
-  [`docs/marks.md`](docs/marks.md).
+  [`docs/marks.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/marks.md).
 - **Connectors / leader lines** (`@ponchia/ui/css/connectors.css`,
   `@ponchia/ui/connectors`, `.ui-connector*`, `initConnectors`, `ui.connector()`):
   an opt-in layer that draws a line between two DOM elements (the
@@ -1963,20 +1981,20 @@ layer; the rest of the default `dist/bronto.css` is unchanged. Also folds in the
   callout note. `initSpotlight` positions the cutout (`--spot-x/y/w/h`) and
   re-places on resize/scroll and when `data-target` changes. Deliberately **not**
   a tour engine — the host owns step order/advancing/visibility. `useSpotlight`
-  in the bindings. Documented in [`docs/spotlight.md`](docs/spotlight.md).
+  in the bindings. Documented in [`docs/spotlight.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/spotlight.md).
 - **Crosshair / readout** (`@ponchia/ui/css/crosshair.css`, `.ui-crosshair*`,
   `.ui-readout`, `initCrosshair`, `ui.crosshair()`): an opt-in plot ruler +
   pinned readout. `initCrosshair` tracks the pointer over a
   `[data-bronto-crosshair]` plot, sets `--crosshair-x/y`, and dispatches
   `bronto:crosshair:move` with px + 0–1 fractions — it reports position only and
   never maps pixels to data (that needs the host's scales). `useCrosshair` in the
-  bindings. Documented in [`docs/crosshair.md`](docs/crosshair.md).
+  bindings. Documented in [`docs/crosshair.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/crosshair.md).
 - **Selection states** (`@ponchia/ui/css/selection.css`, `.ui-sel*`,
   `ui.sel()`): a tiny cross-cutting selection-emphasis vocabulary
   (`--on`/`--off`/`--maybe`) reusable on chart marks, table rows, list items, or
   map regions. The carve-out from brush/lasso — Bronto styles the states; the
   host owns the selection/hit-test logic. Documented in
-  [`docs/selection.md`](docs/selection.md).
+  [`docs/selection.md`](https://github.com/Ponchia/bronto-ui/blob/v0.19.7/docs/selection.md).
 - **Sources, citations & provenance** (`@ponchia/ui/css/sources.css`,
   `.ui-citation`/`.ui-source-card`/`.ui-source-list`/`.ui-provenance`,
   `ui.citation()`/`ui.source()`/`ui.provenance()`): an opt-in, CSS-only **trust

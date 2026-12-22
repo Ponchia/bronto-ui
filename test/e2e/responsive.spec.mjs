@@ -5,8 +5,8 @@ import { awaitDemoReady } from './_demo.mjs';
 /**
  * Mobile / responsive coverage. The shipped CSS carries real responsive
  * machinery that had ZERO e2e coverage: a page that must not scroll
- * horizontally on a phone, an admin shell that collapses (css/app.css ~239,
- * `max-width: 880px`), a site nav that folds into a `<details>` menu
+ * horizontally on a phone, the service demo's shell that collapses
+ * (demo/service.css, `max-width: 880px`), a site nav that folds into a `<details>` menu
  * (css/site.css ~236, `max-width: 720px`), overlays that become bottom
  * sheets / full-width drawers (css/overlay.css ~343, `max-width: 560px`) and
  * coarse-pointer touch-target enlargement (`@media (pointer: coarse)` →
@@ -142,8 +142,8 @@ test('dot readout scopes its wide matrix to the specimen scroller on mobile', as
 });
 
 // ---------------------------------------------------------------------------
-// 2. APP-SHELL COLLAPSE — css/app.css ~239. The public service demo mounts the
-//    real cross-service shell. Wide: a 2-column grid with rail and content
+// 2. SERVICE-SHELL COLLAPSE — demo/service.css. The public service demo owns
+//    its shell. Wide: a 2-column grid with rail and content
 //    side-by-side. Below 880px: a single column, rail goes horizontal (its own
 //    row above the content).
 // ---------------------------------------------------------------------------

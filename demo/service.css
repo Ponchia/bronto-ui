@@ -1,14 +1,388 @@
 /* Host composition for the service example. The package owns component paint;
    this file owns this dashboard's layout, table measure and account overflow. */
+/* The service example's own application shell: a sidebar rail, sticky topbar,
+   toolbar and panels that collapse to a horizontal rail below 880px. This was
+   the package's `css/app.css` leaf until 0.20; no live project used it, so it
+   now belongs to the one page that does. It sits in the `bronto` layer, after
+   the package, exactly where the leaf used to cascade. */
+@layer bronto {
+  .ops-shell {
+    display: grid;
+    grid-template-columns: var(--app-rail, 14rem) minmax(0, 1fr);
+    min-block-size: 100dvh;
+  }
+
+  .ops-shell--full {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* --- Sidebar rail --- */
+
+  .ops-rail {
+    background: var(--panel);
+    border-inline-end: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    /* The rail runs the full viewport height, so on a notched device its top and
+       bottom sit under the status bar and the home indicator. Grow the padding to
+       clear them; `max()` keeps the desktop value exactly as authored, since the
+       insets resolve to 0px there. The inline-start inset covers a landscape
+       rotation that puts the cutout on the rail's side. */
+    padding: max(var(--space-md), var(--safe-area-top)) var(--space-md)
+      max(var(--space-md), var(--safe-area-bottom)) max(var(--space-md), var(--safe-area-left));
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100svh;
+    overflow-y: auto;
+  }
+
+  .ops-rail__brand {
+    align-items: center;
+    color: var(--text);
+    display: flex;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: var(--display-weight);
+    gap: 0.5rem;
+    letter-spacing: var(--tracking-wide);
+    padding: 0.35rem 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .ops-rail__brand::before {
+    background: var(--accent);
+    border-radius: 50%;
+    content: '';
+    block-size: 0.5rem;
+    inline-size: 0.5rem;
+  }
+
+  .ops-nav {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .ops-nav__section {
+    color: var(--text-dim);
+    font-family: var(--sans);
+    font-size: var(--text-2xs);
+    letter-spacing: 0;
+    margin: var(--space-sm) 0 0.3rem;
+    padding: 0 0.5rem;
+    text-transform: none;
+  }
+
+  .ops-nav a {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    align-items: center;
+    border-inline-start: 2px solid transparent;
+    color: var(--text-soft);
+    display: flex;
+    font-family: var(--sans);
+    font-size: var(--text-sm);
+    gap: 0.55rem;
+    padding: 0.5rem 0.6rem;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .ops-nav a::before {
+    background: currentColor;
+    border-radius: 50%;
+    content: '';
+    block-size: 0.34rem;
+    opacity: 0.45;
+    inline-size: 0.34rem;
+  }
+
+  @media (hover: hover) {
+    .ops-nav a:hover {
+      background: var(--bg-accent);
+      color: var(--text);
+    }
+  }
+
+  /* Current page honours BOTH the `.is-active` class and `aria-current` — the
+     sibling `.ui-sitenav` signals current-page with `aria-current="page"`, so the
+     app-shell nav now accepts the same programmatic cue (author it for AT, not
+     just the visual class — C19). */
+  .ops-nav a.is-active,
+  .ops-nav a[aria-current]:not([aria-current='false']) {
+    background: var(--accent-soft);
+    border-inline-start-color: var(--accent);
+    color: var(--text);
+  }
+
+  @media (pointer: coarse) {
+    .ops-nav a {
+      min-block-size: var(--tap-target);
+      padding-inline: 0.9rem;
+    }
+  }
+
+  .ops-nav a.is-active::before,
+  .ops-nav a[aria-current]:not([aria-current='false'])::before {
+    opacity: 1;
+  }
+
+  /* Forced colours flatten var(--accent) (border + bg + text) to a single system
+     colour, so the active link collapses into its inactive siblings — only a
+     near-imperceptible tint/dot opacity delta survives, and current-page becomes
+     invisible to HCM users. Re-assert "current" on channels HCM preserves: a
+     Highlight start-border and marker dot, plus a NON-colour bold weight so the
+     cue does not rely on colour alone (WCAG 1.4.1). */
+  @media (forced-colors: active) {
+    .ops-nav a.is-active,
+    .ops-nav a[aria-current]:not([aria-current='false']) {
+      border-inline-start-color: Highlight;
+      font-weight: 700;
+    }
+
+    .ops-nav a.is-active::before,
+    .ops-nav a[aria-current]:not([aria-current='false'])::before {
+      background: Highlight;
+    }
+  }
+
+  .ops-rail__foot {
+    border-block-start: 1px solid var(--line);
+    color: var(--text-dim);
+    font-family: var(--sans);
+    font-size: var(--text-2xs);
+    margin-block-start: auto;
+    padding-block-start: var(--space-sm);
+  }
+
+  /* Account / identity slot — signed-in user + sign-out. A framework-
+     blessed home for what every shell otherwise hand-rolls. Pinned to the
+     rail end like __foot, but it stays visible when the rail collapses to
+     a horizontal bar on mobile (sign-out must not vanish). */
+  .ops-rail__account {
+    align-items: center;
+    display: flex;
+    gap: var(--space-xs);
+    margin-block-start: auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding-block-start: var(--space-sm);
+  }
+
+  .ops-rail__account > * {
+    min-inline-size: 0;
+  }
+
+  .ops-rail__account + .ops-rail__foot {
+    margin-block-start: 0;
+  }
+
+  /* --- Main column --- */
+
+  .ops-main {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .ops-topbar {
+    align-items: center;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(8px);
+    border-block-end: 1px solid var(--line);
+    display: flex;
+    gap: var(--space-md);
+    justify-content: space-between;
+
+    /* Sticks to the very top, so the bar's own background must bleed under the
+       status bar while its CONTENT clears it — pad, do not offset. */
+    padding: max(0.75rem, var(--safe-area-top)) var(--space-lg) 0.75rem;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-raised);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .ops-topbar {
+      backdrop-filter: none;
+      background: var(--surface-1);
+    }
+  }
+
+  .ops-topbar__title {
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    margin: 0;
+    text-transform: none;
+  }
+
+  .ops-content {
+    display: grid;
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+  }
+
+  /* --- Toolbar --- */
+
+  .ops-toolbar {
+    align-items: center;
+    border-block-end: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: space-between;
+    padding-block-end: var(--space-md);
+  }
+
+  .ops-toolbar__group {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* --- Panel --- */
+
+  .ops-panel {
+    display: grid;
+    gap: var(--space-md);
+    min-inline-size: 0;
+  }
+
+  .ops-panel__head {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: space-between;
+  }
+
+  .ops-panel__title {
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    margin: 0;
+    text-transform: none;
+  }
+
+  /* A service overview needs a compact scan, including on a phone. Keep the
+     generic stat tile available elsewhere; avoid framing every metric twice. */
+  .ops-panel > .ui-statgrid,
+  .ops-panel > .ui-app-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  }
+
+  .ops-panel > .ui-statgrid > .ui-stat,
+  .ops-panel > .ui-app-metrics > .ui-app-metric {
+    background: none;
+    border: 0;
+    border-block-start: 1px solid var(--line);
+    border-radius: 0;
+    padding: var(--space-md) 0;
+  }
+
+  .ops-panel__head p {
+    color: var(--text-dim);
+    margin: 0.3rem 0 0;
+  }
+
+  /* Navigation chrome never prints, like the package's own site chrome. */
+  @media print {
+    .ops-rail,
+    .ops-topbar {
+      display: none !important;
+    }
+  }
+
+  /* --- Mobile rail: navigation wraps instead of hiding destinations offscreen. --- */
+
+  @media (max-width: 880px) {
+    .ops-shell {
+      grid-template-columns: minmax(0, 1fr);
+
+      /* The shell keeps `min-block-size: 100dvh`, so with two auto rows the default
+         `align-content: stretch` distributes the leftover viewport across BOTH
+         tracks — ballooning the horizontal rail to ~half the screen. Pin tracks to
+         their content and let the content row absorb the slack. */
+      align-content: start;
+      grid-template-rows: auto 1fr;
+    }
+
+    .ops-rail {
+      flex-flow: row wrap;
+      block-size: auto;
+      overflow: visible;
+      position: static;
+      inset-block-start: 0;
+      z-index: calc(var(--z-raised) + 1);
+    }
+
+    .ops-rail__foot {
+      display: none;
+    }
+
+    /* The rail is flex-row here, so the base `margin-block-start: auto` (which
+       pushed account to the bottom in the column layout) is inert and account can
+       scroll off. Push it to the inline end instead so sign-out stays reachable. */
+    .ops-rail__account {
+      margin-block-start: 0;
+      margin-inline-start: auto;
+    }
+
+    .ops-nav {
+      display: flex;
+      flex: 1 0 100%;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+    }
+
+    .ops-nav__section {
+      display: none;
+    }
+
+    .ops-nav a {
+      flex: 1 1 auto;
+      justify-content: center;
+      border-inline-start: 0;
+      border-block-end: 2px solid transparent;
+      white-space: normal;
+    }
+
+    .ops-nav a.is-active,
+    .ops-nav a[aria-current]:not([aria-current='false']) {
+      border-inline-start: 0;
+      border-block-end-color: var(--accent);
+    }
+
+    /* No --app-rail-height token exists, so drop the redundant second sticky;
+       only the horizontal rail stays pinned. */
+    .ops-topbar {
+      position: static;
+    }
+
+    .ops-content {
+      padding: var(--space-md);
+    }
+  }
+}
+
 .service-demo [hidden] {
   display: none;
 }
 
-.service-demo .ui-app-rail {
+.service-demo .ops-rail {
   gap: var(--space-lg);
 }
 
-.service-demo .ui-app-rail__account {
+.service-demo .ops-rail__account {
   border-block-start: 1px solid var(--line);
   padding-block-start: var(--space-md);
 }
@@ -31,7 +405,7 @@
   font-size: var(--text-xs);
 }
 
-.service-demo .ui-app-topbar {
+.service-demo .ops-topbar {
   flex-wrap: wrap;
   gap: var(--space-sm);
   padding-block: var(--space-md);
@@ -51,7 +425,7 @@
   flex-shrink: 0;
 }
 
-.service-demo .ui-app-content {
+.service-demo .ops-content {
   align-content: start;
   gap: var(--space-lg);
 }
@@ -218,24 +592,24 @@
 }
 
 @media (max-width: 880px) {
-  .service-demo .ui-app-rail {
+  .service-demo .ops-rail {
     gap: var(--space-sm);
     align-items: center;
     border-inline-end: 0;
     border-block-end: 1px solid var(--line);
   }
 
-  .service-demo .ui-app-nav {
+  .service-demo .ops-nav {
     order: 1;
   }
 
-  .service-demo .ui-app-rail__account {
+  .service-demo .ops-rail__account {
     border: 0;
     padding: 0;
     max-inline-size: 46%;
   }
 
-  .service-demo .ui-app-topbar {
+  .service-demo .ops-topbar {
     padding-inline: var(--space-md);
   }
 }
@@ -250,7 +624,7 @@
     grid-column: 1 / -1;
   }
 
-  .service-demo .ui-app-rail__brand {
+  .service-demo .ops-rail__brand {
     font-size: var(--text-sm);
     padding-inline: 0;
   }
@@ -265,11 +639,11 @@
     font-size: var(--text-xs);
   }
 
-  .service-demo .ui-app-topbar {
+  .service-demo .ops-topbar {
     align-items: start;
   }
 
-  .service-demo .ui-app-nav a {
+  .service-demo .ops-nav a {
     min-block-size: 2.75rem;
     font-size: var(--text-xs);
     padding-inline: 0.35rem;
@@ -293,7 +667,7 @@
     gap: 0.35rem;
   }
 
-  .service-demo .ui-app-topbar__title {
+  .service-demo .ops-topbar__title {
     font-size: var(--text-lg);
   }
 
@@ -301,7 +675,7 @@
     inline-size: 100%;
   }
 
-  .service-demo .ui-app-panel__head p {
+  .service-demo .ops-panel__head p {
     font-size: var(--text-sm);
   }
 
@@ -358,7 +732,7 @@
     gap: 0;
   }
 
-  .service-demo .ui-app-panel > .ui-statgrid > .ui-stat {
+  .service-demo .ops-panel > .ui-statgrid > .ui-stat {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.25rem var(--space-md);
     align-items: baseline;
@@ -382,7 +756,7 @@
     margin: 0;
   }
 
-  .service-demo .ui-app-nav {
+  .service-demo .ops-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

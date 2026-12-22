@@ -145,9 +145,8 @@ export function connectRects(opts: ConnectRectsOptions): ConnectRectsResult;
  * elements (or two points) with a leader line.
  *
  * Pure functions only: they take points/rects and return SVG path strings (or
- * resolved coordinates). They own no DOM, no scales, and no live tracking —
- * that optional glue lives in `@ponchia/ui/behaviors` (`initConnectors`). This
- * is the page-coordinate, element-to-element cousin of the figure-coordinate
+ * resolved coordinates). They own no DOM, no scales, and no live tracking.
+ * This is the page-coordinate, element-to-element cousin of the figure-coordinate
  * `@ponchia/ui/annotations` helpers.
  *
  *   import { connectRects } from '@ponchia/ui/connectors';

@@ -38,7 +38,6 @@ export const CORE_BUNDLE = new Set([
   'overlay',
   'disclosure',
   'table',
-  'app',
 ]);
 
 /** The opt-in leaves: exported, not part of the default bundle, not core itself. */
