@@ -5,6 +5,13 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Fixed
+
+- A `ui-field` beside a taller one keeps its label and control together, and the
+  icon of a `ui-input-icon` stays in line with its input.
+
 ## 0.20.0 — 2026-12-22
 
 ### Added

@@ -121,7 +121,8 @@ is not a substitute for this live check.
    dist-tag policy through the trusted publisher's **Allow npm dist-tag**
    permission and reports the tags before and after. A `next` tag left below
    `latest` is removed; `latest` never moves backwards; `maint-*` tags are
-   untouched. It never publishes; rerun it alone to reapply the policy. See
+   untouched. It never publishes; rerun it alone to reapply the policy. Releases
+   run one at a time, so the next tag stays pending until this job is answered. See
    [ADR-0006](adr/0006-trusted-publishing.md).
 
 ## Release tooling

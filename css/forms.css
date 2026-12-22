@@ -3,6 +3,8 @@
    ========================================================================== */
 
 .ui-field {
+  /* Beside a taller field, keep the label and its control together. */
+  align-content: start;
   display: grid;
   gap: 0.35rem;
 }
@@ -253,7 +255,9 @@
    input keeps full width and gains padding on the icon side. --end moves
    the icon to the inline-end. RTL falls out of the logical props. --- */
 .ui-input-icon {
-  display: block;
+  /* Centres the input like the icon, so they stay in line when stretched. */
+  align-items: center;
+  display: grid;
   position: relative;
 }
 
