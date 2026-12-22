@@ -216,7 +216,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@axe-core/playwright": "^4.11.3",
-    "@playwright/test": "1.60.0",
+    "@playwright/test": "1.66.1",
     "github-actionlint": "^1.7.12",
     "jsdom": "^31.0.0",
     "knip": "^6.39.0",

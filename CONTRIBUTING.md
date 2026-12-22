@@ -210,7 +210,7 @@ For local browser regression work, use `npm run test:e2e:nonpixel`.
 when the screenshot gate itself is the target. For a local authoritative
 pixel check with Docker running, use `npm run test:e2e:visual:container`;
 it mounts the current worktree into
-`mcr.microsoft.com/playwright:v1.60.0-jammy` and runs the Chromium visual
+`mcr.microsoft.com/playwright:v1.66.1-noble` and runs the Chromium visual
 spec there. Packed examples also have `npm run test:examples:visual`, which is
 a local-safe desktop + mobile screenshot/layout health smoke; it does not
 author or compare committed PNG baselines.

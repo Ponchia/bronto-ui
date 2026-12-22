@@ -51,7 +51,7 @@ an existing server, so tests cannot silently inspect another checkout.
 
 ## Motion policy is an observed browser contract
 
-The pinned Playwright 1.60 runner receives reduced motion through
+The pinned Playwright runner receives reduced motion through
 `use.contextOptions.reducedMotion`. Its top-level `use.reducedMotion` key is
 not forwarded to the browser context. `browser-environment.spec.mjs` checks
 the actual media query and computed scroll behavior in every engine; accepting

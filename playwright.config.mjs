@@ -7,7 +7,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 /**
  * Visual + a11y + cross-engine regression. Runs ONLY in the pinned
- * Playwright container (CI: mcr.microsoft.com/playwright:v1.60.0-jammy,
+ * Playwright container (CI: mcr.microsoft.com/playwright:v1.66.1-noble,
  * and the same image locally to author baselines) so screenshot
  * rasterisation is identical everywhere — no cross-OS font flake. The
  * committed baselines under test/e2e/__screenshots__ are Linux/Chromium.
@@ -46,7 +46,7 @@ export default defineConfig({
   },
   use: {
     baseURL,
-    // Playwright 1.60 forwards this BrowserContext option only through
+    // Playwright forwards this BrowserContext option only through
     // contextOptions; a top-level use.reducedMotion is silently ignored.
     // browser-environment.spec proves the actual media query and scroll mode.
     contextOptions: { reducedMotion: 'reduce' },
