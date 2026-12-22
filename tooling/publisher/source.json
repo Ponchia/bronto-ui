@@ -183,6 +183,13 @@
       "advisory": "GHSA-mhqm-9wj8-w7r4"
     }
   },
+  "reviewedDirectRemovals": {
+    "init-package-json": {
+      "sourceRange": "^8.2.5",
+      "advisory": "GHSA-fc4x-77cm-c82f",
+      "requiredBy": "lib/commands/init.js"
+    }
+  },
   "compatibility": {
     "purpose": "npm-11.21.1-publisher-tar-8",
     "commands": ["--version", "pack", "publish"],
