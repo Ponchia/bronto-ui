@@ -133,11 +133,14 @@ export function createAuditGraph(manifest, lock, source, policy) {
   };
   const packages = structuredClone(lock.packages);
   packages[''] = { ...packages[''], dependencies: auditManifest.dependencies };
+  const removed = policy.reviewedDirectRemovals ?? {};
   packages['node_modules/npm'] = {
     version: source.version,
     resolved: policy.url,
     integrity: policy.integrity,
-    dependencies: source.dependencies,
+    dependencies: Object.fromEntries(
+      Object.entries(source.dependencies ?? {}).filter(([name]) => !Object.hasOwn(removed, name)),
+    ),
   };
   return { manifest: auditManifest, lock: { ...lock, packages } };
 }
@@ -187,12 +190,63 @@ export function verifyReviewedPublisherDependencies(source, manifest, policy) {
     );
     expected[name] = replacement.version;
   }
+  for (const [name, removal] of Object.entries(reviewedRemovals(policy))) {
+    assert.ok(
+      Object.hasOwn(source.dependencies, name) && !Object.hasOwn(replacements, name),
+      `Unrecognized upstream dependency: ${name}`,
+    );
+    assert.equal(
+      source.dependencies[name],
+      removal.sourceRange,
+      `Upstream source dependency range changed: ${name}`,
+    );
+    delete expected[name];
+  }
   assert.deepEqual(
     manifest.dependencies,
     expected,
-    'Publisher runtime differs from original npm source plus reviewed exact replacements',
+    'Publisher runtime differs from original npm source plus reviewed replacements and removals',
   );
   assert.deepEqual(manifest.overrides, policy.overrides, 'Unexpected dependency substitutions');
+}
+
+function reviewedRemovals(policy) {
+  const removals = policy.reviewedDirectRemovals ?? {};
+  assert.ok(
+    removals && typeof removals === 'object' && !Array.isArray(removals),
+    'Invalid reviewed removal policy',
+  );
+  for (const [name, removal] of Object.entries(removals)) {
+    assert.deepEqual(
+      Object.keys(removal ?? {}).sort(),
+      ['advisory', 'requiredBy', 'sourceRange'],
+      `Incomplete security removal: ${name}`,
+    );
+    assert.match(
+      removal.advisory,
+      /^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$/,
+      `Missing security rationale: ${name}`,
+    );
+  }
+  return removals;
+}
+
+/**
+ * A removed package must be absent everywhere, and only the one reviewed source
+ * file may load it. That file belongs to a command the publisher refuses to run.
+ */
+export async function verifyRemovedDependencies(directory, installed, policy) {
+  for (const [name, removal] of Object.entries(reviewedRemovals(policy))) {
+    for (const [path, item] of installed)
+      assert.notEqual(item.name, name, `Removed dependency is installed: ${path}`);
+    const loaders = [];
+    for (const path of Object.keys(policy.files)) {
+      if (!/\.c?js$/.test(path)) continue;
+      const text = (await regularBytes(join(directory, path))).toString('utf8');
+      if (text.includes(`'${name}'`) || text.includes(`"${name}"`)) loaders.push(path);
+    }
+    assert.deepEqual(loaders, [removal.requiredBy], `Unreviewed use of removed ${name}`);
+  }
 }
 
 export async function verifyCompatibility(prefix, policy) {
@@ -227,6 +281,7 @@ export async function auditSourcePublisher(prefix, reportPath) {
     manifest,
     await json(join(prefix, 'package-lock.json')),
   );
+  await verifyRemovedDependencies(join(prefix, 'source'), installed, policy);
   // The CLI source is outside node_modules, but is still a component in the
   // complete audit. Normalize that source node into an audit-only lock; retain
   // every installed dependency, version and edge without omitting any finding.

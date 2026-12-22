@@ -4,6 +4,8 @@ The original npm 11.21.1 source inventory and hashes remain unchanged. The
 complete locked dependency graph uses the reviewed patched glob 14.0.9,
 minimatch 11.0.12 and tar 8.1.7 replacements recorded in source.json. The
 full audit includes the original npm source node and every installed package.
+`init-package-json` is left out: only `npm init` loads it, and its `promzard`
+dependency has no fixed release (GHSA-fc4x-77cm-c82f).
 
 Tar 8 uses Web streams. The separately hash-pinned publisher-cli.cjs and
 archive-compat.cjs adapt only the reviewed creation, synchronous listing and
