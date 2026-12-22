@@ -41,6 +41,9 @@
 - The Mermaid theme draws shapes with an outline as strong as the edges between
   them, without the shadow that Mermaid 12 adds. That shadow glowed in the dark
   theme. Rows of an entity table are no longer black there.
+- A long label in a Mermaid sequence or C4 diagram stays inside its box.
+  `brontoMermaidTheme()` now also returns `fontFamily`, which those two measure
+  with.
 
 ## 0.20.0 — 2026-12-22
 

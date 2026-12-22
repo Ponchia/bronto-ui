@@ -24,8 +24,10 @@ mermaid.initialize(brontoMermaidTheme()); // light
 await mermaid.run();
 ```
 
-`brontoMermaidTheme(theme)` returns `{ theme: 'base', themeVariables }` ready to
-spread into `initialize`. Pass `'dark'` for the dark palette, or read the active
+`brontoMermaidTheme(theme)` returns `{ theme: 'base', fontFamily, themeVariables }`
+ready to spread into `initialize`. Keep `fontFamily` if you build the config
+yourself: sequence and C4 diagrams measure their labels with it, and without it a
+long label runs out of its box. Pass `'dark'` for the dark palette, or read the active
 bronto theme:
 
 ```js
@@ -47,18 +49,16 @@ below):
 
 ```html
 <script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
   import { brontoMermaidTheme } from 'https://cdn.jsdelivr.net/npm/@ponchia/ui@VERSION/tokens/mermaid.js';
   mermaid.initialize(brontoMermaidTheme('light'));
   await mermaid.run();
 </script>
 ```
 
-> **There is no classic-script path.** Mermaid v11 ships **no UMD bundle** —
-> its `dist/` is ESM-chunked, so vendoring a `mermaid.min.js` for a plain
-> `<script src>` is a dead end. In the browser it is the ES-module import
-> above (over a real `http(s)` origin); for everything else, pre-render to a
-> frozen SVG with `mmdc` (below) so there is no runtime at all.
+> **Classic script.** Mermaid also ships `dist/mermaid.min.js`, one file that sets
+> `window.mermaid`. It works from disk, but it is several megabytes, so for a
+> finished report pre-render to a frozen SVG with `mmdc` (below) instead.
 
 > **file:// portability.** A report opened straight from disk (`file://`) cannot
 > `import` the `@ponchia/ui/mermaid` module **nor** `fetch('…/mermaid.json')` —

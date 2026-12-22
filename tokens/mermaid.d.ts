@@ -12,10 +12,11 @@ export interface MermaidThemeVariables {
 /** Resolved Mermaid `base` themeVariables for each bronto theme. */
 export declare const mermaid: { light: MermaidThemeVariables; dark: MermaidThemeVariables };
 
-/** Ready-to-spread Mermaid config (`{ theme: 'base', themeVariables }`) for a
- *  bronto theme. Unknown/omitted falls back to light. */
+/** Ready-to-spread Mermaid config (`{ theme: 'base', fontFamily, themeVariables }`)
+ *  for a bronto theme. Unknown/omitted falls back to light. */
 export declare function brontoMermaidTheme(theme?: 'light' | 'dark'): {
   theme: 'base';
+  fontFamily: string;
   themeVariables: MermaidThemeVariables;
 };
 

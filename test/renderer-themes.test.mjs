@@ -33,6 +33,7 @@ test('Mermaid helper selects base theme variables and falls back to light', () =
 
   assert.equal(light.theme, 'base');
   assert.equal(light.themeVariables, mermaid.light);
+  assert.equal(light.fontFamily, mermaid.light.fontFamily);
   assert.equal(dark.theme, 'base');
   assert.equal(dark.themeVariables, mermaid.dark);
   assert.equal(unknown.themeVariables, mermaid.light);

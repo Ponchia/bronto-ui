@@ -181,7 +181,9 @@ export const mermaid = {
 /** Ready-to-spread Mermaid config for a bronto theme (default `light`):
  *  `mermaid.initialize(brontoMermaidTheme(document.documentElement.dataset.theme))`. */
 export function brontoMermaidTheme(theme = 'light') {
-  return { theme: 'base', themeVariables: mermaid[theme === 'dark' ? 'dark' : 'light'] };
+  const themeVariables = mermaid[theme === 'dark' ? 'dark' : 'light'];
+  // Sequence and C4 diagrams size their boxes with this font, not the theme's.
+  return { theme: 'base', fontFamily: themeVariables.fontFamily, themeVariables };
 }
 
 export default brontoMermaidTheme;

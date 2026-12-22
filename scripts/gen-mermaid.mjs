@@ -138,7 +138,7 @@ const themes = { light: themeVars('light'), dark: themeVars('dark') };
 export function buildMermaidJson() {
   const out = {
     $comment:
-      "@ponchia/ui Mermaid `base` themeVariables resolved to static colours per theme. Pass as mermaid.initialize({ theme: 'base', themeVariables }). Monochrome surfaces + one rationed accent; the categorical palette (pie/git/journey) is the CVD-safe charts set. Generated from the token source — do not edit by hand; run `npm run mermaid:build`. Drift-checked in CI.",
+      "@ponchia/ui Mermaid `base` themeVariables resolved to static colours per theme. Pass as mermaid.initialize({ theme: 'base', fontFamily: themeVariables.fontFamily, themeVariables }). Monochrome surfaces + one rationed accent; the categorical palette (pie/git/journey) is the CVD-safe charts set. Generated from the token source — do not edit by hand; run `npm run mermaid:build`. Drift-checked in CI.",
     light: themes.light,
     dark: themes.dark,
   };
@@ -159,7 +159,9 @@ export async function buildMermaidJs() {
     `/** Ready-to-spread Mermaid config for a bronto theme (default \`light\`):\n` +
     ` *  \`mermaid.initialize(brontoMermaidTheme(document.documentElement.dataset.theme))\`. */\n` +
     `export function brontoMermaidTheme(theme = 'light') {\n` +
-    `  return { theme: 'base', themeVariables: mermaid[theme === 'dark' ? 'dark' : 'light'] };\n` +
+    `  const themeVariables = mermaid[theme === 'dark' ? 'dark' : 'light'];\n` +
+    `  // Sequence and C4 diagrams size their boxes with this font, not the theme's.\n` +
+    `  return { theme: 'base', fontFamily: themeVariables.fontFamily, themeVariables };\n` +
     `}\n\n` +
     `export default brontoMermaidTheme;\n`;
   // Format through Prettier so the committed file is byte-stable AND passes
@@ -181,10 +183,11 @@ export interface MermaidThemeVariables {
 /** Resolved Mermaid \`base\` themeVariables for each bronto theme. */
 export declare const mermaid: { light: MermaidThemeVariables; dark: MermaidThemeVariables };
 
-/** Ready-to-spread Mermaid config (\`{ theme: 'base', themeVariables }\`) for a
- *  bronto theme. Unknown/omitted falls back to light. */
+/** Ready-to-spread Mermaid config (\`{ theme: 'base', fontFamily, themeVariables }\`)
+ *  for a bronto theme. Unknown/omitted falls back to light. */
 export declare function brontoMermaidTheme(theme?: 'light' | 'dark'): {
   theme: 'base';
+  fontFamily: string;
   themeVariables: MermaidThemeVariables;
 };
 
