@@ -5,6 +5,15 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## 0.21.1 — 2026-12-23
+
+### Changed
+
+- **The documentation moved to <https://docs.zeno.observer/bronto-ui/>.** Paths
+  stay the same, and the old `ponchia.github.io` addresses redirect. The package
+  homepage, README, guides and `llms.txt` link to the new address. Styles, class
+  names and behaviors are the same as in 0.21.0.
+
 ## 0.21.0 — 2026-12-22
 
 ### Changed
