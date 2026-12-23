@@ -557,7 +557,7 @@ semantics — the CSS can't add ARIA for you:
   content use `.ui-popover` + `initPopover()` (collision-aware).
 
 > **Verify a rebrand:** open
-> [the theme playground](https://ponchia.github.io/bronto-ui/demo/theme-playground.html) — paste
+> [the theme playground](https://docs.zeno.observer/bronto-ui/demo/theme-playground.html) — paste
 > your `--accent`, see the derived family and the computed WCAG ratios
 > for `--accent-text` / `--accent` against the surface, and copy the CSS
 > + DTCG override. This is the instrument for the "verify your hue"

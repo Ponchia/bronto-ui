@@ -189,7 +189,7 @@ test('shipped client preserves reviewed bytes and only counts eligible project p
   );
   assert.equal(audienceConfig.enabled, true);
   assert.equal(audienceConfig.site, 'bronto-ui');
-  assert.deepEqual(audienceConfig.origins, ['https://ponchia.github.io']);
+  assert.deepEqual(audienceConfig.origins, ['https://docs.zeno.observer']);
   assert.equal(audienceConfig.paths.length, 76);
   assert(Array.isArray(audienceConfig.referrers));
   assert(
@@ -204,8 +204,8 @@ test('shipped client preserves reviewed bytes and only counts eligible project p
   assert(!audienceConfig.paths.includes('/bronto-ui/privacy/'));
   const f = fixture({
     location: {
-      origin: 'https://ponchia.github.io',
-      hostname: 'ponchia.github.io',
+      origin: 'https://docs.zeno.observer',
+      hostname: 'docs.zeno.observer',
       pathname: '/bronto-ui/',
     },
   });

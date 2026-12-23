@@ -19,7 +19,7 @@ import { audienceConfig } from '../site/audience-config.js';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(process.argv[2] || join(repo, '_site'));
 const canonicalBase = (
-  process.env.BRONTO_SITE_URL || 'https://ponchia.github.io/bronto-ui'
+  process.env.BRONTO_SITE_URL || 'https://docs.zeno.observer/bronto-ui'
 ).replace(/\/$/, '');
 const url = (path) => `${canonicalBase}/${path}`;
 // Cloudflare Web Analytics is enabled manually for this public documentation
@@ -27,7 +27,7 @@ const url = (path) => `${canonicalBase}/${path}`;
 const publicAnalyticsBeacon = audienceConfig.enabled
   ? ''
   : `<script>
-  if (window.location.hostname === 'ponchia.github.io' && window.location.pathname.startsWith('/bronto-ui/')) {
+  if (window.location.hostname === 'docs.zeno.observer' && window.location.pathname.startsWith('/bronto-ui/')) {
     const beacon = document.createElement('script');
     beacon.type = 'module';
     beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -198,7 +198,7 @@ const sharedHeader = (current, p) => `<a class="skip-link" href="#main">Skip to 
 const sharedFooter = (p) => `<footer class="site-footer"><div class="site-footer__inner">
   <div><a class="footer-mark" href="${p}">bronto<span>ui</span>.</a><p>Interfaces for work that needs to be understood.</p></div>
   <div class="footer-links"><a href="${p}examples/">Examples</a><a href="${p}components/">Components</a><a href="${p}docs/">Docs</a><a href="${p}lab/">Lab</a></div>
-  <div class="footer-links"><a href="https://github.com/Ponchia/bronto-ui">GitHub ↗</a><a href="https://www.npmjs.com/package/@ponchia/ui">npm ↗</a><a href="https://ponchia.github.io/bronto-annotations/">Annotation engine ↗</a><a href="https://brontolotto.observer/projects/bronto-ui/">About the project ↗</a></div>
+  <div class="footer-links"><a href="https://github.com/Ponchia/bronto-ui">GitHub ↗</a><a href="https://www.npmjs.com/package/@ponchia/ui">npm ↗</a><a href="https://docs.zeno.observer/bronto-annotations/">Annotation engine ↗</a><a href="https://brontolotto.observer/projects/bronto-ui/">About the project ↗</a></div>
   <div class="footer-bottom"><span>MIT licensed · Created by <a href="https://brontolotto.observer/">Ponchia</a> · <a href="${p}privacy/">Privacy</a><span data-audience-preference></span></span><span>Static HTML · Bronto UI CSS · No framework runtime</span></div>
 </div></footer>`;
 const rendered = (outFile, current, title, description, inner) => {

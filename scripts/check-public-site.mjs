@@ -186,7 +186,7 @@ try {
     );
     if (!audienceConfig.enabled) {
       assert(
-        html.includes("window.location.hostname === 'ponchia.github.io'") &&
+        html.includes("window.location.hostname === 'docs.zeno.observer'") &&
           html.includes("window.location.pathname.startsWith('/bronto-ui/')"),
         `Only the public Bronto UI GitHub Pages hostname/path may load the Cloudflare beacon: ${path}`,
       );
