@@ -1,6 +1,6 @@
 {
   "name": "@ponchia/ui",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "type": "module",
   "description": "CSS-first UI building blocks for developer tools, dashboards and reports. Accessible, framework-agnostic, zero runtime dependencies.",
   "keywords": [
@@ -28,7 +28,7 @@
     "type": "git",
     "url": "git+https://github.com/Ponchia/bronto-ui.git"
   },
-  "homepage": "https://ponchia.github.io/bronto-ui/",
+  "homepage": "https://docs.zeno.observer/bronto-ui/",
   "funding": {
     "type": "ko-fi",
     "url": "https://ko-fi.com/ponchia"

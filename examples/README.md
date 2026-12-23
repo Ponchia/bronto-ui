@@ -7,7 +7,7 @@ and exports an npm consumer receives, so a broken consumer surface fails the
 build before release.
 
 These source projects are available in the repository and are not part of the
-published npm package. The public website's [curated examples](https://ponchia.github.io/bronto-ui/examples/)
+published npm package. The public website's [curated examples](https://docs.zeno.observer/bronto-ui/examples/)
 show complete interface compositions. The [Vanilla Vite starter](vanilla-vite/README.md)
 includes the same evidence workspace as a second entry, alongside its small
 theme-and-toast page.

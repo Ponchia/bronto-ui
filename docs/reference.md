@@ -6,7 +6,7 @@
 
 The complete public surface, generated from the typed contract. Live
 rendering of every class is the kitchen-sink demo:
-**<https://ponchia.github.io/bronto-ui/>**. Theming knobs and the token
+**<https://docs.zeno.observer/bronto-ui/>**. Theming knobs and the token
 contract: [docs/theming.md](theming.md).
 
 - 611 classes across 168 component groups

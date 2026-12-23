@@ -338,7 +338,7 @@ commands must leave the menu open. Retain and dispose the binding on every close
 
 Keyboard behavior follows the [toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
 and the relevant flat-menu parts of the [menu pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/).
-The runnable fixture is [workspace interactions](https://ponchia.github.io/bronto-ui/demo/workspace-primitives.html).
+The runnable fixture is [workspace interactions](https://docs.zeno.observer/bronto-ui/demo/workspace-primitives.html).
 
 ## Controlled pixel splitters and collapsed panes
 

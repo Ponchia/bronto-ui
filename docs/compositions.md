@@ -5,7 +5,7 @@ not to decide how many parts a page should contain.
 
 ## Workspace evidence review
 
-The [evidence workspace](https://ponchia.github.io/bronto-ui/examples/workspace/)
+The [evidence workspace](https://docs.zeno.observer/bronto-ui/examples/workspace/)
 is a complete selection → inspection → decision composition. Compare a captured
 baseline and trial, switch to an unobserved run, inspect the retained source,
 and record a local next step. The figure, fallback table, source and review
@@ -96,7 +96,7 @@ Inspect the [HTML](https://github.com/Ponchia/bronto-ui/blob/main/examples/vanil
 and [host script](https://github.com/Ponchia/bronto-ui/blob/main/examples/vanilla-vite/src/workspace-evidence.mjs).
 Check the complete task at a narrow width, with keyboard input, in both themes
 and in print. Focused primitives remain in the
-[workspace interaction specimen](https://ponchia.github.io/bronto-ui/demo/workspace-primitives.html).
+[workspace interaction specimen](https://docs.zeno.observer/bronto-ui/demo/workspace-primitives.html).
 
 ## Service overview
 
@@ -120,7 +120,7 @@ Use `ui-delta--invert` when a decrease
 is favorable, such as queue delay. Unknown, stale, and failed are distinct
 states; do not present missing observations as success.
 
-The complete specimen is [service.html](https://ponchia.github.io/bronto-ui/demo/service.html). On a phone,
+The complete specimen is [service.html](https://docs.zeno.observer/bronto-ui/demo/service.html). On a phone,
 navigation wraps and the compact metrics leave room for the work queue.
 The specimen owns deterministic loading, empty, error and stale scenarios,
 search/environment filtering and a local sample-job dialog. Unknown observations
@@ -151,7 +151,7 @@ inside a narrow panel on a wide desktop.
 ```
 
 A splitter does not choose a product's collapse policy. The
-[workbench specimen](https://ponchia.github.io/bronto-ui/demo/workbench.html) stacks its two panes below 42rem
+[workbench specimen](https://docs.zeno.observer/bronto-ui/demo/workbench.html) stacks its two panes below 42rem
 of container width and hides the inactive resize handle and resize controls.
 Both panes remain available. A tool that needs a pane switch instead should
 keep that policy in its own component.
@@ -174,8 +174,8 @@ Use the core stylesheet plus `report-kit.css` for a standalone HTML report.
 Use real asset URLs in HTML; package specifiers resolve only in build tools.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.21.0/dist/bronto.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.21.0/dist/css/report-kit.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.21.1/dist/bronto.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.21.1/dist/css/report-kit.css" />
 <article class="ui-report">
   <header class="ui-report__cover ui-report__cover--compact">
     <h1 class="ui-report__title">Keep the current configuration</h1>
@@ -197,7 +197,7 @@ still contain wider figures and evidence tables. Print uses 11pt ink-on-white
 text. Use the `--report-measure` and `--report-width` hooks deliberately.
 Do not apply `ui-display` to every report heading.
 
-The [standalone specimen](https://ponchia.github.io/bronto-ui/demo/report-standalone.html) keeps its decision
+The [standalone specimen](https://docs.zeno.observer/bronto-ui/demo/report-standalone.html) keeps its decision
 before collapsed navigation. Verify the recommendation and its source are
 findable, the text remains readable at narrow widths, and the PDF retains
 claims, captions, and evidence across page boundaries.
@@ -281,5 +281,5 @@ an observation must not automatically replay the original operation.
 ```
 
 Identity, freshness thresholds, verification, retries and disclosure decisions
-remain application policy. The [workspace interactions example](https://ponchia.github.io/bronto-ui/demo/workspace-primitives.html)
+remain application policy. The [workspace interactions example](https://docs.zeno.observer/bronto-ui/demo/workspace-primitives.html)
 shows the compositions with the keyboard, splitter and command-sheet contracts.

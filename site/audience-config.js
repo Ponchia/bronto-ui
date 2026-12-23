@@ -2,7 +2,7 @@
 export const audienceConfig = {
   enabled: true,
   site: 'bronto-ui',
-  origins: ['https://ponchia.github.io'],
+  origins: ['https://docs.zeno.observer'],
   paths: [
     '/bronto-ui/',
     '/bronto-ui/components/',
@@ -94,7 +94,7 @@ export const audienceConfig = {
     'lm.facebook.com',
     'perplexity.ai',
     'podosan.ch',
-    'ponchia.github.io',
+    'docs.zeno.observer',
     'search.yahoo.com',
     'semillero.chiararenda.com',
     'sense6.net',

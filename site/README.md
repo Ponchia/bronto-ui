@@ -76,8 +76,8 @@ application to supply its own content, state, logic, and composition CSS.
 
 Web Analytics is an optional, production-only Cloudflare beacon in the
 *published site shell* (not in the npm library). Cloudflare Web Analytics is
-registered manually for `ponchia.github.io` in the personal Cloudflare account.
-The loader only runs on `https://ponchia.github.io/bronto-ui/` pages, and must
+registered manually for `docs.zeno.observer` in the personal Cloudflare account.
+The loader only runs on `https://docs.zeno.observer/bronto-ui/` pages, and must
 not be enabled via automatic injection or added to the package runtime. It
 reports aggregate site traffic/performance without analytics cookies.
 

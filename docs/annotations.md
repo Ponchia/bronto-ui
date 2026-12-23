@@ -71,7 +71,7 @@ the selected item can render details in `.ui-inspector`, while the annotation
 engine receives the focused anchor and emits the matching overlay. Bronto UI
 styles the inspector and figure stage. The host owns hit-testing, selected IDs,
 camera/chart state, persistence and focus policy. See the standalone package's
-[documentation and examples](https://ponchia.github.io/bronto-annotations/)
+[documentation and examples](https://docs.zeno.observer/bronto-annotations/)
 for renderer adapters and editing.
 
 ## Legacy Bronto UI annotation surface (deprecated)

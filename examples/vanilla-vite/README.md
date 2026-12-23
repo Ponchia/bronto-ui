@@ -2,7 +2,7 @@
 
 This project contains two pages built from the public `@ponchia/ui` package:
 
-- `/workspace.html` is the complete [evidence workspace](https://ponchia.github.io/bronto-ui/examples/workspace/): select an observation, inspect its source, record a local review, change theme, and print the result.
+- `/workspace.html` is the complete [evidence workspace](https://docs.zeno.observer/bronto-ui/examples/workspace/): select an observation, inspect its source, record a local review, change theme, and print the result.
 - `/` is the small theme-and-toast integration example.
 
 ## Copy and run
@@ -131,5 +131,5 @@ print checks above.
 In Bronto UI's repository CI, the packed-example runner substitutes the
 candidate tarball for the published dependency and checks both entries. The
 public website's workspace demo is generated from these same workspace files.
-Read the [composition guide](https://ponchia.github.io/bronto-ui/docs/compositions.html#workspace-evidence-review)
+Read the [composition guide](https://docs.zeno.observer/bronto-ui/docs/compositions.html#workspace-evidence-review)
 for how the inspector, figure, source, and review fit together.

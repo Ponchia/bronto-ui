@@ -15,27 +15,27 @@ JavaScript behaviors. Use normal HTML or your framework's templates to build
 interfaces with shared typography, controls, themes, and information layout.
 The package has **zero runtime dependencies** and no framework peers.
 
-**[Website](https://ponchia.github.io/bronto-ui/)** ·
-**[Examples](https://ponchia.github.io/bronto-ui/examples/)** ·
-**[Components](https://ponchia.github.io/bronto-ui/components/)** ·
-**[Documentation](https://ponchia.github.io/bronto-ui/docs/)** ·
-[Laboratory](https://ponchia.github.io/bronto-ui/lab/)
+**[Website](https://docs.zeno.observer/bronto-ui/)** ·
+**[Examples](https://docs.zeno.observer/bronto-ui/examples/)** ·
+**[Components](https://docs.zeno.observer/bronto-ui/components/)** ·
+**[Documentation](https://docs.zeno.observer/bronto-ui/docs/)** ·
+[Laboratory](https://docs.zeno.observer/bronto-ui/lab/)
 
-[![An operations dashboard built using Bronto UI](https://raw.githubusercontent.com/Ponchia/bronto-ui/main/site/assets/operations.jpg)](https://ponchia.github.io/bronto-ui/examples/operations/)
+[![An operations dashboard built using Bronto UI](https://raw.githubusercontent.com/Ponchia/bronto-ui/main/site/assets/operations.jpg)](https://docs.zeno.observer/bronto-ui/examples/operations/)
 
 **Pre-1.0:** minor releases can contain breaking changes. The
-[upgrade checklist](https://ponchia.github.io/bronto-ui/docs/getting-started/upgrade.html)
+[upgrade checklist](https://docs.zeno.observer/bronto-ui/docs/getting-started/upgrade.html)
 and [stability contract](docs/stability.md) explain what to review.
 
 ## Start here
 
 | Your task | Start with |
 | --- | --- |
-| Try Bronto UI | [One-file example](https://ponchia.github.io/bronto-ui/demo/first-steps.html) and [first-component tutorial](https://ponchia.github.io/bronto-ui/docs/getting-started/first-component.html) |
+| Try Bronto UI | [One-file example](https://docs.zeno.observer/bronto-ui/demo/first-steps.html) and [first-component tutorial](https://docs.zeno.observer/bronto-ui/docs/getting-started/first-component.html) |
 | Build an application | The quick start below, then the [usage guide](docs/usage.md) and a framework guide |
-| Build an evidence workspace | [Try the workspace](https://ponchia.github.io/bronto-ui/examples/workspace/), then [copy and run its starter](https://github.com/Ponchia/bronto-ui/blob/main/examples/vanilla-vite/README.md) |
+| Build an evidence workspace | [Try the workspace](https://docs.zeno.observer/bronto-ui/examples/workspace/), then [copy and run its starter](https://github.com/Ponchia/bronto-ui/blob/main/examples/vanilla-vite/README.md) |
 | Produce a report or evidence document | [Report cookbook](docs/reporting.md) and [composition recipes](docs/compositions.md) |
-| Customize the visual identity | [Theming](docs/theming.md) and the [theme playground](https://ponchia.github.io/bronto-ui/demo/theme-playground.html) |
+| Customize the visual identity | [Theming](docs/theming.md) and the [theme playground](https://docs.zeno.observer/bronto-ui/demo/theme-playground.html) |
 | Contribute | [Contributing](https://github.com/Ponchia/bronto-ui/blob/main/CONTRIBUTING.md) and [repository map](https://github.com/Ponchia/bronto-ui/blob/main/docs/repository-map.md) |
 | Integrate with an agent or generator | [llms.txt](llms.txt), [class reference](docs/reference.md), and [package contract](docs/package-contract.md) |
 
@@ -58,7 +58,7 @@ Import it from your application stylesheet through a CSS-aware bundler:
 Or use a stylesheet URL in plain HTML, with no installation or build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.21.0/dist/bronto.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ponchia/ui@0.21.1/dist/bronto.css" />
 ```
 
 Both routes load the default stylesheet for the **version selected**.
@@ -85,7 +85,7 @@ must use an explicit JS subpath, such as `@ponchia/ui/classes`.
 ```
 
 Classes style the elements; your application supplies content, actions, labels,
-and state. The [first-component tutorial](https://ponchia.github.io/bronto-ui/docs/getting-started/first-component.html)
+and state. The [first-component tutorial](https://docs.zeno.observer/bronto-ui/docs/getting-started/first-component.html)
 puts this into a complete runnable page.
 
 ### 3. Add helpers when needed
@@ -197,7 +197,7 @@ and `data-elevation="soft"` provide convenience presets. Status and data-viz col
 Check both themes when changing the accent: custom colors are outside the
 shipped palette's contrast proof. See the [theming guide](docs/theming.md),
 [contrast matrix](docs/contrast.md), and
-[theme playground](https://ponchia.github.io/bronto-ui/demo/theme-playground.html).
+[theme playground](https://docs.zeno.observer/bronto-ui/demo/theme-playground.html).
 Mermaid, D2, and Vega theme exports contain resolved values; a later CSS override
 does not automatically recolor an already-rendered diagram.
 
@@ -228,7 +228,7 @@ test matrix. The maintained examples build against the actual npm tarball;
 see [how to run them](https://github.com/Ponchia/bronto-ui/blob/main/examples/README.md).
 
 Need callout placement, layout checks or persistent visual models? The
-[related-projects guide](https://ponchia.github.io/bronto-ui/docs/integration.html#related-bronto-projects) explains
+[related-projects guide](https://docs.zeno.observer/bronto-ui/docs/integration.html#related-bronto-projects) explains
 which Bronto project owns each job and what stays in your application.
 
 ## Accessibility and verification
@@ -267,7 +267,7 @@ Until `1.0.0`, breaking changes ship in the **minor** (`0.x.0`); patches
 (`0.x.y`) preserve the documented API. A range such as `~0.16.2` or `^0.16.2`
 accepts compatible patches while holding back `0.17.0`. Review the
 [CHANGELOG](CHANGELOG.md) and
-[upgrade checklist](https://ponchia.github.io/bronto-ui/docs/getting-started/upgrade.html)
+[upgrade checklist](https://docs.zeno.observer/bronto-ui/docs/getting-started/upgrade.html)
 before crossing a minor boundary.
 
 Documented names, roles, paths, and behavior contracts are versioned. Exact
