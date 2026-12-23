@@ -464,7 +464,7 @@ a grid and the tokens, then compose the parts:
 
 ### Working dashboard composition
 
-The [service dashboard demo](https://ponchia.github.io/bronto-ui/demo/service.html)
+The [service dashboard demo](https://docs.zeno.observer/bronto-ui/demo/service.html)
 uses these components together. Its Overview, Jobs, Integrations, and Settings
 links change the current view, page title, and `aria-current`; direct links and
 browser history work too. That routing is host code in `demo/service.js`, not

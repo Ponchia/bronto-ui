@@ -59,6 +59,6 @@ Keep the list bounded and offer more results explicitly. If a canvas uses pins,
 provide the same discussions in a keyboard-accessible list. Pins, positions,
 and annotation geometry are outside this CSS leaf.
 
-The [discussion specimen](https://ponchia.github.io/bronto-ui/demo/discussion.html) includes a narrow-container
+The [discussion specimen](https://docs.zeno.observer/bronto-ui/demo/discussion.html) includes a narrow-container
 example and a local reply/resolve demonstration. Its state lasts only until
 the page reloads.
