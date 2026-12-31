@@ -133,6 +133,15 @@ export const MAP = {
   tagLabelColor: 'var(--text)',
   tagLabelBackground: 'var(--panel-soft)',
   tagLabelBorder: 'var(--line)',
+
+  // Event model. Its boxes are tints, set below.
+  emTextColor: 'var(--text)',
+  emUiFill: 'var(--panel)',
+  emUiStroke: 'var(--edge)',
+  emSwimlaneBackgroundOdd: 'var(--bg-elevated)',
+  emSwimlaneBackgroundStroke: 'var(--line)',
+  emRelationStroke: 'var(--edge)',
+  emArrowhead: 'var(--edge)',
 };
 
 /** Diagrams whose colours Mermaid reads from a group of their own. */
@@ -146,6 +155,35 @@ const GROUPS = {
     blockFillColor: 'var(--panel)',
   },
   radar: { axisColor: 'var(--edge)', graticuleColor: 'var(--line-strong)' },
+  treeView: {
+    labelColor: 'var(--text)',
+    lineColor: 'var(--edge)',
+    iconColor: 'var(--text-dim)',
+    descriptionColor: 'var(--text-dim)',
+    highlightBg: 'var(--panel-soft)',
+    highlightStroke: 'var(--accent)',
+  },
+  railroad: {
+    terminalFill: 'var(--panel-soft)',
+    terminalStroke: 'var(--edge)',
+    terminalTextColor: 'var(--text)',
+    nonTerminalFill: 'var(--panel)',
+    nonTerminalStroke: 'var(--edge)',
+    nonTerminalTextColor: 'var(--text)',
+    lineColor: 'var(--edge)',
+    markerFill: 'var(--edge)',
+    specialFill: 'var(--bg-elevated)',
+    specialStroke: 'var(--edge)',
+    ruleNameColor: 'var(--text)',
+  },
+  // Its domains are tints, set below.
+  cynefin: {
+    textColor: 'var(--text)',
+    labelColor: 'var(--text)',
+    boundaryColor: 'var(--edge)',
+    cliffColor: 'var(--danger)',
+    arrowColor: 'var(--edge)',
+  },
   // Every key: Mermaid replaces the group whole.
   xyChart: {
     backgroundColor: 'var(--bg)',
@@ -198,6 +236,25 @@ export function themeVars(theme) {
       Object.entries(refs).map(([k, ref]) => [k, resolveRef(ref, theme)]),
     );
   out.xyChart.plotColorPalette = cat.join(',');
+  // Tints near the hue Mermaid gives each kind. Its own light fills stay light in the dark theme.
+  const [blue, orange, aqua, yellow, , , violet] = cat;
+  for (const [domain, color] of Object.entries({
+    complex: aqua,
+    complicated: blue,
+    clear: yellow,
+    chaotic: orange,
+    confusion: violet,
+  }))
+    out.cynefin[`${domain}Bg`] = tint(color, theme);
+  for (const [box, color] of Object.entries({
+    Command: blue,
+    Event: orange,
+    ReadModel: aqua,
+    Processor: violet,
+  })) {
+    out[`em${box}Fill`] = tint(color, theme);
+    out[`em${box}Stroke`] = color;
+  }
   return out;
 }
 

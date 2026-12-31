@@ -102,8 +102,15 @@ switch, re-`initialize` with the other palette and re-render.
   critical one is red, and the today line is the accent.
 - **Timeline, mindmap, kanban and radar** use a tint of the charts palette that
   carries the theme's text, edged in the full colour (`cScale0`…`cScale11`).
-- **XY chart, packet and radar** read a group of their own (`xyChart`, `packet`,
-  `radar`), so those values are objects.
+- **Cynefin and event models** use the same tints, near the hue Mermaid gives each
+  domain and each kind of box. Lanes and screens stay neutral.
+- **Tree views and railroad diagrams** are monochrome, like the structural ones.
+- **XY chart, packet, radar, tree view, railroad and cynefin** read a group of their
+  own (`xyChart`, `packet`, `radar`, `treeView`, `railroad`, `cynefin`), so those
+  values are objects.
+- **Mermaid 12 sets no colour for the words in an event model's boxes.** They take the
+  page's, so an inline drawing is right. For a dark picture outside a page, add
+  `themeCSS: '.em-box { color: #e6e6e6 }'` to the config. Mermaid 13 needs nothing.
 - **Sankey is not themed.** Mermaid fixes its colours and multiplies the flows
   into the page, which hides them in an inline SVG on a dark one. Show it as an
   `<img>`, or draw it with the light theme.

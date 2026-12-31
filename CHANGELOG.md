@@ -5,6 +5,22 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## 0.21.2 — 2026-12-31
+
+### Fixed
+
+- Text in D2 tables and classes can be read in both themes. Column names, member
+  signs, keys, member types and Markdown links had the colour of a hairline (1.3:1
+  to 2.5:1). They now use `--text-dim` (5.1:1 in light, 7.2:1 in dark). Dashed
+  connections and borders share that slot and are as strong as solid ones.
+- Mermaid tree views, cynefin, railroad diagrams and event models can be read in both
+  themes. The map set no colours for them, so Mermaid's light ones stayed, and words
+  in the dark theme were nearly invisible (1.0:1 to 1.2:1). They now have at least
+  7.2:1 in dark and 5.1:1 in light, measured with Mermaid 12.4.1 and 13.0.0. A tree
+  view's description had 3.0:1 in light. Other kinds of diagram are the same. With
+  Mermaid 12, a dark event model outside a page needs one more option, see
+  [Mermaid](docs/mermaid.md#which-diagrams-get-the-palette).
+
 ## 0.21.1 — 2026-12-23
 
 ### Changed

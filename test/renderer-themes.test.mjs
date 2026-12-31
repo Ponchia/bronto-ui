@@ -56,6 +56,40 @@ test('Mermaid labels stay readable on every tinted section and Gantt bar', () =>
   }
 });
 
+test('Mermaid trees, cynefin, railroad and event models carry text that can be read', () => {
+  for (const [name, vars] of Object.entries(mermaid)) {
+    const { background, treeView, railroad, cynefin } = vars;
+    const pairs = {
+      'a tree name': [treeView.labelColor, background],
+      'a highlighted tree name': [treeView.labelColor, treeView.highlightBg],
+      'a tree description': [treeView.descriptionColor, background],
+      'a railroad terminal': [railroad.terminalTextColor, railroad.terminalFill],
+      'a railroad rule': [railroad.nonTerminalTextColor, railroad.nonTerminalFill],
+      'a railroad special': [railroad.nonTerminalTextColor, railroad.specialFill],
+      'a railroad rule name': [railroad.ruleNameColor, background],
+      'an event lane': [vars.emTextColor, vars.emSwimlaneBackgroundOdd],
+    };
+    for (const domain of ['complex', 'complicated', 'clear', 'chaotic', 'confusion'])
+      pairs[`cynefin ${domain}`] = [cynefin.textColor, cynefin[`${domain}Bg`]];
+    for (const box of ['Ui', 'Processor', 'ReadModel', 'Command', 'Event'])
+      pairs[`an event model's ${box}`] = [vars.emTextColor, vars[`em${box}Fill`]];
+    for (const [part, colors] of Object.entries(pairs)) {
+      const ratio = contrastRatio(...colors.map(hexToRgb));
+      assert.ok(ratio >= 4.5, `${name}: ${part} has ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
+test('D2 table and class text stays readable on their rows', () => {
+  // The slots D2 writes with: names, types, then keys and member types; rows are filled with N7.
+  for (const [name, slots] of Object.entries(d2)) {
+    for (const text of ['B2', 'N2', 'AA2']) {
+      const ratio = contrastRatio(hexToRgb(slots[text]), hexToRgb(slots.N7));
+      assert.ok(ratio >= 4.5, `${name}: ${text} on N7 is ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
 test('D2 helpers expose both override maps and a resolved source vars block', () => {
   assert.equal(brontoD2Overrides(), d2.light);
   assert.equal(brontoD2Overrides('dark'), d2.dark);

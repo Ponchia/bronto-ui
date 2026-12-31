@@ -72,6 +72,13 @@
     "tagLabelColor": "#0a0a0a",
     "tagLabelBackground": "#ececea",
     "tagLabelBorder": "#d8d8d4",
+    "emTextColor": "#0a0a0a",
+    "emUiFill": "#ffffff",
+    "emUiStroke": "#686863",
+    "emSwimlaneBackgroundOdd": "#fbfbfa",
+    "emSwimlaneBackgroundStroke": "#d8d8d4",
+    "emRelationStroke": "#686863",
+    "emArrowhead": "#686863",
     "pie1": "#2a78d6",
     "pie2": "#eb6834",
     "pie3": "#1baf7a",
@@ -168,6 +175,39 @@
       "axisColor": "#686863",
       "graticuleColor": "#a8a8a2"
     },
+    "treeView": {
+      "labelColor": "#0a0a0a",
+      "lineColor": "#686863",
+      "iconColor": "#686863",
+      "descriptionColor": "#686863",
+      "highlightBg": "#ececea",
+      "highlightStroke": "#22272c"
+    },
+    "railroad": {
+      "terminalFill": "#ececea",
+      "terminalStroke": "#686863",
+      "terminalTextColor": "#0a0a0a",
+      "nonTerminalFill": "#ffffff",
+      "nonTerminalStroke": "#686863",
+      "nonTerminalTextColor": "#0a0a0a",
+      "lineColor": "#686863",
+      "markerFill": "#686863",
+      "specialFill": "#fbfbfa",
+      "specialStroke": "#686863",
+      "ruleNameColor": "#0a0a0a"
+    },
+    "cynefin": {
+      "textColor": "#0a0a0a",
+      "labelColor": "#0a0a0a",
+      "boundaryColor": "#686863",
+      "cliffColor": "#c01622",
+      "arrowColor": "#686863",
+      "complexBg": "#b3e0c8",
+      "complicatedBg": "#accaf2",
+      "clearBg": "#fadbb1",
+      "chaoticBg": "#fdc5b1",
+      "confusionBg": "#afb0df"
+    },
     "xyChart": {
       "backgroundColor": "#f4f4f2",
       "titleColor": "#0a0a0a",
@@ -182,7 +222,15 @@
       "yAxisTickColor": "#0a0a0a",
       "yAxisLineColor": "#0a0a0a",
       "plotColorPalette": "#2a78d6,#eb6834,#1baf7a,#eda100,#e87ba4,#008300,#4a3aa7,#e34948"
-    }
+    },
+    "emCommandFill": "#accaf2",
+    "emCommandStroke": "#2a78d6",
+    "emEventFill": "#fdc5b1",
+    "emEventStroke": "#eb6834",
+    "emReadModelFill": "#b3e0c8",
+    "emReadModelStroke": "#1baf7a",
+    "emProcessorFill": "#afb0df",
+    "emProcessorStroke": "#4a3aa7"
   },
   "dark": {
     "darkMode": true,
@@ -256,6 +304,13 @@
     "tagLabelColor": "#e6e6e6",
     "tagLabelBackground": "#242424",
     "tagLabelBorder": "#383838",
+    "emTextColor": "#e6e6e6",
+    "emUiFill": "#1c1c1c",
+    "emUiStroke": "#a0a0a0",
+    "emSwimlaneBackgroundOdd": "#181818",
+    "emSwimlaneBackgroundStroke": "#383838",
+    "emRelationStroke": "#a0a0a0",
+    "emArrowhead": "#a0a0a0",
     "pie1": "#3987e5",
     "pie2": "#d95926",
     "pie3": "#199e70",
@@ -352,6 +407,39 @@
       "axisColor": "#a0a0a0",
       "graticuleColor": "#555555"
     },
+    "treeView": {
+      "labelColor": "#e6e6e6",
+      "lineColor": "#a0a0a0",
+      "iconColor": "#a0a0a0",
+      "descriptionColor": "#a0a0a0",
+      "highlightBg": "#242424",
+      "highlightStroke": "#e5e8ec"
+    },
+    "railroad": {
+      "terminalFill": "#242424",
+      "terminalStroke": "#a0a0a0",
+      "terminalTextColor": "#e6e6e6",
+      "nonTerminalFill": "#1c1c1c",
+      "nonTerminalStroke": "#a0a0a0",
+      "nonTerminalTextColor": "#e6e6e6",
+      "lineColor": "#a0a0a0",
+      "markerFill": "#a0a0a0",
+      "specialFill": "#181818",
+      "specialStroke": "#a0a0a0",
+      "ruleNameColor": "#e6e6e6"
+    },
+    "cynefin": {
+      "textColor": "#e6e6e6",
+      "labelColor": "#e6e6e6",
+      "boundaryColor": "#a0a0a0",
+      "cliffColor": "#ff4d54",
+      "arrowColor": "#a0a0a0",
+      "complexBg": "#284c3c",
+      "complicatedBg": "#2b4565",
+      "clearBg": "#5b4424",
+      "chaoticBg": "#623626",
+      "confusionBg": "#464467"
+    },
     "xyChart": {
       "backgroundColor": "#121212",
       "titleColor": "#e6e6e6",
@@ -366,6 +454,14 @@
       "yAxisTickColor": "#e6e6e6",
       "yAxisLineColor": "#e6e6e6",
       "plotColorPalette": "#3987e5,#d95926,#199e70,#c98500,#d55181,#008300,#9085e9,#e66767"
-    }
+    },
+    "emCommandFill": "#2b4565",
+    "emCommandStroke": "#3987e5",
+    "emEventFill": "#623626",
+    "emEventStroke": "#d95926",
+    "emReadModelFill": "#284c3c",
+    "emReadModelStroke": "#199e70",
+    "emProcessorFill": "#464467",
+    "emProcessorStroke": "#9085e9"
   }
 }
