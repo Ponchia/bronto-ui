@@ -5,6 +5,15 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Fixed
+
+- Text in D2 tables and classes can be read in both themes. Column names, member
+  signs, keys, member types and Markdown links had the colour of a hairline (1.3:1
+  to 2.5:1). They now use `--text-dim` (5.1:1 in light, 7.2:1 in dark). Dashed
+  connections and borders share that slot and are as strong as solid ones.
+
 ## 0.21.1 — 2026-12-23
 
 ### Changed
