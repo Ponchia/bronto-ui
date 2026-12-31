@@ -15,10 +15,11 @@
  * probe with sentinel colours:
  *   N1..N7  neutrals — N1 text · N2 muted · N3 subtle · N4 line-strong ·
  *           N5 line · N6 subtle-bg · N7 canvas/background
- *   B1..B6  "base"   — B1 borders + connections (edges) · B2/B3 muted borders ·
- *           B4→B6 container fills (outer → leaf)
- *   AA2/AA4/AA5, AB4/AB5  the two alternative-accent ramps (opt-in accents,
- *           sql_table/class shapes)
+ *   B1..B6  "base"   — B1 borders + connections (edges) · B2 dashed borders +
+ *           connections, and text: column names, member signs, Markdown links ·
+ *           B3 person and activation fills · B4→B6 container fills (outer → leaf)
+ *   AA2     text: table keys and the types of class members
+ *   AA4/AA5, AB4/AB5  the two alternative-accent fill ramps (special shapes)
  *
  * bronto is monochrome + one rationed accent, so the B (base) ramp maps to
  * NEUTRALS — the default diagram stays monochrome, the accent is not spent on
@@ -55,18 +56,20 @@ export const MAP = {
   // `--edge` (3:1 against the canvas, WCAG 1.4.11); D2 draws borders from the
   // same slot.
   B1: 'var(--edge)',
-  B2: 'var(--line)',
+  // D2 also writes text with B2, so it needs a text colour (4.5:1 on N7), and
+  // one no darker than B1: a dashed connection must not outweigh a solid one.
+  B2: 'var(--text-dim)',
   B3: 'var(--line)',
   B4: 'var(--panel-soft)', // outer container fill
   B5: 'var(--bg-elevated)', // mid fill
   B6: 'var(--panel)', // leaf fill
 
   // Alternative-accent ramps. D2 spends these on special-shape fills (cylinder,
-  // class/sql headers) by default, so mapping them to the accent would spray it
-  // onto shapes the author never marked — against the rationed-accent rule. Keep
-  // them neutral: the diagram stays monochrome until a node opts into the accent
-  // via a class (see docs/d2.md).
-  AA2: 'var(--line-strong)',
+  // page) by default, so mapping them to the accent would spray it onto shapes the
+  // author never marked — against the rationed-accent rule. Keep them neutral: the
+  // diagram stays monochrome until a node opts into the accent via a class (see
+  // docs/d2.md). AA2 is text, not a fill.
+  AA2: 'var(--text-dim)',
   AA4: 'var(--panel)',
   AA5: 'var(--panel-soft)',
   AB4: 'var(--panel)',

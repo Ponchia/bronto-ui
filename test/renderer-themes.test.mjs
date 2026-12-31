@@ -56,6 +56,16 @@ test('Mermaid labels stay readable on every tinted section and Gantt bar', () =>
   }
 });
 
+test('D2 table and class text stays readable on their rows', () => {
+  // The slots D2 writes with: names, types, then keys and member types; rows are filled with N7.
+  for (const [name, slots] of Object.entries(d2)) {
+    for (const text of ['B2', 'N2', 'AA2']) {
+      const ratio = contrastRatio(hexToRgb(slots[text]), hexToRgb(slots.N7));
+      assert.ok(ratio >= 4.5, `${name}: ${text} on N7 is ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
 test('D2 helpers expose both override maps and a resolved source vars block', () => {
   assert.equal(brontoD2Overrides(), d2.light);
   assert.equal(brontoD2Overrides('dark'), d2.dark);
