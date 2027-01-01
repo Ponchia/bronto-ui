@@ -377,9 +377,15 @@
   margin-block: 0;
 }
 
-.ui-prose--blocks > :not(ul, ol),
-.ui-prose--blocks li {
+.ui-prose--blocks > :not(ul, ol) {
   padding-block: var(--prose-block);
+}
+
+/* Each item names its own row padding, so a nested list starts after it. */
+.ui-prose--blocks li {
+  --_row: var(--prose-block);
+
+  padding-block: var(--_row);
 }
 
 /* An item's own block ends before its nested list, as the editor nests it. */
@@ -388,7 +394,7 @@
 }
 
 .ui-prose--blocks li > :is(ul, ol) {
-  padding-block-start: var(--prose-block);
+  padding-block-start: var(--_row);
 }
 
 .ui-prose--blocks :is(h1, h2, h3, h4, h5, h6) {
@@ -433,32 +439,40 @@
 
 /* A task row is the editor's: the checkbox centred in a hit area at the text
    column, the text padded inside the block. A loose list may put the checkbox
-   in the item's paragraph rather than the item. */
+   in the item's paragraph rather than the item. The text beside it is ordinary
+   inline content, so the box floats in the row's own inset instead of making
+   the row a flex container: there every mark would be a column of its own. */
 .ui-prose--blocks li:has(> input[type='checkbox'], > p > input[type='checkbox']) {
+  --_row: 10px;
+  --_task-box: 20px;
+  --_task-gap: 6px;
+  --_task-inset: calc(var(--_task-box) + 2 * var(--_task-gap));
+
+  display: flow-root;
   margin-inline-start: calc(-1 * var(--prose-list-column));
-  padding-block: 10px;
-  list-style: none;
+  padding-inline-start: var(--_task-inset);
 }
 
-.ui-prose--blocks :is(li, li > p):has(> input[type='checkbox']) {
-  display: flex;
-  align-items: flex-start;
-}
-
+/* Its margins take back its width, so no line beside it is shortened. */
 .ui-prose--blocks :is(li, li > p) > input[type='checkbox'] {
-  flex: none;
-  inline-size: 20px;
-  block-size: 20px;
-  margin: 2px 6px 0;
+  float: inline-start;
+  inline-size: var(--_task-box);
+  block-size: var(--_task-box);
+  margin-block: 2px 0;
+  margin-inline: calc(-1 * (var(--_task-box) + var(--_task-gap))) var(--_task-gap);
+}
+
+/* What follows the text is nested by the editor: one list column in from the row. */
+.ui-prose--blocks
+  li:has(> input[type='checkbox'], > p > input[type='checkbox'])
+  > :is(ul, ol, pre, blockquote, p:not(:has(> input[type='checkbox']))) {
+  margin-inline-start: calc(var(--prose-list-column) - var(--_task-inset));
 }
 
 @media (pointer: coarse) {
   .ui-prose--blocks li:has(> input[type='checkbox'], > p > input[type='checkbox']) {
-    padding-block: 16px;
-  }
-
-  .ui-prose--blocks :is(li, li > p) > input[type='checkbox'] {
-    margin-inline: 12px;
+    --_row: 16px;
+    --_task-gap: 12px;
   }
 }
 
