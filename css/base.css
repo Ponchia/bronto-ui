@@ -16,7 +16,9 @@ html {
   /* Preserve the browser's preferred reading size. Compact controls use tokens. */
   font-size: 1rem;
   line-height: 1.55;
-  scroll-behavior: smooth;
+
+  /* No page-wide smooth scrolling. While a page glides, a press can start on
+     one control and end on another, and the browser drops it without a word. */
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
