@@ -5,6 +5,17 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## Unreleased
+
+### Fixed
+
+- **A task list item in `ui-prose--blocks` is one running text.** The item was a
+  flex container, so every link, `code`, bold or struck word beside its checkbox
+  became a column of its own, and a nested list stood next to its parent instead of
+  under it. The box now floats in the item's inset, lines wrap beside it, and nested
+  lists and further paragraphs start one list column in, as in the block editor.
+  Items without marks or nested lists look the same as before.
+
 ## 0.21.2 — 2026-12-31
 
 ### Fixed
