@@ -6,7 +6,9 @@ async function motionState(page) {
   await page.goto('/demo/');
   return page.evaluate(() => ({
     reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+    // The carousel is a part that still glides when motion is welcome.
+    scrollBehavior: getComputedStyle(document.querySelector('.ui-carousel__viewport'))
+      .scrollBehavior,
   }));
 }
 
