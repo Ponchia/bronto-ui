@@ -5,6 +5,26 @@
 > `^0` / `*` wildcard does **not** protect you. See README → Versioning, and
 > the deprecation policy in CONTRIBUTING.md.
 
+## 0.21.4 — 2027-01-02
+
+### Fixed
+
+- **The page no longer glides, so a quick press is not lost.** `html` had
+  `scroll-behavior: smooth`. While a page glided to a new place, a press could start
+  on one control and end on another, and the browser dropped it without a word. Jumps
+  to an in-page link and `scrollIntoView()` or `scrollTo()` without a `behavior` now
+  arrive at once. Carousels still glide. To glide for one jump, pass
+  `behavior: 'smooth'` when the reader has not asked for reduced motion. To keep the
+  old page-wide glide:
+
+  ```css
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  ```
+
 ## 0.21.3 — 2027-01-01
 
 ### Fixed
